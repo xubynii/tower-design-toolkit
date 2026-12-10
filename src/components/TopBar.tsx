@@ -102,7 +102,7 @@ function MoreMenu() {
         <div role="menu" aria-label="More" className="absolute right-0 top-full z-50 mt-2 w-72 rounded-xl border border-line bg-panel p-1.5 text-ink shadow-float">
           {/* What the bar folds away on a narrow screen (an iPad; 9 Dec 2026). */}
           {!present && <div className="min-[900px]:hidden"><div className="flex items-center justify-between gap-2 px-2.5 py-1"><span className="text-control text-ink">Screen</span><ScreenButtons present={false} /></div><div className="my-1 border-t border-line" /></div>}
-          {!present && <button role="menuitem" type="button" onClick={go(() => { captureHiResShot() })} className={`${item} min-[1180px]:hidden`} aria-label="Capture at print size"><Camera size={15} aria-hidden />Capture at print size<span className="ml-auto text-meta text-muted">A2 at 150 dpi</span></button>}
+          {!present && <button role="menuitem" type="button" onClick={go(() => { captureHiResShot() })} className={`${item} min-[1280px]:hidden`} aria-label="Capture at print size"><Camera size={15} aria-hidden />Capture at print size<span className="ml-auto text-meta text-muted">A2 at 150 dpi</span></button>}
           <button role="menuitem" type="button" onClick={() => { setOpen(false); setLib(true) }} data-testid="library-button" className={item}><Library size={15} aria-hidden />Check library<span className="ml-auto text-meta text-muted">switch checks on or off</span></button>
           <div className="my-1 border-t border-line" />
           <div className="flex items-center justify-between gap-2 px-2.5 py-1"><span className="text-control text-ink">Role</span><RoleSelect /></div>
@@ -139,7 +139,7 @@ export default function TopBar() {
   const [captured, setCapturedRaw] = useState('')
   const setCaptured = (m: string) => { setCapturedRaw(m); setTimeout(() => setCapturedRaw(''), 2500) }
   return (
-    <header data-testid="top-bar" className={`glass-edge stage-fade relative flex h-[52px] shrink-0 items-center gap-2 rounded-2xl px-3 text-control max-[1179px]:gap-1 max-[1179px]:px-2 ${present ? 'bar-present' : 'bg-chrome text-chrome-ink'}`}>
+    <header data-testid="top-bar" className={`glass-edge stage-fade relative flex h-[52px] shrink-0 items-center gap-2 rounded-2xl px-3 text-control max-[1279px]:gap-1 max-[1279px]:px-2 ${present ? 'bar-present' : 'bg-chrome text-chrome-ink'}`}>
       <button onClick={showIntro} aria-label="Tower Design Toolkit" title="Back to the start" className="flex shrink-0 items-center gap-2 rounded-lg px-1 py-0.5 outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-accent">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><rect x="7" y="2" width="6" height="16" rx="1" fill="currentColor" /><rect x="3" y="11" width="14" height="7" rx="1" fill="currentColor" opacity=".35" /></svg>
         <span className={`hidden whitespace-nowrap font-semibold ${present ? "min-[1800px]:inline" : "min-[1500px]:inline"}`}>Tower Design Toolkit</span>
@@ -147,8 +147,8 @@ export default function TopBar() {
       <div role="tablist" aria-label="Project" className={`flex shrink-0 rounded-lg p-0.5 ${present ? 'bar-track' : 'bg-subtle'}`}>
         {PROJECTS.map((p) => (
           <button key={p.id} role="tab" aria-selected={project === p.id} title={p.hint} onClick={() => (p.id === 'city' && project !== 'city' ? openCity() : setProject(p.id))}
-            className={`h-7 whitespace-nowrap rounded-md px-2.5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent max-[1179px]:px-2 ${project === p.id ? (present ? 'bar-on' : 'bg-panel text-ink shadow-sm') : present ? 'bar-off' : 'text-muted hover:text-ink'}`}>
-            <span className="max-[1179px]:hidden">{p.label}</span><span className="hidden max-[1179px]:inline">{p.short}</span></button>
+            className={`h-7 whitespace-nowrap rounded-md px-2.5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent max-[1279px]:px-2 ${project === p.id ? (present ? 'bar-on' : 'bg-panel text-ink shadow-sm') : present ? 'bar-off' : 'text-muted hover:text-ink'}`}>
+            <span className="max-[1279px]:hidden">{p.label}</span><span className="hidden max-[1279px]:inline">{p.short}</span></button>
         ))}
       </div>
       <ProjectMenu />
@@ -167,9 +167,9 @@ export default function TopBar() {
           {/* Under 1500 px the top bar keeps its words only where they are needed: the chips and buttons fall back to their icons (titles say the rest). */}
           <div className="flex items-center gap-0.5">
             <button onClick={() => { if (captureShot(false)) setCaptured('Captured: in the sheet Library and Render') }} aria-label="Capture" title="Capture the view as it is on screen; it goes to the sheet Library and the Render tab" data-testid="capture-view" className="flex h-8 items-center gap-1.5 rounded-lg bar-cta px-2.5 font-medium"><Aperture size={14} aria-hidden /><span className="hidden min-[1500px]:inline">Capture</span></button>
-            <button onClick={() => { if (captureHiResShot()) setCaptured('Print-size capture: in the sheet Library and Render') }} aria-label="Capture at print size" title="Capture at print size (about 3500 px wide, a full A2 board at 150 dpi)" data-testid="capture-print" className="flex h-8 items-center rounded-lg px-1.5 hover:bg-subtle max-[1179px]:hidden"><Camera size={14} aria-hidden /></button>
+            <button onClick={() => { if (captureHiResShot()) setCaptured('Print-size capture: in the sheet Library and Render') }} aria-label="Capture at print size" title="Capture at print size (about 3500 px wide, a full A2 board at 150 dpi)" data-testid="capture-print" className="flex h-8 items-center rounded-lg px-1.5 hover:bg-subtle max-[1279px]:hidden"><Camera size={14} aria-hidden /></button>
           </div>
-          {captured && <span role="status" className="whitespace-nowrap text-meta text-muted max-[1179px]:absolute max-[1179px]:right-3 max-[1179px]:top-full max-[1179px]:z-50 max-[1179px]:mt-1 max-[1179px]:rounded-lg max-[1179px]:bg-panel max-[1179px]:px-2 max-[1179px]:py-1 max-[1179px]:shadow-float">{captured}</span>}
+          {captured && <span role="status" className="whitespace-nowrap text-meta text-muted max-[1279px]:absolute max-[1279px]:right-3 max-[1279px]:top-full max-[1279px]:z-50 max-[1279px]:mt-1 max-[1279px]:rounded-lg max-[1279px]:bg-panel max-[1279px]:px-2 max-[1279px]:py-1 max-[1279px]:shadow-float">{captured}</span>}
         </UiShow>
       )}
       {/* Under 900 px (an iPad upright) the three screen buttons move into More (9 Dec 2026). */}

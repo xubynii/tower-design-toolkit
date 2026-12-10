@@ -46,6 +46,7 @@ import { USER_TYPES, presetById, type Preset, type UserTypeId } from '../../lib/
 import { restoreCoverWorkflow, saveCoverWorkflow } from '../../lib/coverWorkflow'
 import { navigate } from '../../lib/route'
 import { goToStep } from '../../lib/step'
+import { useTouch } from '../../lib/touch'
 import { byPhase, closesLoop, edgeKey, linear, loopRing, phaseIndex, returnEdges, walk, type Edge } from '../../lib/workflowGraph'
 
 type RoleId = UserTypeId | 'custom'
@@ -64,6 +65,8 @@ const QUICK: { id: RoleId; label: string }[] = [
 ]
 const roleIcon = (r: RoleId) => (r === 'custom' ? TYPE_ICONS.explore : TYPE_ICONS[r])
 const presetOf = (r: RoleId): Preset | null => (r === 'custom' ? null : USER_TYPES.find((t) => t.id === r)?.presets[0] ?? null)
+/** The starting workflow: Demo on a touch screen (9 Dec 2026: "set demo as the default workflow for the ipad version"), else the first designer preset. */
+const firstPreset = (): Preset | null => (useTouch.getState().touch ? USER_TYPES.find((t) => t.id === 'designer')?.presets.find((p) => p.id === 'designer.demo') : null) ?? presetOf('designer')
 // Each node wears its phase's colour, so it is plain which lane of the string it belongs in.
 // Every node the board can hold: the checks, and the design steps (lib/workflow/designNodes.ts) that lead each phase.
 /** The home page's own default for a preset (17 Nov: the competition default as on the main, 15 nodes); the toolkit's
@@ -125,9 +128,10 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   // The landing always opens with the default workflow, unedited (17 Nov: "it should be the unedited version of
   // the default workflow"); edits made here still travel into the toolkit with Enter, but are not brought back next visit.
   const [init] = useState<ReturnType<typeof restoreCoverWorkflow>>(() => null)
-  const startIds = (() => { const p = presetOf('designer'); return byPhase(designed(p ? homeNodes(p) : [])) })()
+  const [firstP] = useState(firstPreset)
+  const startIds = byPhase(designed(firstP ? homeNodes(firstP) : []))
   const [role, setRole] = useState<RoleId>(init?.role ?? 'designer')
-  const [presetId, setPresetId] = useState<string | null>(init ? init.presetId : presetOf('designer')?.id ?? null)
+  const [presetId, setPresetId] = useState<string | null>(init ? init.presetId : firstP?.id ?? null)
   const [customName, setCustomName] = useState<string | null>(init?.customName ?? null)
   const [onBoard, setOnBoard] = useState<string[]>(() => init?.nodes ?? startIds)
   const [edges, setEdges] = useState<Edge[]>(() => init?.edges ?? linear(startIds))

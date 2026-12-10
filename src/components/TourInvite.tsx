@@ -12,7 +12,7 @@ export default function TourInvite() {
   const close = () => { markTourOffered(); setShown(false) }
   return (
     <aside aria-label="New here?" data-testid="tour-invite"
-      className="glass fixed bottom-5 right-5 z-[55] w-[min(300px,calc(100vw-40px))] rounded-xl border border-line bg-panel p-3 text-ink shadow-2xl">
+      className="glass fixed bottom-5 right-5 z-[55] w-[min(300px,calc(100vw-40px))] max-[1279px]:bottom-3 max-[1279px]:left-3 max-[1279px]:right-auto max-[1279px]:w-[250px] rounded-xl border border-line bg-panel p-3 text-ink shadow-2xl">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">New here?</p>

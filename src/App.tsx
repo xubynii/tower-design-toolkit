@@ -102,7 +102,7 @@ export default function App() {
           project bar stays in reach while it is open (the phase row would move the step under it). */}
       <div className="relative flex min-h-0 flex-1 flex-col gap-2">
       {/* The phase row is gone: the phases are in the Workflow card (phase dots, Next). Keys 1-5 still move between them. */}
-      <div className="relative flex min-h-0 flex-1 gap-2" data-workspace>
+      <div className="relative flex min-h-0 flex-1 gap-2" data-workspace={present ? 'present' : 'model'}>
         {/* Present is one page: the sheets, with the 3D view and the old Present panel inside it (BoardComposer). */}
         {present ? (
           <Suspense fallback={<div aria-busy="true" aria-label="Loading the presentation" className="h-full w-full" />}>

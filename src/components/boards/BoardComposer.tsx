@@ -576,7 +576,7 @@ function AddPanel({ levels, evidence }: { levels: number; evidence: Record<strin
     ['Results table', { kind: 'table' }], ['Text', { kind: 'text', text: '', sizeMm: 4.5 }],
   ]
   return (
-    <aside className="flex w-64 shrink-0 flex-col overflow-y-auto border-r border-white/10 max-[1179px]:w-56 max-[899px]:w-auto max-[899px]:border-t" aria-label="Add to a sheet" data-testid="drawing-space">
+    <aside className="flex w-64 shrink-0 flex-col overflow-y-auto border-r border-white/10 max-[1279px]:w-56 max-[899px]:w-auto max-[899px]:border-t" aria-label="Add to a sheet" data-testid="drawing-space">
       <div className="border-b border-white/10 p-3">
         <div className="mb-2 text-meta font-semibold text-slate-400">Drawings</div>
         <div className="grid grid-cols-5 gap-1" data-testid="space-add-list">
@@ -909,7 +909,7 @@ function ComposerBody({ tools }: { tools?: (tab: ToolTab) => ReactNode }) {
             <BoardCanvas key={orientation} index={selected.board} evidence={evidence} onFrame={onFrame} rev={draw} />
           </div>
         </main>
-        <UiShow id="present.composer.inspector"><aside className="w-80 shrink-0 overflow-y-auto border-l border-white/10 max-[1179px]:w-72 max-[899px]:w-auto max-[899px]:border-t" aria-label={PANEL_TABS.find((x) => x.id === tab)!.word} data-testid={tab === 'render' ? 'present-tools-panel' : undefined}>
+        <UiShow id="present.composer.inspector"><aside className="w-80 shrink-0 overflow-y-auto border-l border-white/10 max-[1279px]:w-72 max-[899px]:w-auto max-[899px]:border-t" aria-label={PANEL_TABS.find((x) => x.id === tab)!.word} data-testid={tab === 'render' ? 'present-tools-panel' : undefined}>
           {tab === 'sheet' ? <SheetTab evidence={evidence} levels={levels} onPreset={(id) => void createSet(id)} busy={capturing} msg={setMsg} /> :tab === 'style' ? <StyleTab onCreate={(id) => void createSet(id)} busy={capturing} msg={setMsg} />
             : tab === 'render' && tools ? tools('render') : <SubmissionPanel evidence={evidence} overflow={overflow} />}
         </aside></UiShow>

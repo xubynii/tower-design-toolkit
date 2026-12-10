@@ -203,7 +203,7 @@ function PhaseWorkflow({ phase, mode, counts, rows, design, active, open, info, 
     if (!isDesignNode(id)) useStore.getState().selectNode(id)
     if (ph !== phase) goToStep(PHASE_STEP[ph])
   }
-  const navBtn = 'flex h-8 items-center rounded-lg border border-line bg-panel px-2.5 text-control text-ink outline-none hover:bg-subtle focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50'
+  const navBtn = 'flex h-8 shrink-0 items-center whitespace-nowrap rounded-lg border border-line bg-panel px-2.5 text-control text-ink outline-none hover:bg-subtle focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50'
 
   return (
     <section aria-label={`${PHASE_NAME[phase]} workflow`} data-testid="phase-workflow" className="flex shrink-0 flex-col border-b border-line pb-2">
@@ -253,7 +253,7 @@ function PhaseWorkflow({ phase, mode, counts, rows, design, active, open, info, 
               </ol></UiShow>
               <UiShow id="left.workflow.add"><div className="flex items-center gap-1.5 px-3 pt-1.5">
                 <button type="button" onClick={() => setAdding((v) => !v)} aria-expanded={adding} data-testid="phase-add"
-                  className="flex h-8 items-center gap-1 rounded-lg border border-dashed border-line px-2.5 text-control text-ink outline-none hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent"><Plus size={14} aria-hidden />Add tool</button>
+                  className="flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-dashed border-line px-2.5 text-control text-ink outline-none hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent"><Plus size={14} aria-hidden />Add tool</button>
                 <span className="ml-auto flex items-center gap-1.5">
                   <button type="button" onClick={() => prev && goTool(prev)} disabled={!prev} data-testid="workflow-back"
                     aria-label={prev ? `Back to ${info(prev).name}` : 'Back: this is the first tool'} title={prev ? `Back to ${info(prev).name} (${PHASE_NAME[phaseOf(prev)]})` : 'This is the first tool'} className={navBtn}>‹ Back</button>

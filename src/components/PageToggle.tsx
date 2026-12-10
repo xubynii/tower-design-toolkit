@@ -6,7 +6,7 @@ import { useBoardStore } from '../lib/boardStore'
 export default function PageToggle({ dark = false }: { dark?: boolean }) {
   const open = useBoardStore((s) => s.open)
   const setOpen = useBoardStore((s) => s.setOpen)
-  const tab = (on: boolean) => `h-7 whitespace-nowrap rounded-md px-3 max-[1179px]:px-2 text-control font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent ${on
+  const tab = (on: boolean) => `h-7 whitespace-nowrap rounded-md px-3 max-[1279px]:px-2 text-control font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent ${on
     ? (dark ? 'bg-white/90 text-slate-900' : 'bg-panel text-ink shadow-sm') : (dark ? 'text-slate-300 hover:text-white' : 'text-muted hover:text-ink')}`
   return (
     <div role="tablist" aria-label="Page" data-testid="page-toggle" className={`flex shrink-0 rounded-lg p-0.5 ${dark ? 'bg-white/10' : 'bg-subtle'}`}>

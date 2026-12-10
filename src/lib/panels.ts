@@ -18,7 +18,9 @@ usePanels.subscribe((s) => { try { localStorage.setItem(KEY, JSON.stringify(s)) 
 // Narrow screens (an iPad, landscape 1024 px or portrait; 9 Dec 2026: "I want the iPad version of my tool"): with
 // both side panels open the model kept about 400 px, so under 1100 px one side panel shows at a time. Opening one folds
 // the other; the model gets the rest.
-export const COMPACT_QUERY = '(max-width: 1099px)'
+// A touch screen up to 1400 px (iPad Pro 11 landscape is 1194 px, 13 in 1366 px) counts as narrow too (9 Dec 2026:
+// "not clustered" on an iPad Pro 11).
+export const COMPACT_QUERY = '(max-width: 1099px), (pointer: coarse) and (max-width: 1400px)'
 export const isCompact = () => typeof matchMedia === 'function' && matchMedia(COMPACT_QUERY).matches
 
 export function togglePanel(side: Side) {

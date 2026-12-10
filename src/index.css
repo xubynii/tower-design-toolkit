@@ -456,6 +456,40 @@ html[data-input="touch"] [data-resize] { width: 24px; height: 24px; right: -12px
 /* Hover-only reveals show at once on a touch screen. */
 @media (hover: none) { .group .group-hover\:opacity-100 { opacity: 1; } }
 
+/* An upright iPad (9 Dec 2026, iPad Pro 11 at 834 x 1194: "not clustered"): side by side the model kept 445 px of
+   834. Upright, the model and its tool rail take the full width on top and the open panel (workflow or results, one at
+   a time: lib/panels.ts) sits under them; a folded panel becomes a slim bar between the two to open it again. */
+@media (orientation: portrait) and (max-width: 1099px) {
+  [data-workspace="model"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 40%);
+  }
+  [data-workspace="model"] > main { grid-column: 1; grid-row: 1; }
+  [data-workspace="model"] > [data-testid="tower-rail"] { grid-column: 2; grid-row: 1; }
+  /* The model is shorter upright, so the 18 tools sit two to a row; separators and Mass | Face span the pair. */
+  [data-workspace="model"] > [data-testid="tower-rail"] {
+    display: grid; grid-template-columns: repeat(2, auto); width: auto; align-content: start; justify-items: center;
+    gap: 2px; padding: 8px 6px;
+  }
+  [data-workspace="model"] > [data-testid="tower-rail"] > :not(button) { grid-column: 1 / -1; }
+  [data-workspace="model"] > [data-testid="tower-rail"] > [data-testid="select-mode"] { flex-direction: row; }
+  [data-workspace="model"] > [data-resizer] { display: none; }
+  [data-workspace="model"] > :is([data-testid="left-column"], [data-panel="right"]) {
+    grid-column: 1 / -1; grid-row: 3; width: auto; height: auto; min-height: 0;
+  }
+  [data-workspace="model"] > [data-panel-rail] {
+    grid-row: 2; width: auto; flex-direction: row; justify-content: center; padding: 2px 12px; gap: 8px;
+  }
+  [data-workspace="model"] > [data-panel-rail="left"] { grid-column: 1; justify-self: start; }
+  [data-workspace="model"] > [data-panel-rail="right"] { grid-column: 1 / -1; justify-self: end; }
+  [data-workspace="model"] > [data-panel-rail] > span { writing-mode: horizontal-tb; }
+  /* With both panels folded there is no third row to fill. */
+  [data-workspace="model"]:not(:has(> :is([data-testid="left-column"], [data-panel="right"]))) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
 /* The top bar in Presentation (17 Nov: the dark bar was too heavy; keep the sense of switching). Golden glass,
    chosen from three looks: the bar takes the mode's golden-hour light (after Arc, whose toolbar takes the space's colour). */
 [data-stage="present"] {
