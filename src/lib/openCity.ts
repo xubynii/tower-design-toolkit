@@ -2,7 +2,7 @@
 import { useStore } from '../store'
 
 /**
- * Real Vancouver in one click (Ruijie, 6 Nov): with no site there yet, the default site (lib/defaultSite.ts) and the
+ * Real Vancouver in one click (6 Nov): with no site there yet, the default site (lib/defaultSite.ts) and the
  * competition design on it, then the view frames it. Loaded on demand, so the first screen stays light.
  */
 export function openCity(frameDelays = [1500, 3500]) {

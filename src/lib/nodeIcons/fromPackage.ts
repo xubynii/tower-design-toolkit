@@ -1,5 +1,5 @@
 // A node package's optional icon (schema property `icon`), turned into an icon record the same way the editor makes one
-// (Ruijie, 7 Nov: "Treat agent-generated images like any other user upload … An agent's claim of compliance is not
+// (7 Nov: "Treat agent-generated images like any other user upload … An agent's claim of compliance is not
 // proof"). A brief is drawn by the toolkit's generator; an image goes through the upload checks (content type, size,
 // dimensions, renderability, then the quality checks), and a broken one leaves the node on the standard illustration.
 import { CURRENT_STYLE, briefProblems, type IconBrief, type StyleVersion } from './brief'

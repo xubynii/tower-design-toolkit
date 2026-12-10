@@ -1,4 +1,4 @@
-// Sun study after Sinnie Choi's Sun & Wind Studio (study.js runSunStudy, commit c24addb), on the toolkit's CPU shadow
+// Sun study after the Sun & Wind Studio (study.js runSunStudy, commit c24addb), on the toolkit's CPU shadow
 // grid (engine/shadow.ts) instead of the studio's GPU render targets, so it runs as a pure function in a node.
 //
 // Ground: for each study instant the cells in shadow with and without the proposed towers; "new shadow" is the time a

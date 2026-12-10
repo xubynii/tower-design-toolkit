@@ -1,4 +1,4 @@
-// Imagine Vancouver in the Results panel (after Vista v37 imagine-city.js, Ruijie Liu): every Vista building under
+// Imagine Vancouver in the Results panel (after Vista v37 imagine-city.js): every Vista building under
 // Existing · Height references · With view cones, with counts, the selected building's calculation and a CSV.
 import { useMemo } from 'react'
 import { SCENARIO_LABEL, buildingRow, imagine, imagineCsv, type BuildingRow, type ImaginePrep, type Scenario } from '../../engine/imagine'

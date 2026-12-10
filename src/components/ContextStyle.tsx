@@ -1,6 +1,6 @@
-// Real Vancouver's Context style: Vista's illustrative facades, paving, asphalt, grass and water (Ruijie Liu, Vista @
+// Real Vancouver's Context style: Vista's illustrative facades, paving, asphalt, grass and water (Vista @
 // 917b28e, explorer/building-materials.js and the Context branch of explorer.js), ported to three.js materials. Textures
-// in public/textures/vista/ (sources.json: Poly Haven and ProcTexture CC0, Ruijie's own paving and asphalt, a generated
+// in public/textures/vista/ (sources.json: Poly Haven and ProcTexture CC0's own paving and asphalt, a generated
 // grass watercolour). Illustrative surfaces only: facade families, window rhythms and paving are not surveyed.
 import { trackJob } from '../lib/loadProgress'
 import { useThree } from '@react-three/fiber'

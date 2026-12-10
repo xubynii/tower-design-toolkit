@@ -1,4 +1,4 @@
-// Geometry for drawing a protected view cone as a volume and where a building meets it (Ruijie, 3 Nov). Pure maths, no
+// Geometry for drawing a protected view cone as a volume and where a building meets it (3 Nov). Pure maths, no
 // three.js: the cone's estimated lower boundary as a plane, convex clipping, the section of a prism by that plane inside
 // the wedge, the half-spaces three.js clips with, and the governing point the view-cone check uses. Display only: the
 // numbers shown come from checkFootprint, and the City View Cone Assessment governs.
@@ -108,7 +108,7 @@ export function governingPoint(footprint: P2[], cone: Cone): { at: P2; limit: nu
   return best
 }
 
-// ---------- the cone as a solid seen from its viewpoint (Ruijie, 3 Nov: "make them read as a cone") ----------
+// ---------- the cone as a solid seen from its viewpoint (3 Nov: "make them read as a cone") ----------
 
 /** Upper face where no skyline rises above the lower boundary along a bearing: a fixed visual cap above it (degrees). */
 export const SKYLINE_CAP_DEG = 1

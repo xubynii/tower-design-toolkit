@@ -1,4 +1,4 @@
-// Results of the pedestrian wind comfort node (a port of Sinnie Choi's Sun & Wind Studio wind engine, engine/windComfort.ts):
+// Results of the pedestrian wind comfort node (a port of the Sun & Wind Studio wind engine, engine/windComfort.ts):
 // the run's status, her Lawson comfort bands with and without the tower, the evidence lines with their sources, the
 // downwash allowance, the eight sectors of a seasonal run, the overlay's field, and the node's presets (team assumptions:
 // the podium comes from the model, canopy, corners and plaza shelter are chosen here). Indicative, not CFD.
@@ -173,7 +173,7 @@ export default function WindComfortResults() {
           )}
         </div>
         {edited && <p className="mt-1 text-meta text-amber-800">Edited presets (your own team assumption).</p>}
-        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio, Sinnie Choi</a> · rose: CWEC2020 Vancouver Intl AP, as she distilled it.</p>
+        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio</a> · rose: CWEC2020 Vancouver Intl AP, as distilled there.</p>
       </Section>
     </div>
   )

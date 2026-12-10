@@ -1,4 +1,4 @@
-// An icon with depth (Ruijie, 7 Nov: "give your tool icons a sense of depth … make sure they all have a rounded edge and
+// An icon with depth (7 Nov: "give your tool icons a sense of depth … make sure they all have a rounded edge and
 // the same size, each have their unique colour but limit the colours to the very light or bright tone, and you could
 // make them have an inner shadow, or a transparent glow"; references: frosted glass app-icon tiles). One frosted
 // rounded-square tile, the same shape everywhere, with an inner shadow and a lit rim; the glyph in a bright colour of

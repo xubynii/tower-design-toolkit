@@ -1,4 +1,4 @@
-// The program section (17 Nov 2026, Sinnie: "for the program AND program and FSR, the expandable window should be a
+// The program section (17 Nov 2026: "for the program AND program and FSR, the expandable window should be a
 // perfect section view that looks and functions like the one in the sun wind studio"). The analysis view of the
 // program checks (lib/analysisView.ts kind 'section') is a live building section, drawn the way the Studio's Section view
 // draws one: the cut through every storey with the rooms coloured by use, a poché slab over each storey, poché end walls

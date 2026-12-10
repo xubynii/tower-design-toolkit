@@ -1,11 +1,11 @@
-// Body of the "Import" design tool (Ruijie, 6 Nov: "merge 'import' and 'upload' … choose to upload from multiple
+// Body of the "Import" design tool (6 Nov: "merge 'import' and 'upload' … choose to upload from multiple
 // platforms, for each include the icon of their software … Archicad, Revit, AutoCAD, and SketchUp … instructions just
 // like how you did with rhino"). Pick the software the model comes from (lib/interchange/platforms.ts); its card has
 // Upload (the file it exports) and its live link: Rhino's plugin (public/rhino/tdt_link.py, Connect), SketchUp's
 // (public/plugins/sketchup, Connect), or a script that rewrites one file the Toolkit links (Revit, Archicad, AutoCAD).
 // Once a model is in: what it brought, and the place-and-basement guide. The platform picker and the live-link cards
 // are exported: the project menu's Import… › 3D model shows the same platforms (porting/TransferDialog.tsx) and its
-// Sync model… the same links (SyncModelDialog.tsx), so there is one copy of each (Ruijie, 17 Nov).
+// Sync model… the same links (SyncModelDialog.tsx), so there is one copy of each (17 Nov).
 import { Check, Copy, Download, FileUp, Link2, Loader2, Plug, Unplug } from '../icons'
 import { useState, type ReactNode } from 'react'
 import { useImportStore } from '../../lib/import/store'

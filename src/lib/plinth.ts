@@ -25,7 +25,7 @@ const VTC_DEFAULT: Plinth = { x0: -300, y0: -200, x1: 300, y1: 200, bottom: -16 
 /**
  * Competition site: the context model's extent (blocks, curbs, buildings and street labels) plus a margin, rounded
  * out to 10 m, on a thick base: at least 30 m, and 10 m deeper than the deepest basement (engine/basement.ts
- * groundThickness; Ruijie, 6 Nov: "assume a safe and thick ground height … users will need to dig on the ground").
+ * groundThickness; , 6 Nov: "assume a safe and thick ground height … users will need to dig on the ground").
  */
 export function vtcPlinth(ctx: VtcContext | null, margin = 20, thickness = 30): Plinth {
   if (!ctx) return { ...VTC_DEFAULT, bottom: -thickness }

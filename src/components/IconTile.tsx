@@ -1,5 +1,4 @@
-// An icon with one or two key words under it; its full name and what it does show on hover or keyboard focus (Ruijie,
-// 6 Nov: "only leave the icon shown and one or two key words … once the user hover their mouse over the icon, then
+// An icon with one or two key words under it; its full name and what it does show on hover or keyboard focus (// 6 Nov: "only leave the icon shown and one or two key words … once the user hover their mouse over the icon, then
 // reveal the functions in whole"). Used for the design tools (tools/ToolPanel.tsx) and the actions inside a tool (the
 // Site tool's Replace, Combine, Upload, Next). The words under the icon should appear in `label`, so the visible text
 // is part of the accessible name (WCAG 2.5.3, for voice control).

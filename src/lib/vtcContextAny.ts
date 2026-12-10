@@ -1,4 +1,4 @@
-// Any model as the competition context (Ruijie, 17 Nov: "users can upload new model blocks … the competition page does not
+// Any model as the competition context (17 Nov: "users can upload new model blocks … the competition page does not
 // need a block to bound the model; let users upload any model of their own"). The competition base model keeps its own
 // reader (lib/vtcContextBuild.ts: layers, future towers, ground uses); every other file, in any format the massing import
 // reads (3DM, OBJ, glTF, IFC), comes here as a RawImport and becomes a VtcContext: each solid a context building, a closed

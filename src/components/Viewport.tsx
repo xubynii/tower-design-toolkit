@@ -127,7 +127,7 @@ function VtcScene({ onPick, look: stageLook, xray, facade = false, north = 0 }: 
   // every other mode the neutral model.
   const lookId: VtcLookId = useModeColours().context === 'use' ? 'program' : 'plain'
   const look = useMemo(() => vtcSceneLook(stageLook, lookId, xray), [stageLook, lookId, xray])
-  // Without any context: the brief's block is the site. With your own model (Ruijie, 17 Nov): its site line, or none, so
+  // Without any context: the brief's block is the site. With your own model (17 Nov): its site line, or none, so
   // no block bounds the model; the competition rules still read the brief's block.
   const site = ctx ? ctx.site : BRIEF_SITE
   const siteShape = useMemo(() => (site ? new THREE.Shape(site.outline.map(([x, y]) => new THREE.Vector2(x, y))) : null), [site])
@@ -139,7 +139,7 @@ function VtcScene({ onPick, look: stageLook, xray, facade = false, north = 0 }: 
   const plinth = useMemo(() => vtcPlinth(ctx, 20, thickness), [ctx, thickness])
   const ring = useMemo(() => plinthRing(plinth, () => SEA_Z), [plinth])
   const contextShown = useDisplayMode((s) => s.context)
-  // Massing (the Form step): no names on the ground, the whole lot highlighted (16 Nov, Sinnie).
+  // Massing (the Form step): no names on the ground, the whole lot highlighted (16 Nov).
   const massing = useStep((s) => s.step) === 'volume'
   useEffect(() => registerGround({ at: () => 0, plinth }), [plinth])
   return (
@@ -297,7 +297,7 @@ function ZoneBody({ b, t, xray, floorLines, anatomy, clip, hatch, core, shellRef
         </mesh>
       )}
       <lineSegments geometry={edges} visible={xray}><lineBasicMaterial color="#3d5a78" transparent opacity={0.6} clippingPlanes={clip} /></lineSegments>
-      {/* Floor lines in every View (16 Nov, Sinnie): white over the use colours, the edge ink over the neutral massing. */}
+      {/* Floor lines in every View (16 Nov): white over the use colours, the edge ink over the neutral massing. */}
       <lineSegments geometry={plates} visible={xray ? anatomy.plates : true}>
         <lineBasicMaterial color={xray ? '#4a6a8c' : floorLines ? '#ffffff' : NEUTRAL_TOWER.edge} transparent opacity={xray ? 0.5 : floorLines ? 0.55 : 0.35} clippingPlanes={clip} />
       </lineSegments>
@@ -739,7 +739,7 @@ export default function Viewport() {
             <CameraClamp />
           </Canvas>
           </ViewGuard>
-          {/* Under the board's lower right corner, close to it (Ruijie, 17 Nov). */}
+          {/* Under the board's lower right corner, close to it (17 Nov). */}
           {present && <div data-testid="board-size-caption" className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap text-meta text-muted">A2 landscape · 594 × 420 mm · the capture is exactly this frame</div>}
           {present && boardView === 'plan' ? <PlanDrawing /> : !hidden && !(project === 'city' && !present) && <NorthCompass north={north} />}
           {/* Real Vancouver outside Present: Vista's viewport layout (mode tabs, compass column, caption, legend, place labels). */}
@@ -748,7 +748,7 @@ export default function Viewport() {
           {phase === 'advanced' && sel && !hidden && !looking && <TitleBlock t={sel} facade={facadeView} clear={dockOpen ? 'right-[21.5rem]' : project === 'city' ? 'right-3' : 'right-12'} />}
         </div>
       </div>
-      {/* While the Real Vancouver map is still downloading: how much has arrived (Ruijie, 7 Nov). */}
+      {/* While the Real Vancouver map is still downloading: how much has arrived (7 Nov). */}
       {project === 'city' && <LoadingBar />}
       {/* The open tool's working view, and anything else drawn as pinned context (8 Nov). */}
       {!present && !hidden && !looking && <UiShow id="viewport.working-view"><ContextPins project={project} top="top-16" /></UiShow>}
@@ -802,7 +802,7 @@ function TitleBlock({ t, clear, facade = false }: { t: Tower; clear: string; fac
 
 /**
  * Small and translucent; the arrow points to true north on screen (turned by NorthTurnRig) and a click turns the view to
- * face north (Ruijie, 6 Nov). The VTC north correction stays visible (a false assumption is never hidden).
+ * face north (6 Nov). The VTC north correction stays visible (a false assumption is never hidden).
  */
 function NorthCompass({ north }: { north: number }) {
   const look = useOverlayLook()
@@ -840,7 +840,7 @@ function VtcDock() {
   return (
     <ViewportDock sections={[
       { id: 'vtc-site', title: 'Site, north & datum', defaultOpen: true, summary: `true north ${VTC_NORTH_DEG}°`, children: (
-        // Two glyphs with a word each (Ruijie, 6 Nov: information as graphics): north against the grid, and the zero level.
+        // Two glyphs with a word each (6 Nov: information as graphics): north against the grid, and the zero level.
         <div className="flex items-start gap-3" data-testid="vtc-north-datum">
           <figure className="m-0 flex flex-col items-center gap-0.5" aria-label={`True north ${VTC_NORTH_DEG} degrees from the model grid`}>
             <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden>

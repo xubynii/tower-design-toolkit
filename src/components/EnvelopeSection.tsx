@@ -1,5 +1,5 @@
 // Exact geometry check against the protected views' estimated lower surfaces (after Vista v34 view-envelope.js,
-// Ruijie Liu): the proposal's own triangles (parametric towers, stacked blocks, uploaded meshes), the controlling
+// ): the proposal's own triangles (parametric towers, stacked blocks, uploaded meshes), the controlling
 // point and clearance per view, side by side with the View-cone height check, and the surfaces as OBJ / JSON.
 import { Download } from './icons'
 import { useMemo } from 'react'

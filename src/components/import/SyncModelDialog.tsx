@@ -1,4 +1,4 @@
-// Sync model (Ruijie, 17 Nov: "put a Live model or Sync model option in the Untitled project drop-down, where you can
+// Sync model (17 Nov: "put a Live model or Sync model option in the Untitled project drop-down, where you can
 // again connect the modelling software you want to this tool"). One place for the live links the Import tool also
 // offers (RhinoImportPanel.tsx, reused here, never a second copy): the state of the link now (off, watching, reading,
 // a problem; what it is linked to and when it last synced; Disconnect), the platforms as rows with whether the link

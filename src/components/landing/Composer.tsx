@@ -1,4 +1,4 @@
-// "Design your workflow" on the landing page (Ruijie, 7 Nov: "prioritize showing the concept through customization,
+// "Design your workflow" on the landing page (7 Nov: "prioritize showing the concept through customization,
 // provide a lot of ways that users can design their workflow, which around different phases of using different tools …
 // the experience where the users move on from one step to another"). Five phases left to right (lib/phases.ts), each
 // with its design tools and the analysis nodes that fit it as big tiles to switch on or off; the competition site or a

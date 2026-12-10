@@ -8,7 +8,7 @@ import { unitText } from './units'
 import { BOARD_STYLES, drawData, drawDrawing, drawTable, drawTitleBlock, type StyleId } from './boardDrawings'
 import { useBoardStore } from './boardStore'
 
-// The board's faces (Ruijie, 17 Nov; lib/fonts): the stack of the family asked for, Inter behind it.
+// The board's faces (17 Nov; lib/fonts): the stack of the family asked for, Inter behind it.
 const FONT = fontStack(DEFAULT_FONTS.body)
 const INK = '#1f2328', MUTED = '#6b7280'
 const STATE_DOT: Record<RuleState, string> = { pass: '#2e8b57', warn: '#d98b1c', fail: '#d0453a', unknown: '#8a8f98' }
@@ -127,7 +127,7 @@ export function drawBoard(ctx: CanvasRenderingContext2D, board: Board, o: DrawOp
   ctx.fillStyle = st.paper
   ctx.fillRect(0, 0, BOARD_W * k, BOARD_H * k)
   const titleText = board.frames.find((f) => f.role === 'title' && f.content.kind === 'text')
-  // The title block (18 Nov, Sinnie: "title block options"): on or off, the project's name, the date, the sheet number.
+  // The title block (18 Nov: "title block options"): on or off, the project's name, the date, the sheet number.
   const tb = bs.titleBlock ?? { show: true, project: '', date: true, number: true }
   if (tb.show) {
     const drawingTitle = titleText && titleText.content.kind === 'text' && titleText.content.text.trim() ? titleText.content.text.trim().split(String.fromCharCode(10))[0] : board.name?.trim() || `Board ${o.index + 1}`
@@ -194,7 +194,7 @@ export async function loadBoardImages(boards: Board[], images: Record<string, Bo
   return out
 }
 
-/** A board drawn at an export resolution (PNG export; Ruijie, 17 Nov). */
+/** A board drawn at an export resolution (PNG export; , 17 Nov). */
 export async function renderBoardCanvas(board: Board, o: Omit<DrawOptions, 'pxPerMm' | 'loaded' | 'editing'>, dpi: number) {
   const loaded = await loadBoardImages([board], o.images)
   const resolve = o.resolve ?? ((f: string) => f)

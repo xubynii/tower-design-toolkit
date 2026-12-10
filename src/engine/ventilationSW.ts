@@ -1,4 +1,4 @@
-// Natural-ventilation potential as Sinnie Choi's Sun & Wind Studio computes it: a TypeScript port of study.js ventStudy,
+// Natural-ventilation potential as the Sun & Wind Studio computes it: a TypeScript port of study.js ventStudy,
 // ventFlow, ventOpenings, cpFace, siteWind, ventFloorQuick and ventTowerQuick at her commit c24addb (16 Nov 2026), on
 // the physics of daylightSW.ts (her physics.js prep: hourly CWEC2020 weather, the ASHRAE 55 prevailing mean outdoor
 // temperature) and her monthly wind rose (windComfort.ts roseFor).
@@ -11,7 +11,7 @@
 // angle on each face) and stack pressure through every operable opening (cross, single-sided with BS 5925 turbulence, or
 // a stack). The quick check reads ASHRAE 62.1 as her app does: openable area ≥ 4% of the floor, every point within 8 m.
 //
-// Checked against her own code: tools/sunwind-ventilation-fixtures.cjs records src/engine/ventilation.fixtures.json and
+// Checked against its own code: tools/sunwind-ventilation-fixtures.cjs records src/engine/ventilation.fixtures.json and
 // ventilationSW.test.ts reproduces every case.
 import { band, cardinalOf, edgesOf, FACE_AZ, faceOffset, GAP, inPeriod, ORI, periodInfo as dlPeriodInfo, STRATS, zoneFor, type DlFloor, type DlPeriod, type Ori, type SkyPrep, type Zone } from './daylightSW'
 import { periodInfo as windPeriodInfo, roseFor } from './windComfort'

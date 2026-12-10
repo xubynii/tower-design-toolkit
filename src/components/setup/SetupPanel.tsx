@@ -1,4 +1,4 @@
-// The set-up panel under the Workflow card (Sinnie, 12 Nov: "implement these two panels, maintain the toolkit UI only,
+// The set-up panel under the Workflow card (12 Nov: "implement these two panels, maintain the toolkit UI only,
 // learn how the tower design tool lays out information"): like the Tower Workspace's set-up column, one tab per thing the
 // model is made of, Site · Form · Program · Material. Each tab is what the model holds for it, in the toolkit's own
 // components and tokens: Site is Select site · Import site (SiteChoose; 12 Nov, the Your site card left this panel); Form lists the towers tallest first (pick, delete, place one);

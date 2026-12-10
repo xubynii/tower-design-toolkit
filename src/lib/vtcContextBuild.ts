@@ -122,7 +122,7 @@ function build(rh: Rh, doc: Rh): VtcContext {
     out.future_towers.push({ footprint: r.slice(0, -1), z0, z1: tops.length ? Math.max(...tops) : null })
   }
 
-  // No block at the expected place (an edited copy): the context is kept, without a site line (Ruijie, 17 Nov: no block
+  // No block at the expected place (an edited copy): the context is kept, without a site line (17 Nov: no block
   // is required). The competition rules still read the brief's block.
   if (!out.buildings.length && !out.heritage.length) throw new NotTheBaseModel('This doesn\'t look like the Vancouver Tall base model: it has no context buildings on the "3D Model::Existing Buildings" or "3D Model::Heritage" layers.')
   return out

@@ -1,4 +1,4 @@
-// Real Vancouver study site (after Vista v34 step 1, Ruijie Liu): the boundary, how it was made, the existing
+// Real Vancouver study site (after Vista v34 step 1): the boundary, how it was made, the existing
 // buildings it replaces, parcel choices, and the drawing / picking tools. The site is the project's `citySite`
 // (store.ts, project file and schema by the Rhino interchange session, 4 Nov).
 import { create } from 'zustand'

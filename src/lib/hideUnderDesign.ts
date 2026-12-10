@@ -1,5 +1,5 @@
 // Whether Real Vancouver hides the existing buildings under the design towers (lib/cityRemoval.ts). On by default since
-// 3 Nov (Ruijie: "make the overlapped existing disappear so that there is not overlap of the existing building and the
+// 3 Nov ("make the overlapped existing disappear so that there is not overlap of the existing building and the
 // proposed building"); turning it off, "Show the existing buildings again", is remembered in this browser (localStorage
 // `ts.hideUnderDesign`, wrapped: storage may be blocked). Hiding stays a hypothetical removal (team assumption).
 // A light module: no three.js, so any component or test can read the switch.

@@ -1,4 +1,4 @@
-// Settings shared by the Sun & Wind Studio tools (Sinnie, 13 Nov: "make new tools … one for each tool that exists in
+// Settings shared by the Sun & Wind Studio tools (13 Nov: "make new tools … one for each tool that exists in
 // the sun wind studio … broken again to several smaller ones, including daylight analysis"). One store so the tools that
 // read the same thing (the study date, the period, the wind, the daylight target) agree, as the Studio's tabs do.
 import { create } from 'zustand'
@@ -37,7 +37,7 @@ export interface SwStudySettings {
   /** A screen on every open terrace edge: height (m; null = none) and open share (R5 §1.4). */
   deckScreenH: number | null
   deckScreenPorosity: number
-  /** Daylight: lux target, blinds operated as LM-83 (off = blinds up, Sinnie's choice in the Studio). */
+  /** Daylight: lux target, blinds operated as LM-83 (off = blinds up's choice in the Studio). */
   dlTarget: number
   blinds: boolean
   /** Light at this hour and indoor temperature: month (0-11), day, hour. */

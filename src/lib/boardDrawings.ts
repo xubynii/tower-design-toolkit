@@ -1,4 +1,4 @@
-// Architectural drawings and sheet styles for the boards, from the Tower Workspace's Presentation page (Sinnie, 13 Nov:
+// Architectural drawings and sheet styles for the boards, from the Tower Workspace's Presentation page (13 Nov:
 // "import the presentation page and merge it with the current one from the design tool to toolkit"; source:
 // tower-workspace/index.html [PRESENTATION] STYLE, drawDrawing, caption, makeSet). Ported to the toolkit's boards
 // (A2, mm frames) and its own model: the towers' blocks and floors (engine/solarRules towerOccluders, lib/floorPick
@@ -12,7 +12,7 @@ export type StyleId = 'architectural' | 'competition' | 'technical' | 'concept' 
 export interface BoardStyle { name: string; paper: string; ink: string; soft: string; mass: string; cut: string; ctx: string; mono: boolean; shadow?: boolean; dims?: boolean; w: number; /** Plans and sections in black poché (lib/archDrawings.ts). */ poche?: boolean; /** The street colour where a drawing paints streets (the axonometric); its own grey when absent. */ streets?: string }
 /** The Workspace's four architectural styles ('use' = the use's colour, 'hatch' = a diagonal hatch). */
 export const BOARD_STYLES: Record<StyleId, BoardStyle> = {
-  // 17 Nov (Sinnie): simple black and white, black poché walls in plans and sections.
+  // 17 Nov: simple black and white, black poché walls in plans and sections.
   architectural: { name: 'Architectural', paper: '#ffffff', ink: '#111111', soft: '#8c8c8c', mass: '#ffffff', cut: '#111111', ctx: '#f1f1f1', mono: false, w: 1, poche: true },
   competition: { name: 'Competition board', paper: '#ffffff', ink: '#2b2b2e', soft: '#b4b4ba', mass: '#ffffff', cut: '#dcdce0', ctx: '#f2f2f0', mono: false, shadow: true, w: 1 },
   technical: { name: 'Technical set', paper: '#ffffff', ink: '#000000', soft: '#8a8a8a', mass: '#ffffff', cut: 'hatch', ctx: '#ffffff', mono: true, dims: true, w: 1 },

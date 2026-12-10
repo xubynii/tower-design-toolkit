@@ -1,4 +1,4 @@
-// Program in the model (Sinnie, 13 Nov: "users should be able to see division of floors so when im in program i can
+// Program in the model (13 Nov: "users should be able to see division of floors so when im in program i can
 // select floors and adjust the programming type"). In the Program step every design tower is drawn floor by floor in
 // its use's colour with a line at each floor; a click picks a floor (Shift: a range, Ctrl / Cmd: add or remove), and a
 // small bar beside the picked floors sets their use. The floors' uses live on the tower (Tower.floorUses), so area, FSR,

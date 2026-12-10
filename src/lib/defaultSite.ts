@@ -1,4 +1,4 @@
-// One click from the competition site to the real city (Ruijie, 6 Nov: "switch from competition site to the actual
+// One click from the competition site to the real city (6 Nov: "switch from competition site to the actual
 // vancouver context with one click and allow the model to assume a default site that is within the Vancouver Tall
 // Policy region where it allows you to build taller"). Switching to Real Vancouver:
 //   - with no study site yet, the default site is set: the Granville / W Pender / Howe / Dunsmuir block, chosen by the

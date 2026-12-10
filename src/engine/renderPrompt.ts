@@ -35,7 +35,7 @@ export interface PromptFields {
 }
 
 /** Words that would put an identity or a mark on the image (checked in the user's own notes). */
-const BLOCKED = /\b(logo|brand|signage|sign that says|watermark|signature|our (team|names?)|ubc|sala|arch ?540)\b/i
+const BLOCKED = /\b(logo|brand|signage|sign that says|watermark|signature|banner|school|university|course code|our (team|names?))\b/i
 
 export interface BuiltPrompt { text: string; warnings: string[] }
 

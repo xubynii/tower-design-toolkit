@@ -1,4 +1,4 @@
-// The interactive tour's steps (lib/tour.ts runs them): eight, one round (Sinnie, 20 Nov: "combine the two rounds, and
+// The interactive tour's steps (lib/tour.ts runs them): eight, one round (20 Nov: "combine the two rounds, and
 // can you add a demo clips as you go through the main features"). Each step rings one part of the screen, says what it
 // is, plays a short clip of the thing being done (public/tour/*.webm, recorded headless from this app with
 // scratchpad tour-clips.mjs), and asks for it; the card watches the app's state until it is done, and "Show me" does it

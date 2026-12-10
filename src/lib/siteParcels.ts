@@ -1,4 +1,4 @@
-// The study site's parcels and area (after Vista v34 import-parcels.js, Ruijie Liu): loads the City parcel layer
+// The study site's parcels and area (after Vista v34 import-parcels.js): loads the City parcel layer
 // once (public/data/parcels.bin + parcels.json, OGL-Vancouver, 2026-10-27 snapshot), matches it under the site with
 // engine/site.ts, and says which area FSR should use, with its source and flag. Also hands the boundary and the
 // matched parcels to the tower tools (lib/siteGeometry.ts: confirm-before-placing and edge snapping read them).

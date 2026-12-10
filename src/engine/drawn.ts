@@ -1,10 +1,10 @@
-// Drawn masses (Sinnie, 12 Nov: "import the design tools from the tower design tool to the design toolkit, exactly the
+// Drawn masses (12 Nov: "import the design tools from the tower design tool to the design toolkit, exactly the
 // same"): a footprint polygon (with holes) extruded from a base by a number of storeys, as the Tower Workspace's masses
 // (`P.masses`: pts, holes, base, floors, f2f, core, part, seams). The geometry helpers are the workspace's own
 // (area, sgn, cen, inPoly, offsetPoly, pathPoly, chordEnds), on the toolkit's plan frame: x east, y north, metres.
 // A drawn mass lives on a Tower as `drawn`; lib/drawn.ts turns it into the imported-mass record (storeys + mesh) every
 // check already reads, so drawn masses are measured like any other tower. Only drawn masses take the shape tools;
-// parametric towers keep their own (Sinnie's choice, 12 Nov).
+// parametric towers keep their own (the choice, 12 Nov).
 import type { ImportedMass, ImportedStorey, UseId } from './types'
 
 export type Pt = [number, number]

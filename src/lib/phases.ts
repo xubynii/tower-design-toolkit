@@ -1,4 +1,4 @@
-// The phases a workflow runs through, and what each one offers (Ruijie, 7 Nov: "prioritize showing the concept through
+// The phases a workflow runs through, and what each one offers (7 Nov: "prioritize showing the concept through
 // customization, provide a lot of ways that users can design their workflow, which around different phases of using
 // different tools"). Each phase is a step of the guided app with its design tools (always there) and the analysis nodes
 // that fit it (switched on or off per workflow). Every built node sits in exactly one phase (lib/phases.test.ts).
@@ -51,7 +51,7 @@ export const phaseOfNode = (id: string): Phase | undefined => PHASES.find((p) =>
 
 /**
  * Each phase's colour, worn by the phase and by every node that belongs to it wherever nodes are grouped by phase
- * (Ruijie, 7 Nov: "use the same colour for the phases … and make them match on the icons"). The design system (7 Nov)
+ * (7 Nov: "use the same colour for the phases … and make them match on the icons"). The design system (7 Nov)
  * fixes them as hex: cyan, coral, yellow, violet, magenta (lib/design/tokens.ts PHASE_COLOR, CSS --color-<phase>).
  * This is the hue of each accent, for the few places that mix tints from a hue. A phase's colour stays with its node
  * wherever the node moves in a workflow: position and category are separate properties.

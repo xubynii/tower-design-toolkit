@@ -1,4 +1,4 @@
-// Who is designing, and how they might start (Ruijie, 6 Nov: "a platform which designers of different focus could use …
+// Who is designing, and how they might start (6 Nov: "a platform which designers of different focus could use …
 // start the page with a landing page with a natural language model agent to help the tool define its users, and for each
 // user type … create at least 3 preset nodes combination and workflows to begin with"). Five user types (the fifth,
 // Developer or feasibility, since 21 Nov: "the entry IS the toolkit — different people design with it"), each with
@@ -92,7 +92,7 @@ export const USER_TYPES: UserType[] = [
         headline: SQUARE_SUN_LEADS,
       },
       {
-        // Sinnie, 13 Nov: "a preset workflow named demo: site, massing, program, sun/wind/rain/energy related nodes, and
+        // , 13 Nov: "a preset workflow named demo: site, massing, program, sun/wind/rain/energy related nodes, and
         // view cone, and final presentation sheet". Real Vancouver, since the view-cone check runs only there.
         id: 'designer.demo', type: 'designer', name: 'Demo',
         goal: 'The whole run in one go: site and view cones, massing with sun, wind and rain, program, the building code, then facade, daylight, air and energy, and the presentation sheet.',
@@ -101,12 +101,12 @@ export const USER_TYPES: UserType[] = [
         // (lib/workflow/designNodes.ts withDesignSteps). Floor area brings the Program step, the board record the Frame step
         // with the presentation sheet.
         // 13 Nov: the Sun & Wind Studio tools in place of the old sun, wind and energy checks, and its rain tools added.
-        // 13 Nov (Sinnie: "can you include those into the demo workflow"): all sixteen Sun & Wind Studio tools again, now
+        // 13 Nov ("can you include those into the demo workflow"): all sixteen Sun & Wind Studio tools again, now
         // that each has the Studio's level of drawings, in the order of the design.
         nodes: ['built.viewcones',
           'built.sw-shadow', 'built.sw-sun-faces', 'built.sw-wind-comfort', 'built.sw-wind-height', 'built.sw-rain-faces', 'built.sw-rain-water', 'built.sw-form',
           'built.fsr',
-          // 17 Nov (Sinnie: "include view cone and building code as a node tool for the demo workflow"): the building code
+          // 17 Nov ("include view cone and building code as a node tool for the demo workflow"): the building code
           // check (VBBL high-building and life-safety requirements) at the head of the Schematic checks; view cones lead the run.
           'built.life-safety',
           'built.sw-glazing', 'built.sw-daylight', 'built.sw-natvent', 'built.sw-airflow', 'built.sw-indoor-temp', 'built.sw-energy', 'built.sw-pv'],
@@ -227,7 +227,7 @@ export const USER_TYPES: UserType[] = [
     ],
   },
   {
-    // 21 Nov (Ruijie: "the entry IS the toolkit — different people design with it"): the people who ask whether a tower
+    // 21 Nov ("the entry IS the toolkit — different people design with it"): the people who ask whether a tower
     // pays and holds together. Every workflow reads the land residual with the KPF lines beside it (office stack against
     // the lot test, cost band against height: engine/kpfFeasibility.ts), the storey height by use and the wind
     // procedure's slenderness band with KPF's higher-risk band (800 ft and 8:1). The residual stays an indicative
@@ -268,7 +268,7 @@ export const USER_TYPES: UserType[] = [
   },
 ]
 
-// Sinnie, 13 Nov ("replace in presets"): the Sun & Wind Studio tools take the place of the checks they overlap in every
+// , 13 Nov ("replace in presets"): the Sun & Wind Studio tools take the place of the checks they overlap in every
 // preset; the old checks stay in the library. City in Nature stays (it is more than rain: canopy, birds, the ledger).
 export const SW_REPLACES: Record<string, string[]> = {
   'built.sun': ['built.sw-shadow', 'built.sw-sun-faces'],

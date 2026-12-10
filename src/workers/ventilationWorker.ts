@@ -1,4 +1,4 @@
-// Runs the ventilation study (engine/ventilationSW.ts, Sinnie Choi's engine) off the main thread: every comfortable hour
+// Runs the ventilation study (engine/ventilationSW.ts's engine) off the main thread: every comfortable hour
 // of the year balances the airflow of every operable floor (about a second for a tall tower). The hourly climate is
 // bundled here only (src/data/sunWindHourly.json); floors and zones arrive prepared (engine/ventilationSWInput.ts).
 import hourly from '../data/sunWindHourly.json'

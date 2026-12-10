@@ -1,5 +1,5 @@
 // Left panel of the guided app (Massing and Schematic): the design tools of the step as a row of icons, each with one
-// or two key words under it (Ruijie, 6 Nov: "only leave the icon shown and one or two key words … once the user hover
+// or two key words under it (6 Nov: "only leave the icon shown and one or two key words … once the user hover
 // their mouse over the icon, then reveal the functions in whole"). Hovering or focusing an icon shows the tool's full
 // name and what it does; clicking it opens its controls below the row (one tool at a time, remembered per step).
 // Tools come from the registry (registry.ts). Massing shows only the current step's tools (Site = site and Rhino
@@ -69,11 +69,11 @@ export default function ToolPanel({ embedded = false, only, step: forStep }: { e
   const stepTools = useMemo(() => (only ? DESIGN_TOOLS.filter((t) => only.includes(t.id)) : phase === 'basic' ? toolsForStep(tools, step) : tools), [tools, phase, step, only])
   // No tower yet: Volume offers to place one; Program and Schematic point there (their tools shape a tower).
   // A check's own controls (`only`) show with or without a tower: "Start your massing" belongs to the Massing tool alone
-  // (16 Nov, Sinnie: "this start your massing should only exist when im on the massing tool").
+  // (16 Nov: "this start your massing should only exist when im on the massing tool").
   const empty: 'place' | 'none' | null = !noTower || only || (phase === 'basic' && NO_TOWER_STEPS.has(step)) ? null : phase === 'basic' && step === 'volume' ? 'place' : 'none'
   // No tower on Volume: only the tools that make towers stay (Generate), and none opens until it is picked.
   // With a tower, a tool that only leads an empty site (Generate) moves inside another one (Massing).
-  // 13 Nov (Sinnie): before any tower, the Massing tool offers only its three starts (MassingStart); no other tool shows.
+  // 13 Nov: before any tower, the Massing tool offers only its three starts (MassingStart); no other tool shows.
   const shown = empty ? [] : stepTools.filter((t) => !t.emptyOnly)
   // The open tool, per step (Massing) or stage: the one picked here before, else the first that opens by default.
   const where = only ? `node:${only.join(',')}` : phase === 'basic' ? `basic:${step}` : phase
@@ -109,7 +109,7 @@ export default function ToolPanel({ embedded = false, only, step: forStep }: { e
       {/* a check that opens with one control set shows it directly (its name is in the phase panel's header) */}
       {shown.length > 0 && !(only && shown.length === 1) && (
         <div role="tablist" aria-label="Design tools" data-testid="tool-row"
-          // One row (Sinnie, 13 Nov: "fit this into one row"): equal columns that share the panel's width.
+          // One row (13 Nov: "fit this into one row"): equal columns that share the panel's width.
           className="grid auto-cols-fr grid-flow-col gap-0.5 border-b border-line px-2 py-1.5">
           {shown.map((t, i) => <ToolTile key={t.id} tool={t} active={t.id === activeId} tabStop={activeId ? t.id === activeId : i === 0} panelOpen={!!activeId} onPick={() => pick(t.id)} onKey={onKey} />)}
         </div>

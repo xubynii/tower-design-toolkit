@@ -1,4 +1,4 @@
-// A font file the viewer adds (Ruijie, 17 Nov: "users can also download and upload the font type they want"): what
+// A font file the viewer adds (17 Nov: "users can also download and upload the font type they want"): what
 // it is (TrueType, OpenType, WOFF, WOFF2 by its magic bytes, never by its name alone), its family name read from its
 // own name table (TrueType, OpenType and WOFF; a WOFF2 is Brotli-packed, so the file's name stands in), a size guard,
 // and a load probe through the FontFace API, which is what will draw it. Pure apart from the probe, which the test

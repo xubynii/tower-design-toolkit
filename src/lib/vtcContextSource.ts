@@ -1,12 +1,12 @@
 // Where the competition context comes from, in this order:
 //   1. your own model, read in this browser and kept in its own storage (IndexedDB; nothing is uploaded): a copy of
 //      Buildner's "Vancouver Tall Base Model.3dm" (lib/vtcContextBuild.ts), or since 17 Nov any other 3DM, OBJ, glTF or
-//      IFC model (lib/vtcContextAny.ts; Ruijie: "let users upload any model of their own", no block required). You chose
+//      IFC model (lib/vtcContextAny.ts; "let users upload any model of their own", no block required). You chose
 //      it, so it comes first, also on a developer's computer;
 //   2. public/local/vtc_context.json on a developer's computer (tools/build_vtc_context.py, git-ignored; never on the
 //      published site);
 //   3. the included context, public/context/vtc/context.json: the same derived outlines, heights and simplified meshes,
-//      shipped with the app so the competition site opens with its context without a download (Ruijie, 13 Nov). The
+//      shipped with the app so the competition site opens with its context without a download (13 Nov). The
 //      brief (p.36) gives the materials "for the sole purpose of an academic exercise", to be used "at the participant's
 //      discretion", and Buildner's terms restrict only the paid template package; the model itself is not shipped.
 // Every reader of the context (context.ts, useSolarAccess, vtcNeighbours, vtcShadeContext) follows this store, so adding
@@ -31,7 +31,7 @@ interface VtcSourceState {
   /** Why the last file was refused, or a note that this browser could not keep it. */
   error: string
   /** For source 'browser': 'base' = a copy of Buildner's base model (its own reader); 'model' = any other model, read by
-   *  lib/vtcContextAny.ts (Ruijie, 17 Nov). */
+   *  lib/vtcContextAny.ts (17 Nov). */
   own: 'base' | 'model' | null
   /** What was assumed while reading your own model (units, up axis, where it was placed, the site line). */
   notes: string[]
@@ -160,7 +160,7 @@ export const CONTEXT_ACCEPT = '.3dm,.obj,.glb,.gltf,.ifc'
 const isRhino = (bytes: Uint8Array) => new TextDecoder().decode(bytes.slice(0, 32)).startsWith('3D Geometry File Format')
 
 /**
- * Reads a model as the competition context (Ruijie, 17 Nov: any model, no block required): Buildner's base model through
+ * Reads a model as the competition context (17 Nov: any model, no block required): Buildner's base model through
  * its own reader, every other Rhino, OBJ, glTF or IFC file through lib/vtcContextAny.ts. Kept in this browser and shown
  * in place of the included context. Resolves false when the file cannot be read.
  */

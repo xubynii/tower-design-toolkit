@@ -1,4 +1,4 @@
-// User-created nodes' icons, kept apart from the nodes themselves (Ruijie, 7 Nov: "Changing an icon must not change how a
+// User-created nodes' icons, kept apart from the nodes themselves (7 Nov: "Changing an icon must not change how a
 // node behaves"): a node package (lib/communityStore.ts) holds what it does; this store holds only how it looks, keyed by
 // the node's id. Each icon records where it came from and the style pack it was made with, so a new style pack never
 // silently redraws it. Uploaded originals are kept whole in this browser's IndexedDB (a restyled copy never replaces

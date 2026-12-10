@@ -1,5 +1,5 @@
 // Plan framing for the observer's corner map, ported from Vista (RuijieLiu6/vancouver-tall-view-tool,
-// explorer/inset-camera.js, read 6 Nov 2026). Ruijie (6 Nov): "on the bottom always show where is the proposed tower
+// explorer/inset-camera.js, read 6 Nov 2026). (6 Nov) "on the bottom always show where is the proposed tower
 // and the observer, refer to how Vista build this function". The frame holds every point inside the padding, at least
 // `minHalf` metres from its centre to its edge, and stays inside the model's coverage when it can; when coverage cannot
 // hold the frame it keeps the points (never crops one) and reports `extentExceeded`, so the map can outline the edge.

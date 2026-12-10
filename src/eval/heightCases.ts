@@ -1,4 +1,4 @@
-// Evaluation cases for "Height references & suggestion" (built.heights, after Vista v37, Ruijie Liu), on the real data:
+// Evaluation cases for "Height references & suggestion" (built.heights, after Vista v37), on the real data:
 // zoning lookups at known parcels, a DD site with no number, the controlling source of the combined limit at Queen
 // Elizabeth Park cone points, the frame conversion onto the City's own zoning layer, and Vista's stacked-block rule.
 // Data is read from public/ (Node: the file system; browser: the app's own ./data), loaded once.
@@ -74,7 +74,7 @@ export const HEIGHT_CASES: EvalCase[] = [
     id: 'HGT-QE', node: 'built.heights', type: 'definition', title: 'Queen Elizabeth Park cones: the combined limit names its controlling source and kind',
     input: 'Case 5 site (491636, 5458756), inside 3.2.3; case 3 site (491272.2, 5458589.7), inside 3.2.2 only; real terrain',
     expected: 'Case 5: 3.2.3, City-sourced estimate (its CONE_PARAMS flag). Case 3: 3.2.2, study surface, team assumption, with "not a City ceiling"',
-    basis: 'Ruijie, 3 Nov: the 8 CONE_PARAMS cones keep the City-sourced estimate, the other 16 use Vista\'s study surface labelled as an assumption; the lowest controls', basisFlag: 'team_assumption',
+    basis: ', 3 Nov: the 8 CONE_PARAMS cones keep the City-sourced estimate, the other 16 use Vista\'s study surface labelled as an assumption; the lowest controls', basisFlag: 'team_assumption',
     run: async () => {
       const d = await load()
       const at = (p: Pt) => suggestAt(p, { policy: d.policy, surfaces: d.surfaces, ground: d.groundAt(p), origin: ORIGIN })
@@ -122,7 +122,7 @@ export const HEIGHT_CASES: EvalCase[] = [
     id: 'HGT-I', node: 'built.heights', type: 'typical', title: "Imagine Vancouver: every Vista building joins Vista's table, and every lowered part clears the surfaces over it",
     input: "All 62,000 parts of Vista's own buildings (public/data/vista_buildings, less the OpenStreetMap fill beyond Vista's model), seated on the Real Vancouver ground; With view cones",
     expected: "no part missing from Vista's table; 44,402 buildings with a zoning number; every lowered part's roof ≤ lowest surface − 0.1 m (or zero height); both kinds of surface cut somewhere",
-    basis: 'Vista v37 imagine-city-engine.js (0.1 m clearance, one scale per connected assembly); Ruijie: never a guessed height', basisFlag: 'verified',
+    basis: 'Vista v37 imagine-city-engine.js (0.1 m clearance, one scale per connected assembly); never a guessed height', basisFlag: 'verified',
     run: async () => {
       const d = await load()
       const [{ loadVistaBuildings, seatVista }, { prepareImagine, imagine }] = await Promise.all([import('../lib/vistaBuildings'), import('../engine/imagine')])

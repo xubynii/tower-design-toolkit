@@ -1,4 +1,4 @@
-// Previous / Next through the protected views in Observer (Ruijie, 6 Nov: "build a next and previous button … refer to
+// Previous / Next through the protected views in Observer (6 Nov: "build a next and previous button … refer to
 // how Vista build this function"; Vista explorer.js stepViewpoint): the picker's order, wrapping at both ends.
 import { CONES } from '../engine/viewCones'
 

@@ -1,4 +1,4 @@
-// Hourly energy use against Vancouver's TEUI / TEDI / GHGI as Sinnie Choi's Sun & Wind Studio computes it: a TypeScript
+// Hourly energy use against Vancouver's TEUI / TEDI / GHGI as the Sun & Wind Studio computes it: a TypeScript
 // port of energy.js modelHourly (the ISO 13790 simple hourly method, 5R1C, as in ETH Zurich's open-source
 // RC_BuildingSimulator), with her per-program operation, schedules and residential profiles, plant efficiencies that
 // follow the outdoor temperature, and her indicative City of Vancouver rezoning targets; study.js zoneGlazing; and core.js
@@ -9,7 +9,7 @@
 // dimmed by the monthly daylight share of each floor (the daylight port's dsf) for programs not lived in around the clock.
 // Her app runs this model whenever the hourly weather is loaded (her monthly model is only its fallback).
 //
-// Checked against her own code: tools/sunwind-energy-fixtures.cjs records src/engine/energy.fixtures.json and
+// Checked against its own code: tools/sunwind-energy-fixtures.cjs records src/engine/energy.fixtures.json and
 // energySW.test.ts reproduces every case.
 import { ORI, STRATS, zoneFor, face, faceOffset, type DlMask, type Ori, type SkyPrep, type Zone } from './daylightSW'
 

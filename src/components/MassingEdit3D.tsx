@@ -1,5 +1,5 @@
-// Editing the selected tower's blocks on the model while the Massing tool is open (Form step), after Sinnie Choi's
-// Downtown Massing Tool (scene3d.js: Face / Mass, ported with her permission, 6 Nov 2026). Ruijie (6 Nov): "lock the
+// Editing the selected tower's blocks on the model while the Massing tool is open (Form step), after 's
+// Downtown Massing Tool (scene3d.js: Face / Mass, ported with permission, 6 Nov 2026). (6 Nov) "lock the
 // screen at a certain scale of the model and allow the user to directly toggle on the model to alter the massing".
 //   - The view frames the tower and stays at that scale: zoom and pan are locked, orbiting about the tower is free
 //     (the Massing panel unlocks it or frames it again).
@@ -42,7 +42,7 @@ const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isCo
 /** True when editing on the model is live: Massing open on the Form step, a box tower selected, nothing else using the view. */
 export function useMassingEditLive(): Tower | null {
   const on = useBlockEdit((s) => s.on)
-  // Select › Face on the rail edits faces of the selected box tower too (16 Nov, Sinnie).
+  // Select › Face on the rail edits faces of the selected box tower too (16 Nov).
   const faceSelect = useDraw((s) => s.tool === 'select' && s.selMode === 'face')
   const phase = useStore((s) => s.phase)
   const placing = useStore((s) => s.placing)

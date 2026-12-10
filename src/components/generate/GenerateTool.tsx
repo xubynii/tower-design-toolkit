@@ -1,5 +1,5 @@
-// "Generate" on the Form step: Sinnie Choi's massing generator from her Downtown Massing Tool (engine/dtmassGen.ts,
-// ported with her permission, 6 Nov 2026). Pick a typology, enter the brief (target area, mix, floorplate, height
+// "Generate" on the Form step: the massing generator from the Downtown Massing Tool (engine/dtmassGen.ts,
+// ported with permission, 6 Nov 2026). Pick a typology, enter the brief (target area, mix, floorplate, height
 // target), see the massing on the site with requested against generated area, conflicts and notes, then place it: the
 // project's towers are replaced in one undo step (lib/generateStore.ts).
 import { useMemo, useState } from 'react'
@@ -58,9 +58,9 @@ export default function GenerateTool() {
     <div className="space-y-3 px-3 py-3 text-xs" data-testid="generate-tool">
       <p className="flex items-center gap-1.5 text-meta text-muted">
         <Sparkles size={13} className="shrink-0 text-accent" />
-        <span>Sinnie Choi's massing generator, from her <a href="https://github.com/xubynii/dtmass" target="_blank" rel="noreferrer" className="text-accent underline">Downtown Massing Tool</a></span>
+        <span>the massing generator, from the <a href="https://github.com/xubynii/dtmass" target="_blank" rel="noreferrer" className="text-accent underline">Downtown Massing Tool</a></span>
         <Help label="About Generate">
-          Choose a typology and a brief: target floor area, program mix, preferred floorplate and an optional height target. The generator lays out whole storeys by use: shops and restaurant at grade, amenity and office in the podium, hotel and homes in the tower, and says where the result differs from the brief and why. Place it to replace this site's towers (Undo brings them back). Ported with her permission; her setback and by-law lookups stay in her tool, the Toolkit's own checks run on the result.
+          Choose a typology and a brief: target floor area, program mix, preferred floorplate and an optional height target. The generator lays out whole storeys by use: shops and restaurant at grade, amenity and office in the podium, hotel and homes in the tower, and says where the result differs from the brief and why. Place it to replace this site's towers (Undo brings them back). Ported with permission; her setback and by-law lookups stay in her tool, the Toolkit's own checks run on the result.
         </Help>
       </p>
 

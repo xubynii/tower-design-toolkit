@@ -1,4 +1,4 @@
-// The streets along the Real Vancouver study site (Ruijie, 7 Nov): each with its City name, its right-of-way measured
+// The streets along the Real Vancouver study site (7 Nov): each with its City name, its right-of-way measured
 // across to the facing lots, the site's frontage on it, and the street type the user picks (Retail · Arterial · Local),
 // never guessed. A lane is marked as a lane. Shown in Your site and in Ground & public realm; the public realm checks
 // read the same types (lib/siteStreets.ts keeps them in the study site, so they save and undo with the design).

@@ -1,4 +1,4 @@
-// The Architectural set (Sinnie, 13 Nov: "add architectural set to the presentation presets, and this architectural
+// The Architectural set (13 Nov: "add architectural set to the presentation presets, and this architectural
 // set should include all the drawings produced by the nodes of the workflow selected"). Every check that is on in the
 // workflow has its results drawn once in a hidden host (components/boards/CaptureHost.tsx, the same results the right
 // panel shows), each drawing there becomes a board image, and the images go onto analysis sheets by workflow phase.

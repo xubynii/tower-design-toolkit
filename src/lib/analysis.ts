@@ -1,4 +1,4 @@
-// The analysis switch (process rail; Ruijie, 6 Nov: "they could choose to run analysis or not"). The checks a user has
+// The analysis switch (process rail; , 6 Nov: "they could choose to run analysis or not"). The checks a user has
 // switched on stay remembered either way (store `enabled`, saved in the project file); with analysis off they don't
 // run, and their results, readouts and overlays are hidden until it is back on.
 import { useStore } from '../store'

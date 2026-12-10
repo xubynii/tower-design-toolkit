@@ -1,4 +1,4 @@
-// The filled, many-coloured drawings for the toolkit's meaning icons (Ruijie, 7 Nov: "redesign all the icons refer to
+// The filled, many-coloured drawings for the toolkit's meaning icons (7 Nov: "redesign all the icons refer to
 // the design of Gmail or Google Icons make them actual patterns instead of vector lineworks"). The style only, not
 // their artwork: bold geometric pieces with flat fills, a few tones of the icon's own hue and one accent piece, and
 // where two pieces overlap the overlap reads darker (multiply). Every drawing here is ours, on the same 24-unit grid as

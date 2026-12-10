@@ -1,4 +1,4 @@
-// Address and neighbourhood search for Real Vancouver (after Vista v34 address-search.js, Ruijie Liu). Online only:
+// Address and neighbourhood search for Real Vancouver (after Vista v34 address-search.js). Online only:
 // City civic address points and local areas come from the City of Vancouver open-data portal (one export per session,
 // no typed text in it), and typed text goes to the BC Address Geocoder for live suggestions. Typo-tolerant matching
 // runs here, on City records, and every suggestion is an actual City record or geocoder result; approximate ones are

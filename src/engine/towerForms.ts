@@ -1,6 +1,6 @@
-// Tower forms from Sinnie Choi's Downtown Massing Tool (github.com/xubynii/dtmass, src/form.js, after the Supertall
+// Tower forms from the Downtown Massing Tool (github.com/xubynii/dtmass, src/form.js, after the Supertall
 // Massing Lab): Tapered shaft, Twisting tower, Set-back tiers and Shifted stack, with her parameters, defaults and the
-// same per-storey rules (16 Nov, Sinnie: the Typology tab should "include the typologies like stepping, twisting, etc.
+// same per-storey rules (16 Nov: the Typology tab should "include the typologies like stepping, twisting, etc.
 // that were from the massing tool"). Here a form becomes the tower's stacked blocks above its podium: one block per
 // storey run that shares a plate (tiers and stacks), or per storey for tapers and twists (grouped when a tower has more
 // than MAX_BLOCKS storeys), so floors, area, checks, Scale and the block editor keep working on it. The podium blocks are

@@ -1,4 +1,4 @@
-// Design tokens for code that draws in JavaScript: the 3D scene, SVG wires, charts and canvases (Ruijie, 7 Nov, design
+// Design tokens for code that draws in JavaScript: the 3D scene, SVG wires, charts and canvases (7 Nov, design
 // system §3–§4, §9). The same values as src/index.css @theme (CSS reads those; this file mirrors them, and
 // design/tokens.test.ts fails if the two drift). Colour by meaning, four separate roles:
 //   UI      interface surfaces, text, action and selection (blue is only for interaction and selection)
@@ -61,7 +61,7 @@ export const RADIUS = { control: 8, panel: 12, float: 16 } as const
 export const SPACE = [4, 8, 12, 16, 24, 32, 48] as const
 export const MOTION = { fast: 120, base: 200, slow: 300, ease: 'cubic-bezier(0.2, 0, 0, 1)' } as const
 
-/** The landing page's atmosphere (Ruijie, 7 Nov): mood colours for the background light only. Never a phase, an action,
+/** The landing page's atmosphere (7 Nov): mood colours for the background light only. Never a phase, an action,
  *  a selection, a status, a model material or a data scale. Same values as src/index.css --atmo-*. */
 export const LANDING = {
   atmosphere: {
@@ -71,7 +71,7 @@ export const LANDING = {
   },
 } as const
 
-/** Each mode's frame gradient (Ruijie, 17 Nov): siblings of the landing atmosphere in other colours, mood only, like it.
+/** Each mode's frame gradient (17 Nov): siblings of the landing atmosphere in other colours, mood only, like it.
  *  Same values as src/index.css --model-* and --present-*. */
 export const MODE_ATMOSPHERE = {
   model: { base: '#fffaf1', honey: '#ffd27f', apricot: '#ffb488', mint: '#a9e3c4', sky: '#b9dcf6' },

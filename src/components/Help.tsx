@@ -1,4 +1,4 @@
-// A "?" that holds a tool's description (Ruijie, 5 Nov: "for any texts that is meant to be a description of a tool
+// A "?" that holds a tool's description (5 Nov: "for any texts that is meant to be a description of a tool
 // function, collapse them into a ? that has a pop up panel when you hover over it"). The panel opens on hover or keyboard
 // focus, stays while the pointer is over it (links inside can be clicked), pins on click (touch), and closes on Esc. It
 // is drawn in a portal at a fixed position, so scrolling panels never clip it. Screen readers get the same text as the

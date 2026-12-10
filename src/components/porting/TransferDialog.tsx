@@ -1,9 +1,9 @@
-// The transfer centre (Ruijie's Result B brief, 9 Nov, step 1): one Import and one Export entry in the project bar
+// The transfer centre (the Result B brief, 9 Nov, step 1): one Import and one Export entry in the project bar
 // open this dialog on the matching tab. It starts with the person's purpose (lib/porting/capabilities.ts says which
 // are implemented), shows what the chosen route needs and what it will do, and only the footer's named action does it:
 // nothing is downloaded, replaced or installed by opening the dialog or choosing a file. It routes to the existing
 // readers, writers and dialogs (the model import dialog, the phase-package preview, the node builder) and adds none.
-// 17 Nov (Ruijie: "simplify the text further, and develop an icon for each of the five options … Bring in a 3D model is
+// 17 Nov ("simplify the text further, and develop an icon for each of the five options … Bring in a 3D model is
 // really the same as the Import in Massing"): the purposes are icon tiles with one or two words (the full name and what
 // it does on hover), each pane is one line and its action with the route behind a fold, and 3D model shows the same
 // platform tiles and upload notes as the Massing tool's Import (import/RhinoImportPanel.tsx), running the same import.
@@ -84,7 +84,7 @@ export default function TransferDialog() {
           </div>
           <span className="text-meta text-muted">{PROJECT_NAME[project]}</span>
           <button type="button" onClick={close} aria-label="Close" data-testid="transfer-close" className="ml-auto rounded-lg p-1 text-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"><X size={15} aria-hidden /></button>
-          {/* Ruijie, 17 Nov: the purposes in one row under Import / Export, starting under the title; the chosen one in colour, the rest grey. */}
+          {/* , 17 Nov: the purposes in one row under Import / Export, starting under the title; the chosen one in colour, the rest grey. */}
           <div role="radiogroup" aria-label={tab === 'import' ? 'What to bring in' : 'What to take out'} data-testid="transfer-purposes" className="-ml-[26px] flex basis-full flex-wrap items-center gap-1 pb-1">
             {list.map((c) => (
               <IconTile key={c.key} size="sm" greyUnlit className="w-[5.75rem]!" role="radio" aria-checked={purpose === c.key} disabled={!c.enabled} data-testid={`purpose-${c.key}`} onClick={() => setPurpose(c.key)}

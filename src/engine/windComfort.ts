@@ -1,4 +1,4 @@
-// Pedestrian wind comfort: a port of the wind engine of Sinnie Choi's Sun & Wind Studio
+// Pedestrian wind comfort: a port of the wind engine of the Sun & Wind Studio
 // (github.com/xubynii/sun-wind-studio, study.js runWind / summarise / runWindStudy and core.js buildSiteRaster /
 // towerRaster / plazaCellsAt / rasterTri / dilate / roseFor / periodInfo, at commit c24addb, 16 Nov 2026), rewritten
 // in TypeScript for the Toolkit's model. Her method, unchanged: a two-dimensional D2Q9 lattice-Boltzmann flow at
@@ -6,7 +6,7 @@
 // with and without the tower; speeds are ratios to the free wind far from any building, scaled by the site wind (one
 // case) or by each of eight sectors of a seasonal wind rose; Lawson comfort bands on the mean speed; a downwash
 // allowance from the tower's height against its neighbours, and the effect of a podium, a canopy, corner treatment and
-// plaza shelter. Every constant below is hers; src/engine/windComfort.test.ts holds her outputs (recorded from her code
+// plaza shelter. Every constant below is hers; src/engine/windComfort.test.ts holds her outputs (recorded from the code
 // by tools/sunwind-fixtures.cjs) and this port must reproduce them. Reuse of her code is asked for in
 // 04 Tool Plan/permissions/DRAFT_MESSAGES.md §1c (her written OK is still pending): this branch stays unmerged until then.
 // Indicative, not CFD: it shows where a massing accelerates or shelters the wind, not absolute values (her own note).
@@ -313,7 +313,7 @@ export function periodInfo(p: Period): PeriodInfo {
   return { days, monthDays, full, label: full ? 'whole year' : `${MONTHS[a.m]} ${a.d} – ${MONTHS[b.m]} ${b.d}` }
 }
 
-/** The eight-sector rose of a period: frequency and frequency-weighted mean speed from her monthly roses (study.js roseFor). */
+/** The eight-sector rose of a period: frequency and frequency-weighted mean speed from the monthly roses (study.js roseFor). */
 export function roseFor(pi: PeriodInfo): RoseSector[] {
   const names = rose.names as string[], dirs = rose.dirs as number[], monthly = rose.monthly as { f: number; s: number }[][]
   const out: RoseSector[] = names.map((name, i) => ({ dir: dirs[i], name, f: 0, s: 0 }))

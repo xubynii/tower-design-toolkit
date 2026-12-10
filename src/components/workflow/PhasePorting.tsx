@@ -1,4 +1,4 @@
-// Phase packages (Ruijie, 8 Nov: "Preview imports and distinguish merging from replacing phase content"), since 9 Nov
+// Phase packages (8 Nov: "Preview imports and distinguish merging from replacing phase content"), since 9 Nov
 // reached through the transfer centre (components/porting/TransferDialog.tsx): the package of one phase, and the preview
 // of what importing one would do. Three kinds of file, never mixed up:
 //   Phase package (.json, tower-studio-phase@1): this phase's tools, their connections and the links to other phases,

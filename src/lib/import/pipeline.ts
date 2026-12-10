@@ -13,7 +13,7 @@ import type { RawImport } from './types'
 export type Placement = 'keep' | 'centre' | 'utm' | 'custom' | 'anchor' | 'earth'
 
 /**
- * Aligning an uploaded model to the map (Rhino item 11, after Vista's georeference.js, Ruijie Liu): a point of the model
+ * Aligning an uploaded model to the map (Rhino item 11, after Vista's georeference.js): a point of the model
  * (file plan, scaled to metres) lands on a point of the project (project frame), turned by `turn` degrees
  * counter-clockwise on top of the north rotation. 'earth' uses the file's Earth anchor for the model point.
  */

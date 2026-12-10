@@ -25,7 +25,7 @@ interface SolarState {
   /** The team's reading of each space that is not in Table 1 (default: unresolved). */
   readings: Record<string, Reading>
   /**
-   * The sun-hours map's area per project when the user has set it (Ruijie, 4 Nov: placing a building makes a simulation
+   * The sun-hours map's area per project when the user has set it (4 Nov: placing a building makes a simulation
    * area; "add a function to modify the boundary"); absent, the automatic 1,280 m square around the tower. This browser
    * session only (not in the project file).
    */

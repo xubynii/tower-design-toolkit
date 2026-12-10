@@ -1,4 +1,4 @@
-// The fonts the board composer offers (Ruijie, 17 Nov: "an option to change the font, and users can also download and
+// The fonts the board composer offers (17 Nov: "an option to change the font, and users can also download and
 // upload the font type they want"). Built in: Inter (the app's own face, loaded by src/index.css) and four more SIL
 // Open Font Licence faces shipped in public/fonts/<id>/ with their licence files, so the offline app never calls a
 // font server. More come from the free sources listed here (a link, nothing sent) or from the viewer's own files

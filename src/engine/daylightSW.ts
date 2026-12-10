@@ -1,4 +1,4 @@
-// Climate-based daylight for LEED v4.1 EQ Daylight, as Sinnie Choi's Sun & Wind Studio computes it: a TypeScript port of
+// Climate-based daylight for LEED v4.1 EQ Daylight, as the Sun & Wind Studio computes it: a TypeScript port of
 // her physics.js (NOAA sun position for every hour of the CWEC typical year, Perez 1990 all-weather sky on each vertical
 // face, Perez 1990 luminous efficacy, LM-83 occupied hours 8:00–18:00 clock time) and the daylight half of study.js
 // (daylightFloor, dlSky, obstructionAngles, dfFactor, aseHours, aseFloor, daylightTower, aseTower, floorSig, zoneFor,
@@ -12,7 +12,7 @@
 // sun azimuth and counts the occupied hours with ≥ 1,000 lux of direct sun through the window band after the zone's
 // shading device. Her frame: +y is north, plates turn counter-clockwise by `rot` radians, faces are the four cardinal ones.
 //
-// Checked against her own code: tools/sunwind-daylight-fixtures.cjs records src/engine/daylight.fixtures.json and
+// Checked against its own code: tools/sunwind-daylight-fixtures.cjs records src/engine/daylight.fixtures.json and
 // daylightSW.test.ts reproduces every case. The same Float32 / Float64 arrays as hers, in the same order, so the numbers
 // agree to the last bit or nearly so.
 

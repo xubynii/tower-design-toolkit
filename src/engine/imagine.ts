@@ -1,4 +1,4 @@
-// Imagine Vancouver (after Vista v37 explorer/imagine-city-engine.js, Ruijie Liu): every Vista building under three
+// Imagine Vancouver (after Vista v37 explorer/imagine-city-engine.js): every Vista building under three
 // scenarios, compared building by building.
 //   existing  the model's own heights (each part's height source said: LiDAR 2022, City 2009, OSM tag or floors, or a
 //             type estimate that never reads as measured).

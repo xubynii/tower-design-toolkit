@@ -1,4 +1,4 @@
-// Text on the model only when the pointer asks for it (Ruijie, 7 Nov: "use different method to hide as much text as
+// Text on the model only when the pointer asks for it (7 Nov: "use different method to hide as much text as
 // possible, for example the height texts on the model could be shown only when your mouse touch on the model"). Two
 // signals for components/Label.tsx: which object the pointer is on (a tower's name and height show while it is touched),
 // and whether the pointer is over the 3D view at all (street and place names show only then). Warnings never hide.

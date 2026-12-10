@@ -1,4 +1,4 @@
-// Ground-level use of each competition context building (Ruijie, 6 Nov: "one with the surround program and the legend").
+// Ground-level use of each competition context building (6 Nov: "one with the surround program and the legend").
 // The base model's Ground Level Use Plan hatches (ctx.ground_uses) say what each piece of street level is used for.
 // - A piece standing on the ground takes the use covering most of its footprint (sampled on a grid of about 1 m).
 // - A piece that starts above the ground (a tower on its podium) takes the lobby use beneath it: the largest use other

@@ -17,8 +17,8 @@ export const F2F_MARGIN = 0.4
 
 const SOURCE: Record<F2fUse, Source> = {
   residential: { label: 'Dobson, Vertical Studio deck (City of Vancouver, Higher Buildings Policy review): KPF residential test fits, about 3.05 m per added storey (second-hand)', page: 'p.73' },
-  hotel: { label: 'Toolkit generator presets (dtmassGen.ts GEN_F2F, from Sinnie Choi’s model.js); Allen & Iano, The Architect’s Studio Companion, 6th ed., floor sandwich', page: 'pp.206, 208' },
-  office: { label: 'Toolkit generator presets (dtmassGen.ts GEN_F2F, from Sinnie Choi’s model.js); Allen & Iano, The Architect’s Studio Companion, 6th ed., floor sandwich', page: 'pp.206, 208' },
+  hotel: { label: 'Toolkit generator presets (dtmassGen.ts GEN_F2F, from ’s model.js); Allen & Iano, The Architect’s Studio Companion, 6th ed., floor sandwich', page: 'pp.206, 208' },
+  office: { label: 'Toolkit generator presets (dtmassGen.ts GEN_F2F, from ’s model.js); Allen & Iano, The Architect’s Studio Companion, 6th ed., floor sandwich', page: 'pp.206, 208' },
 }
 const LABEL: Record<F2fUse, string> = { residential: 'Residential', hotel: 'Hotel', office: 'Office' }
 

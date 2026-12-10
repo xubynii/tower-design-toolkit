@@ -1,4 +1,4 @@
-// View cones as 3D solids seen from their viewpoints, and what meets them (Ruijie, 3 Nov: "make them read as a cone as a
+// View cones as 3D solids seen from their viewpoints, and what meets them (3 Nov: "make them read as a cone as a
 // 3 dimensional geometry, so it could show how it interacts with the existing building mass"). Real Vancouver only.
 // - A cone with an estimate is a solid with its apex at the viewpoint (origin, eye level Lv): lower face the estimate
 //   Z = Lv + k·D, upper face the sight line to the MRDEM-30 skyline (a visual construction; a fixed cap where no skyline

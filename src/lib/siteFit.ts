@@ -1,4 +1,4 @@
-// The view fits the site once it is chosen (16 Nov, Sinnie: "after selecting the site, it should automatically zoom
+// The view fits the site once it is chosen (16 Nov: "after selecting the site, it should automatically zoom
 // into the site to fit the page"). Whatever chose it (an address, a lot on the map, combined lots, a boundary file, the
 // default block), when Real Vancouver's site outline changes the view flies to frame the lot with a small margin, inside
 // the part of the screen the panels leave free, the chosen north up (VistaLook flyToFit). Restoring a saved session does

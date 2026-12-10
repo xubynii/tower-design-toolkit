@@ -127,7 +127,7 @@ interface Drag {
 }
 
 /**
- * A move as it is applied. Since 6 Nov (Ruijie: "No need to confirm every time when you make a change … get rid of
+ * A move as it is applied. Since 6 Nov ("No need to confirm every time when you make a change … get rid of
  * confirmation of changes in general") a move is written at once as one undo step; `proposal` stays null and only
  * `applied` keeps what the last move lined up with, for the toolbar to say.
  */

@@ -1,4 +1,4 @@
-// The cover's travelling dots: the route they take through the workflow (Ruijie, 7 Nov: "the travelling dots will go in
+// The cover's travelling dots: the route they take through the workflow (7 Nov: "the travelling dots will go in
 // the loop two times before moving to the next step"). Forward wires run in the workflow's order; when the run reaches
 // the node a loop returns from, the dots go back along the return connection and through the loop's steps again, twice,
 // and only then move on. Pure, so it is tested without a screen (coverRun.test.ts).

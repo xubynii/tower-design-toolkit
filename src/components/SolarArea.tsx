@@ -1,4 +1,4 @@
-// The sun-hours map's boundary, editable (Ruijie, 4 Nov: "when you click site and place a building it automatically
+// The sun-hours map's boundary, editable (4 Nov: "when you click site and place a building it automatically
 // makes a simulation area; add a function to modify the boundary"). SolarAreaEditor draws the area's outline with
 // handles on the map (inside SolarOverlay, model frame z up): drag a corner or a side to resize it, the middle to move
 // it; the solar run starts again when the handle is let go. SolarAreaControls is the panel part (the Site step and the

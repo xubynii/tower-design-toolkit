@@ -1,6 +1,6 @@
 // Right panel of the guided app: Your site, the analysis results (Results & evidence) and the Trace. Present adds its own
 // tabs (Present, and Render once components/RenderTab.tsx exists). The design tools are in the left panel (tools/ToolPanel).
-// Your site (Ruijie, 5 Nov: "move the property and information tab on the right side … keep the left side only things")
+// Your site (5 Nov: "move the property and information tab on the right side … keep the left side only things")
 // opens by itself in the Site step.
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
 import ClimateDrawings from './ClimateDrawings'
@@ -128,9 +128,9 @@ export default function RightPanel({ only }: { only?: Tab } = {}) {
   const step = useStep((s) => s.step)
   const present = phase === 'present'
   const siteStep = phase === 'basic' && step === 'site'
-  // The open design tool's tools (Site, Massing, Program…) live here, in the Design tab (16 Nov, Sinnie: "move these to
+  // The open design tool's tools (Site, Massing, Program…) live here, in the Design tab (16 Nov: "move these to
   // the right"): the phase panel on the left keeps the steps and the tool's name; its tool row and controls are here.
-  // 16 Nov (Sinnie, on the Design tab's tool row: "remove these tools"): no design tools in this panel; Massing's
+  // 16 Nov (on the Design tab's tool row: "remove these tools"): no design tools in this panel; Massing's
   // options, Basement included, are in the left panel. `designOpen` stays false so the tab logic below is unchanged.
   const active = ''
   const designOpen = false as boolean
@@ -165,7 +165,7 @@ export default function RightPanel({ only }: { only?: Tab } = {}) {
     if (useStore.getState().selectedNode) setTab('results')
   }, [resultsSeq])
   // Tower position open (Form step): its Properties tab comes first and opens; closing the tool goes back to the results.
-  // 13 Nov: the original panel again (Sinnie: "also revert the right panel"), plus two things added since: a design tool
+  // 13 Nov: the original panel again ("also revert the right panel"), plus two things added since: a design tool
   // that is on (the rail beside this panel) shows its options in Properties, and a newly set site opens Your site.
   const drawing = useDraw((s) => s.tool !== 'select') && !present
   const positioning = (useTowerPosition((s) => s.on) || drawing) && !present
@@ -179,7 +179,7 @@ export default function RightPanel({ only }: { only?: Tab } = {}) {
   const tabsAll: { id: Tab; label: string }[] = present
     ? [{ id: 'present', label: 'Present' }, ...(RenderTab ? [{ id: 'render' as Tab, label: 'Render' }] : []), { id: 'results', label: 'Results' }, { id: 'trace', label: 'Trace' }]
     : [...(designOpen ? [{ id: 'design' as Tab, label: 'Design' }] : []), ...(positioning ? [{ id: 'properties' as Tab, label: 'Properties' }] : []), { id: 'site', label: 'Your site' }, { id: 'results', label: 'Results' }, { id: 'trace', label: 'Trace' }]
-  // A tab hidden in the Interface drawer (Ruijie, 17 Nov), or one whose every section is hidden, leaves the bar (lib/ui/registry.ts).
+  // A tab hidden in the Interface drawer (17 Nov), or one whose every section is hidden, leaves the bar (lib/ui/registry.ts).
   const tabs = tabsAll.filter((t) => groupVisible(`right.tab.${t.id}`, hiddenUi, uiItems))
   const analysis = useStore((s) => s.analysis)
   // No tower: the banner, unless the picked check already says it needs a model (no message twice).

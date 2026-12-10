@@ -15,7 +15,7 @@ function read(): Record<Side, boolean> {
 export const usePanels = create<Record<Side, boolean>>(() => read())
 usePanels.subscribe((s) => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* storage off: still works this session */ } })
 
-// Narrow screens (an iPad, landscape 1024 px or portrait; 9 Dec 2026, Sinnie: "I want the iPad version of my tool"): with
+// Narrow screens (an iPad, landscape 1024 px or portrait; 9 Dec 2026: "I want the iPad version of my tool"): with
 // both side panels open the model kept about 400 px, so under 1100 px one side panel shows at a time. Opening one folds
 // the other; the model gets the rest.
 export const COMPACT_QUERY = '(max-width: 1099px)'

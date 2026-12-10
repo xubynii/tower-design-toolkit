@@ -1,5 +1,5 @@
-// Massing generator, ported from Sinnie Choi's Downtown Massing Tool (github.com/xubynii/dtmass, src/gen.js at commit
-// 2ef1d96) with her permission (6 Nov 2026, relayed by Ruijie Liu; recorded in 04 Tool Plan/permissions). The logic,
+// Massing generator, ported from the Downtown Massing Tool (github.com/xubynii/dtmass, src/gen.js at commit
+// 2ef1d96) with permission (6 Nov 2026, relayed by ; recorded in 04 Tool Plan/permissions). The logic,
 // the four typologies, their parameters and the wording of the notes and conflicts are hers; this file only retypes them
 // for the Toolkit. Tests compare it block by block with outputs of her own code (dtmassGen.fixtures.json).
 //
@@ -144,7 +144,7 @@ export interface GenOptions {
   /** Tower floorplate the floor-plate bulletin allows (m²); null for no note (her default 605, downtown residential). */
   plateLimit?: number | null
   /**
-   * Toolkit only (16 Nov, Sinnie: "when i select a podium it doesnt actually give me a podium"): podium storeys that
+   * Toolkit only (16 Nov: "when i select a podium it doesnt actually give me a podium"): podium storeys that
    * office and amenity do not fill are given to the largest tower use on the podium footprint (podium homes, for
    * instance), so the podium is as tall as asked; the tower keeps its storeys and the extra area is noted. Off by
    * default: her generator leaves them out.

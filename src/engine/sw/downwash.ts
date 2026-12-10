@@ -14,7 +14,7 @@ import { ALPHA } from './wind'
  * strong-wind sector takes up to `podiumMax` off the brought-down speed, in full at `podiumFull` m of podium beyond the
  * face (the wind fixes ask for a podium reaching 10 m or more), nothing below the screen's minimum step (3 m); each
  * sector weighs by its share of the strong-wind hours. A canopy takes up to `canopyMax`, in full at `canopyFull` m deep
- * (Sinnie Choi's wind engine reaches its full canopy effect at 6 m). The two multiply.
+ * (the wind engine reaches its full canopy effect at 6 m). The two multiply.
  */
 export const DOWNWASH_TEAM = { podiumMax: 0.4, podiumFull: 10, canopyMax: 0.2, canopyFull: 6 } as const
 export const DOWNWASH_FACTOR_LABEL = 'team factor (G40, unverified): a podium step toward the strong winds takes up to 40% off (in full at 10 m), a canopy up to 20% (in full at 6 m)'

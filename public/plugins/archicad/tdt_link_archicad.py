@@ -17,7 +17,7 @@ Name layers or element IDs so the roles read in the Toolkit: Tower massing, Podi
 Urban design, Context, Site boundary. IFC carries metres and the project's true north.
 
 Uses Graphisoft's official "archicad" Python package (pip install archicad), which the Python palette provides.
-Written by the Tower Design Toolkit team (UBC ARCH 540), MIT licence. Not yet tested inside Archicad (it was not
+Written by the Tower Design Toolkit team (UBC ), MIT licence. Not yet tested inside Archicad (it was not
 installed where it was written): treat it as unverified and tell us what happens.
 """
 import os

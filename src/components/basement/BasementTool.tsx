@@ -1,4 +1,4 @@
-// "Below grade" on the Form step (Ruijie, 6 Nov: "consider the traffic and basement experience … assume a safe and thick
+// "Below grade" on the Form step (6 Nov: "consider the traffic and basement experience … assume a safe and thick
 // ground height and assume that users will need to dig on the ground to bring in basement levels"). Dig basement levels
 // under the selected tower's podium or tower, see them through the ground, and read what they give (parking) and need
 // (depth, a ramp that fits). engine/basement.ts holds the numbers; components/BelowGrade.tsx draws them.
@@ -43,7 +43,7 @@ export default function BasementTool() {
       <p className="flex items-center gap-1.5 text-meta text-muted">
         <span>Editing <b className="text-ink">{t.name}</b> · ground {fmt(thick)} m thick</span>
         <Help label="About Below grade">
-          Basement levels are dug into a ground that is always thick enough to hold them: at least 30 m, and 10 m deeper than the deepest basement. They never count as floor area above grade. The parking estimate, the ramp and the ground thickness are team assumptions (ramp after Sinnie Choi's Downtown Massing Tool); a parking or structural consultant settles them. Turn on the dig view to see the levels through the ground; on the competition block the ramp starts at the parking node's ramp pin.
+          Basement levels are dug into a ground that is always thick enough to hold them: at least 30 m, and 10 m deeper than the deepest basement. They never count as floor area above grade. The parking estimate, the ramp and the ground thickness are team assumptions (ramp after the Downtown Massing Tool); a parking or structural consultant settles them. Turn on the dig view to see the levels through the ground; on the competition block the ramp starts at the parking node's ramp pin.
         </Help>
       </p>
       {!b || b.levels <= 0 ? (
@@ -74,7 +74,7 @@ export default function BasementTool() {
           </div>
           {sum && (
             <section aria-label="Basement results" className="grid gap-1.5 rounded-md border border-line p-2">
-              {/* A section and the figures as icons, the checks as status rows (Ruijie, 6 Nov: graphics, not sentences). */}
+              {/* A section and the figures as icons, the checks as status rows (6 Nov: graphics, not sentences). */}
               <BasementSection sum={sum} ground={thick} f2f={b.f2f} />
               <div className="flex flex-wrap gap-x-3 gap-y-0.5 tabular-nums">
                 <span className="flex items-center gap-1"><Layers2 size={12} className="text-accent" aria-hidden /><b className="text-ink">{fmt(sum.area)} m²</b> in {sum.levels}</span>

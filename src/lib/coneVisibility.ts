@@ -1,4 +1,4 @@
-// Which protected view cones are drawn in Real Vancouver (Ruijie, 3 Nov: the Viewcone tab turns them all on or all off; at first "allow the users to show and
+// Which protected view cones are drawn in Real Vancouver (3 Nov: the Viewcone tab turns them all on or all off; at first "allow the users to show and
 // hide viewcone layers"). One store for the Viewcone tab's panel and the Layers dock, so the two never disagree; the
 // cone drawing (components/VistaCones.tsx) and the cone overlays on buildings and towers read it. Display only: hiding a
 // cone never changes a check, a limit or a result.
@@ -12,7 +12,7 @@ interface ConeVisibility {
   picked: string | null
 }
 
-/** Every cone starts hidden (Ruijie, 9 Nov: "make the default that the view cones are off" for a quieter Site view). The
+/** Every cone starts hidden (9 Nov: "make the default that the view cones are off" for a quieter Site view). The
  *  Viewcone toggle shows them; opening a tool that works with the views shows them too (lib/workflow/toolView.ts). */
 export const allConesHidden = (): Record<string, boolean> => Object.fromEntries(CONES.map((c) => [c.id, true]))
 export const useConeVisibility = create<ConeVisibility>(() => ({ hidden: allConesHidden(), picked: null }))

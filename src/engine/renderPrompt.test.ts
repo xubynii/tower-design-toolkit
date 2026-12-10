@@ -27,7 +27,7 @@ describe('prompt builder', () => {
 
   it('warns when notes ask for a logo, signage or the school', () => {
     expect(buildPrompt({ ...fields, notes: 'add our logo on the crown' }).warnings.length).toBe(1)
-    expect(buildPrompt({ ...fields, notes: 'a banner saying UBC SALA' }).warnings.length).toBe(1)
+    expect(buildPrompt({ ...fields, notes: 'the name of our school on the podium' }).warnings.length).toBe(1)
     expect(buildPrompt({ ...fields, notes: 'cherry trees in bloom' }).warnings.length).toBe(0)
   })
 })

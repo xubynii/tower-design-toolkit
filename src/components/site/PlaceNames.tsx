@@ -1,4 +1,4 @@
-// The map's place names as the way to a neighbourhood (Ruijie, 4 Nov: take "Or start from a neighbourhood" out of the
+// The map's place names as the way to a neighbourhood (4 Nov: take "Or start from a neighbourhood" out of the
 // Site step and let the neighbourhood names on the map zoom to their neighbourhood when clicked). The names are Vista's
 // 34 labels plus the City local areas Vista does not name (Dunbar-Southlands, Kerrisdale, Killarney, Marpole, Oakridge,
 // Renfrew-Collingwood, Sunset, Victoria-Fraserview, West Point Grey), at the City's label point. A click on a local
@@ -22,7 +22,7 @@ import { flyToFit, PlaceLabels, type PlaceLabel, type PlacePick } from '../Vista
 
 const WATER = /Inlet|Bay|Creek|Lagoon|Harbour$/
 export const LOCAL_AREA_SOURCE = 'City local area (OGL-Vancouver, 2026-11-03)'
-const VISTA_SOURCE = "Vista's place label (Ruijie Liu)"
+const VISTA_SOURCE = "Vista's place label"
 /** Half the side of the square a name that is not a local area flies to (m). */
 const PLACE_HALF = 350
 
@@ -47,7 +47,7 @@ const square = ([x, y]: Pt, h: number): Pt[][] => [[[x - h, y - h], [x + h, y - 
 
 /**
  * The local areas with at least one building of the 3D model inside (a footprint's first corner within the boundary).
- * Ruijie (4 Nov): an area wholly outside the buildings is left out, not offered with an empty view. Since the
+ * (4 Nov) an area wholly outside the buildings is left out, not offered with an empty view. Since the
  * OpenStreetMap fill (4 Nov) the buildings reach every one of the 22; null until the city has loaded (show all).
  */
 export function withBuildings(areas: readonly Neighbourhood[], footprints: readonly Footprint[] | undefined): Set<string> | null {

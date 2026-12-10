@@ -1,6 +1,6 @@
 // Display units (Phase 1 item 7): metres, feet or millimetres for every displayed length, height and area.
 // Everything the app computes, saves and exports stays in metres; only what is shown and typed converts.
-// Conversion model from Ruijie's Vista, explorer/units.js (github.com/RuijieLiu6/vancouver-tall-view-tool): metres per
+// Conversion model from Vista, explorer/units.js (github.com/RuijieLiu6/vancouver-tall-view-tool): metres per
 // unit, 2 decimals for m and ft, 0 for mm, and input values written with 12 significant digits so a value converted
 // back and forth never drifts.
 //

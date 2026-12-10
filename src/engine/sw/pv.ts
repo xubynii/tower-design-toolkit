@@ -1,4 +1,4 @@
-// Photovoltaic yield on the roofs and terraces and on PV spandrels of the façade zones, ported from Sinnie Choi's
+// Photovoltaic yield on the roofs and terraces and on PV spandrels of the façade zones, ported from 's
 // Sun & Wind Studio (study.js solarStudy, its PV rows: 'Photovoltaics' table; SW.pv settings).
 //
 // The Studio: kWp = area × eff; kWh = (beam on the surface + diffuse allowance × area) × eff × PR, with the roof

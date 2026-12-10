@@ -1,5 +1,5 @@
-// Height limits and a height suggestion at any location in Real Vancouver, combined by source (Ruijie Liu's choice,
-// 3 Nov 2026), after Vista v37 (Ruijie Liu, github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e):
+// Height limits and a height suggestion at any location in Real Vancouver, combined by source (the choice,
+// 3 Nov 2026), after Vista v37 (github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e):
 //   - Zoning: the basic district-schedule height (engine/heightPolicy.ts, Vista's height_policy.json; unverified).
 //   - View cones, two kinds, never mixed up:
 //       estimate  the 8 cones with CONE_PARAMS: the City-sourced lower boundary Z = Lv + k·D, with ±U95 and its flag.

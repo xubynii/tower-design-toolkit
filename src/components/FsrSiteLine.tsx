@@ -1,4 +1,4 @@
-// FSR in the Program tool, as a figure and a gauge (Ruijie, 6 Nov: information as graphics, not sentences). The competition
+// FSR in the Program tool, as a figure and a gauge (6 Nov: information as graphics, not sentences). The competition
 // site: the non-residential FSR on the chosen tier against the brief's 9.0 minimum, the three tiers as ticks. Real
 // Vancouver: the total FSR over the study site (its joined City parcels or its boundary, with source and flag), or a "!"
 // row when there is no study site yet. The long texts sit behind "?".

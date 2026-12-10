@@ -1,4 +1,4 @@
-// How much of the map is loaded (Ruijie, 7 Nov: "when the map on the Real Vancouver context is still loading, indicate
+// How much of the map is loaded (7 Nov: "when the map on the Real Vancouver context is still loading, indicate
 // that it is still loading … a progress bar showing how much it is loaded"). Every data file the map fetches goes through
 // `trackedFetch`, which reads the download as it streams and counts its bytes against the file's size from the data
 // manifest (public/data/layers.json `bytes`, the uncompressed size, which is what the browser hands over after any

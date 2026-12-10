@@ -1,4 +1,4 @@
-// Fail and check counts per phase, for the compact phase list in the left panel (Ruijie, 17 Nov: the reference's phase
+// Fail and check counts per phase, for the compact phase list in the left panel (17 Nov: the reference's phase
 // rows carry their counts). The same source as the builder's card summaries (hooks/useNodeSummaries.ts): the decision
 // trace's live digest, counted per node and summed per the node's home phase, for the nodes whose check is on; nothing
 // while the digest belongs to another design than the one on screen.

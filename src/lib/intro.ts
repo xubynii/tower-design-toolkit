@@ -1,5 +1,4 @@
-// The intro (components/landing/Intro.tsx) is a screen of its own, not part of the landing page's scroll (Ruijie,
-// 7 Nov: "for this front page experience you don't want to scroll back, or scroll down, so make sure the only way to
+// The intro (components/landing/Intro.tsx) is a screen of its own, not part of the landing page's scroll (// 7 Nov: "for this front page experience you don't want to scroll back, or scroll down, so make sure the only way to
 // bring users back to that experience is when users click on the icon of Tower Design Toolkit"). It shows when the app
 // opens; entering (the button at the heart of the name) puts it away; the Tower Design Toolkit logo brings it back.
 // Every other way to the start page (the guide's or the status page's back links) lands on the agent, past the intro.
@@ -20,7 +19,7 @@ export const enterToolkit = () => {
 }
 
 /**
- * "Build my workflow", from inside the tool (Ruijie, 7 Nov: "if they enter the tool and find that this is not their
+ * "Build my workflow", from inside the tool (7 Nov: "if they enter the tool and find that this is not their
  * workflow, they could always enter the build my workflow page with a more organized interface or just go with any
  * prebuilt workflow"): the landing page's phase board, with the running workflow on it, and the ready-made workflows.
  */

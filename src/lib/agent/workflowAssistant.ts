@@ -1,4 +1,4 @@
-// The workflow assistant (Ruijie, 7 Nov): "translates a user's design intention into an editable arrangement of
+// The workflow assistant (7 Nov): "translates a user's design intention into an editable arrangement of
 // available nodes, and helps them modify and understand that workflow". Four behaviours, each one it can actually do:
 //   - Suggest: a starting workflow from a project description (the closest preset plus the closest built nodes);
 //   - Modify: add, remove or loop nodes on the current workflow ("add X after the program stage", "create an iteration

@@ -1,4 +1,4 @@
-// Bottom bar of the guided app: every evaluation node as a switch, its icon with a key word under it (Ruijie, 6 Nov: the
+// Bottom bar of the guided app: every evaluation node as a switch, its icon with a key word under it (6 Nov: the
 // design tools' icon + key word treatment). The full name and what it checks show on hover and on keyboard focus;
 // switching a node on also shows its results in the right panel. Search, workflow presets, My nodes and the
 // roadmap live in the Library popover at the bar's left end.

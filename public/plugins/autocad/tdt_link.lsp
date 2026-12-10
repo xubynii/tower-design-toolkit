@@ -15,7 +15,7 @@
 ;;; Tower massing, Podium, Below grade, Landscape, Urban design, Context and Site boundary and the Toolkit maps them
 ;;; by itself. Units come from INSUNITS (metres in the file); an unset INSUNITS leaves the Toolkit to ask for them.
 ;;;
-;;; Written by the Tower Design Toolkit team (UBC ARCH 540), MIT licence. Not yet tested inside AutoCAD (it was not
+;;; Written by the Tower Design Toolkit team (UBC ), MIT licence. Not yet tested inside AutoCAD (it was not
 ;;; installed where it was written): treat it as unverified and tell us what happens.
 
 (vl-load-com)

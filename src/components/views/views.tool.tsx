@@ -1,4 +1,4 @@
-// Choose a view (17 Nov 2026, Sinnie: "for the view tool, learn from the vista tool. I want to see these 4 options on the
+// Choose a view (17 Nov 2026: "for the view tool, learn from the vista tool. I want to see these 4 options on the
 // left panel … right should only be data or key results"). Vista's four ways in, as cards: a protected view cone, from a
 // building, from the street, drag and view; under them what that way needs (a cone list, rooftops that see the tower or
 // a design floor, a click on the street, a drag on the map) and the look settings. The right panel keeps the viewpoint,

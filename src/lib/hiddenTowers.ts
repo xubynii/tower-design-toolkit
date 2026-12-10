@@ -1,4 +1,4 @@
-// Towers hidden from the 3D view by the eye in the set-up panel's Massing tab (Sinnie, 12 Nov). View only: a hidden
+// Towers hidden from the 3D view by the eye in the set-up panel's Massing tab (12 Nov). View only: a hidden
 // tower still counts in every check.
 import { create } from 'zustand'
 

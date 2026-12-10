@@ -1,4 +1,4 @@
-// A small axonometric of generated blocks (cabinet projection), after Sinnie Choi's Gen.axon in the Downtown Massing
+// A small axonometric of generated blocks (cabinet projection), after the Gen.axon in the Downtown Massing
 // Tool (src/gen.js): the site outline dashed, every block drawn back to front with a side, a front and a top. Colours are
 // the Toolkit's program colours, so the preview reads like the 3D view.
 import { USES } from '../../engine/types'

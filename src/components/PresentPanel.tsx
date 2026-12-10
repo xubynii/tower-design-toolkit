@@ -1,4 +1,4 @@
-// Present's panel (Ruijie, 6 Nov: tools as icons with a key word, long text behind "?"): the board (3D view or floor
+// Present's panel (6 Nov: tools as icons with a key word, long text behind "?"): the board (3D view or floor
 // plan), the representation, camera presets and capture, each an icon tile with its full name on hover (IconTile.tsx).
 import { Box, Building, Building2, Camera, Cuboid, Download, Globe, Mountain, PersonStanding, ScanEye, type LucideIcon } from './icons'
 import { VTC_NORTH_DEG } from '../context'
@@ -47,7 +47,7 @@ export default function PresentPanel() {
   ]
 
   const row = 'flex flex-wrap gap-0.5'
-  // 18 Nov (Sinnie: "combine/merge functions … right now there's repeating functions"): this is the Views tab of the
+  // 18 Nov ("combine/merge functions … right now there's repeating functions"): this is the Views tab of the
   // Presentation page. Floor plans and the other drawings go on the sheets from Add (true-scale vectors), the board
   // status is Check and export, and captures land in the sheet Library; so the board is always the 3D view here.
   useEffect(() => { if (boardView !== '3d') set({ boardView: '3d' }) }, [boardView, set])

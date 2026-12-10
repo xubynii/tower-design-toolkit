@@ -1,4 +1,4 @@
-// The status and results components of the design system (Ruijie, 7 Nov): a symbol and a short word on every status,
+// The status and results components of the design system (7 Nov): a symbol and a short word on every status,
 // in the STATUS colours (lib/status.ts, lib/design/tokens.ts). Assessment results (Pass, Check, Fail, Unknown, Needs
 // model) use circle symbols; execution status (Complete, Waiting for input, Blocked, Off, Error) uses square ones, so
 // "Complete" never looks like "Pass". The results panel's three states live here too: a check that waits for an input
@@ -51,7 +51,7 @@ export function RunBadge({ status, detail, className = '' }: { status: RunStatus
   )
 }
 
-// 17 Nov (Sinnie: "it shouldn't go to the form step, it should go to the massing step"): the model's way on opens Massing itself.
+// 17 Nov ("it shouldn't go to the form step, it should go to the massing step"): the model's way on opens Massing itself.
 const STEP_LABEL: Record<string, string> = { site: 'Go to the Site step', volume: 'Go to Massing' }
 const goTo = (step: InputGap['step']) => { goToStep(step); if (step === 'volume') usePhaseTools.getState().setActive('form', designOf('form').id) }
 

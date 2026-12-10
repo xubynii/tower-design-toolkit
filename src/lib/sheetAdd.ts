@@ -1,4 +1,4 @@
-// Add an analysis drawing to the presentation boards (Sinnie, 13 Nov: "add a button that allows users to add an analysis
+// Add an analysis drawing to the presentation boards (13 Nov: "add a button that allows users to add an analysis
 // drawing to the final presentation sheet"). The drawing becomes a board image (a tool capture, lib/boardStore.ts) with
 // a title band, and fills the first empty picture frame on the boards; with none free it waits in the boards' image
 // library for the Present step's composer.
@@ -52,7 +52,7 @@ export function canvasImage(canvas: HTMLCanvasElement, title: string, caption: s
 }
 
 /**
- * Keeps the image in the sheets' library (18 Nov, Sinnie: "it shouldnt automatically be added onto the sheet"):
+ * Keeps the image in the sheets' library (18 Nov: "it shouldnt automatically be added onto the sheet"):
  * nothing is placed; the user drags it from the library in Present onto a frame.
  */
 export function addToSheet(img: { dataUrl: string; w: number; h: number }, label: string): SheetPlace {

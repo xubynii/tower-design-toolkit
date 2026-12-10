@@ -1,4 +1,4 @@
-// The parts that exist only once something is brought in (Ruijie, 17 Nov: "If a user imports features or add-ons,
+// The parts that exist only once something is brought in (17 Nov: "If a user imports features or add-ons,
 // they appear in this button's options too"): the custom and community tools installed (lib/communityStore.ts), the
 // fonts the viewer added (lib/fonts/fontStore.ts), the sync links (lib/interchange/platforms.ts) and Real Vancouver's
 // context layers (components/ContextLayers.tsx), registered in the UI registry as they appear and dropped as they go.

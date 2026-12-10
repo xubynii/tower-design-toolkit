@@ -64,7 +64,7 @@ export default function CultureResults() {
       <Section title="Eligibility (private)">
         <p className="mb-1.5 text-meta text-muted">Kept in this browser only and never exported. Uncertain cases go to the organizer's staff through the portal, never to a juror.</p>
         <div className="grid gap-1 text-meta">
-          {([['authors', 'Each author has recorded their own eligibility status'], ['associate', 'The question about UBC SALA associates is logged (asked of organizer staff, without describing the entry)'], ['instructor', 'The instructor confirmed in writing that no juror reviews competition-specific work in the course']] as const).map(([k, label]) => (
+          {([['authors', 'Each author has recorded their own eligibility status'], ['associate', 'The question about associates of the organizer is logged (asked of organizer staff, without describing the entry)'], ['instructor', 'Written confirmation that no juror reviews competition-specific work']] as const).map(([k, label]) => (
             <label key={k} className="flex items-start gap-2"><input type="checkbox" className="mt-0.5" checked={s.eligibility[k]} onChange={() => s.set({ eligibility: { ...s.eligibility, [k]: !s.eligibility[k] } })} />{label}</label>
           ))}
         </div>
@@ -75,7 +75,7 @@ export default function CultureResults() {
           {gate.map((g) => <li key={g.id} className="flex items-center gap-1.5"><span className={`flex h-4 w-4 items-center justify-center rounded-full text-white ${g.ok ? 'bg-emerald-600' : 'bg-red-600'}`}>{g.ok ? <Check size={10} /> : '!'}</span>{g.label}</li>)}
         </ul>
         <div className="mt-2 rounded-md bg-black/[0.03] p-2 text-meta text-muted">
-          <div className="mb-0.5 flex items-center gap-1"><FlagChip flag="team_assumption" /><span>Non-endorsement line (wording needs the instructor's agreement; kept off boards to protect anonymity):</span></div>
+          <div className="mb-0.5 flex items-center gap-1"><FlagChip flag="team_assumption" /><span>Non-endorsement line (kept off boards to protect anonymity):</span></div>
           <p className="text-slate-700">{NON_ENDORSEMENT}</p>
         </div>
       </Section>

@@ -1,4 +1,4 @@
-// Analysis drawings at the top of a climate check's results (Sinnie, 13 Nov: "results panel should change as users
+// Analysis drawings at the top of a climate check's results (13 Nov: "results panel should change as users
 // open the corresponding analysis tool. it should include analysis drawings. for sun wind rain energy related stuff,
 // extract from the sun wind studio"). The drawings are Sun & Wind Studio's (viz.js rose, compass and bars; study.js sun
 // path; rain.js rain rose and month dials), and their numbers come from the Studio's engines as ported to TypeScript

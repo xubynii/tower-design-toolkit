@@ -1,4 +1,4 @@
-// The container of a design node's illustration (Ruijie, 7 Nov: "Keep the node containers restrained: neutral surfaces,
+// The container of a design node's illustration (7 Nov: "Keep the node containers restrained: neutral surfaces,
 // consistent dimensions, upright orientation, subtle shadows, and visible names. Let the illustrations provide the
 // character … clickable nodes need clear hover, focus, and selected states"). A white tile of one size per place, a soft
 // shadow, never turned; the illustration (icons/nodeArt.tsx) carries the colour. Interactive states come from the

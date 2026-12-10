@@ -1,4 +1,4 @@
-// Pedestrian wind comfort, ported from Sinnie Choi's Sun & Wind Studio (study.js: buildSiteRaster / towerRaster →
+// Pedestrian wind comfort, ported from the Sun & Wind Studio (study.js: buildSiteRaster / towerRaster →
 // solidMask, runWind → lbmRun + downwash, roseFor → windRose, runWindStudy + summarise → runWindStudy, cls → lawsonClass)
 // so it takes the site, massing and climate as inputs instead of the app's global state.
 //

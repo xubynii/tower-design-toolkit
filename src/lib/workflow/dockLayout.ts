@@ -1,4 +1,4 @@
-// The workspace dock's layout of the project workflow (Ruijie, 7 Nov: "Arrange the workflow along a clear primary
+// The workspace dock's layout of the project workflow (7 Nov: "Arrange the workflow along a clear primary
 // direction. Place branches in aligned secondary rows and route return connections around the main path"). Its own
 // layout, never the landing page's positions: every node takes one column in the order Start reaches it, the main path
 // (Start's first way through to Enter) sits on row 0, branches drop to row 1 in their own columns, unwired nodes wait at

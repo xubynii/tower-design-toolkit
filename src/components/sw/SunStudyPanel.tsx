@@ -1,5 +1,5 @@
 // Sun and shadow's and Pedestrian wind's settings in the left panel, as Sun & Wind Studio's Sun and Wind tabs lay them
-// out (16 Nov, Sinnie: "add these parameters to the left panel under sun and shadow tool", then "import the massing
+// out (16 Nov: "add these parameters to the left panel under sun and shadow tool", then "import the massing
 // wind to pedestrian wind"). Both share the time period (preset chips, From / To and a one-line note), as in the
 // Studio. Sun: the scope, the date, the hour of the sun in the viewport, the study hours. Wind: the four wind cases of
 // Vancouver, one case or the period's hours, the direction and speed, and what the ground layer shows. Studies still
@@ -69,7 +69,7 @@ function RunButton({ ids, testid }: { ids: SwId[]; testid: string }) {
   const busy = useSwOut((x) => ids.some((id) => !!x.busy[id]))
   const hasMass = inp.towers.length > 0
   const run = () => {
-    // A tool with an analysis view beside the model opens it first if it is closed (17 Nov, Sinnie), then runs.
+    // A tool with an analysis view beside the model opens it first if it is closed (17 Nov), then runs.
     const lead = ids[0]
     if (canExpand(lead) && useAnalysisView.getState().node !== lead) openAnalysis(lead)
     useSwOut.setState((x) => ({ out: { ...x.out, ...Object.fromEntries(ids.map((id) => [id, x.out[id] ? { ...x.out[id]!, key: '' } : undefined])) } }))

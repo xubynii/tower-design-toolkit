@@ -1,4 +1,4 @@
-// Imagine Vancouver state (after Vista v37, Ruijie Liu): loads Vista's per-building zoning table, prepares every Vista
+// Imagine Vancouver state (after Vista v37): loads Vista's per-building zoning table, prepares every Vista
 // building against the cone surfaces in chunks (with progress), keeps one result per scenario, and what the model shows.
 import { create } from 'zustand'
 import type { ConeSurface } from '../engine/heightModel'

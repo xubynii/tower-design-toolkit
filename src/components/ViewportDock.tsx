@@ -1,4 +1,4 @@
-// Viewport dock (Ruijie, 28 Oct: "snapping the layers to one side ... if they have to flow on top of the view make them
+// Viewport dock (28 Oct: "snapping the layers to one side ... if they have to flow on top of the view make them
 // transparent or hideable"). Every control that used to float over the 3D view sits in one translucent panel snapped to
 // the right edge, in collapsible sections. The dock folds to a slim "Layers" tab, fades while the camera is dragged, and
 // H hides every overlay for a clean view. Captures read the WebGL canvas only, so they never include the dock.

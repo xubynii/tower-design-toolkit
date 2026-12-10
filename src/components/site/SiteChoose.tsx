@@ -1,4 +1,4 @@
-// The Site tab of the set-up panel (Sinnie, 12 Nov: "in the site left panel, users should have options to: select site or
+// The Site tab of the set-up panel (12 Nov: "in the site left panel, users should have options to: select site or
 // import site"; the Your site card is gone from here). Two choices: Select site (an address, the map, or the default
 // block: the Site step's own tools, SiteStart.tsx) and Import site (a boundary file: GeoJSON, as Results › Study site).
 import { useEffect, useRef, useState } from 'react'

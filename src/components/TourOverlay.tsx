@@ -100,7 +100,7 @@ export default function TourOverlay() {
       <div role="dialog" aria-modal="false" aria-labelledby="tour-title" aria-describedby="tour-body" data-testid="tour-card"
         className="glass pointer-events-auto absolute bottom-6 left-1/2 -translate-x-1/2 rounded-xl border border-line bg-panel p-4 text-ink shadow-2xl"
         style={{ width: `min(${width}px, calc(100vw - 32px))` }}>
-        {/* The card's edges push and pull (20 Nov, Sinnie: "make the window expandable"): the left and right edges set
+        {/* The card's edges push and pull (20 Nov: "make the window expandable"): the left and right edges set
             its width, the top edge too (the clip keeps its proportion, so the whole card grows). Remembered in this browser. */}
         <div className={`${edge} inset-y-0 -left-1 w-2 cursor-ew-resize`} data-testid="tour-edge-left" onPointerDown={(e) => dragEdge(e, 'left')} aria-hidden />
         <div className={`${edge} inset-y-0 -right-1 w-2 cursor-ew-resize`} data-testid="tour-edge-right" onPointerDown={(e) => dragEdge(e, 'right')} aria-hidden />

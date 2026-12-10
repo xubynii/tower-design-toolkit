@@ -1,4 +1,4 @@
-// The design tools on a touch screen (9 Dec 2026, Sinnie: "I want the iPad version of my tool"). The tools ask the
+// The design tools on a touch screen (9 Dec 2026: "I want the iPad version of my tool"). The tools ask the
 // keyboard for a few things (Enter finishes a line or sets a typed value, Backspace drops the last corner, Esc ends the
 // tool, Delete removes the selected mass); on an iPad without a keyboard this bar over the model does the same, by
 // pressing those keys for the tools (lib/touch.ts pressKey), so DrawTools keeps one way of doing each. It shows only while

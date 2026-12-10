@@ -56,7 +56,7 @@ export function ConeChip({ state, label }: { state: ConeState; label: string }) 
   return <ResultBadge state={CONE_RESULT[state]} word={label} className={state === 'outside' ? '!border-line !bg-panel !text-muted' : ''} />
 }
 
-/** A titled block; `help` is what the block does, behind a "?" beside the title (Ruijie, 5 Nov). */
+/** A titled block; `help` is what the block does, behind a "?" beside the title (5 Nov). */
 export function Section({ title, children, right, help, folded = false }: { title: string; children: ReactNode; right?: ReactNode; help?: ReactNode; folded?: boolean }) {
   // Inside a scope (a right-panel tab), the section is a part the Interface drawer lists under that tab (lib/ui/registry.ts).
   const scope = useUiScope()
@@ -64,7 +64,7 @@ export function Section({ title, children, right, help, folded = false }: { titl
   useEffect(() => { if (id && scope) registerUiPart({ id, label: title, parent: scope }) }, [id, scope, title])
   const on = useUiVisible(id ?? '')
   if (id && !on) return null
-  // Folded: a closed section the reader opens when they want the detail (Sinnie, 13 Nov: "put them into a minimized
+  // Folded: a closed section the reader opens when they want the detail (13 Nov: "put them into a minimized
   // tab I dont want to see all this").
   if (folded) return (
     <details className="group border-b border-line px-4 py-3" data-folded={title}>
@@ -94,7 +94,7 @@ export function NumberField({ label, value, onChange, step = 1, min, max, unit, 
   const shown = f ? f.toShown(value) : value
   const set = (v: number) => onChange(f ? f.fromShown(v) : v)
   const round = f ? 1000 : 100
-  // The hint (what the field means) sits behind a "?" beside the label (Ruijie, 5 Nov); the inputs carry their own labels.
+  // The hint (what the field means) sits behind a "?" beside the label (5 Nov); the inputs carry their own labels.
   return (
     <div className="flex flex-col gap-1 text-control">
       <span className="flex items-center gap-1 text-ink">{label}{hint && <Help label={`About ${label}`}>{hint}</Help>}</span>

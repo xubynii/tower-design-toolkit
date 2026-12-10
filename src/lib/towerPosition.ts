@@ -1,4 +1,4 @@
-// "Tower position" (Ruijie, 6 Nov): "if it is about positioning a tower then I would turn it into an icon of a tower on
+// "Tower position" (6 Nov): "if it is about positioning a tower then I would turn it into an icon of a tower on
 // site and name it tower position and once the user click on it they will enter this platform which the view is locked
 // and on right side of the screen you have a property tab which shows the location information and you could enter
 // the exact number from there which on the screen you could directly click on the tower to freely change the position.

@@ -72,9 +72,9 @@ Most tools are a mix. Bring over the A and B parts as nodes, and write a port re
 
 ## Worked examples (how the toolkit's own ports were sorted)
 
-- **Program Value Visualizer** (Ruijie Liu, own repository, read only on 22 Oct 2026).
+- **Program Value Visualizer** (own repository, read only on 22 Oct 2026).
   - "What is each floor worth, and does the tower pay for its land?" needs per-floor value by use, cost and charges, and a 37-row assumption ledger: kind C, so it became the built economics node.
   - A single ratio from it, e.g. "value per m² of GFA against a target", would be kind A.
-- **Vista view studies** (Ruijie Liu, own repository).
+- **Vista view studies** (own repository).
   - The exact plan overlap with view cones, rooftop views and the PDF report need cone polygons, terrain and the camera: kind C, so they became built nodes.
   - "Is the tower's height within a typed limit?" would be kind A: `tower.height` against a parameter. Its source is the City sheet that limit came from, never Vista itself.

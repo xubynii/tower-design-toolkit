@@ -88,7 +88,7 @@ export default function SubmissionPanel({ evidence, overflow }: { evidence: Reco
     else if (!ticks[g.id]) open.push(g.label)
   }
 
-  // Ruijie, 17 Nov: JPEG (the submission: checked against the brief after export), PNG (lossless, for review or print)
+  // , 17 Nov: JPEG (the submission: checked against the brief after export), PNG (lossless, for review or print)
   // or PDF (A2 pages, all chosen boards in one file). File names follow the board names and places: 01-site-strategy.jpg.
   const runExport = async (indexes: number[]) => {
     setError(''); setSaved('')
@@ -140,7 +140,7 @@ export default function SubmissionPanel({ evidence, overflow }: { evidence: Reco
   const ICONS: Partial<Record<ExportPurpose, typeof Box>> = { geometry: Box, backup: HardDrive, workflow: Workflow }
   return (
     <div className="grid gap-5 p-3 text-slate-200">
-      {/* Export first (Sinnie, 20 Nov: the format and Export buttons had sunk under the checks): the format, the size,
+      {/* Export first (20 Nov: the format and Export buttons had sunk under the checks): the format, the size,
           every sheet in one go or one at a time; the model and the project go out through the transfer centre. */}
       <section aria-label="Export">
         <div className={H}>Export the sheets</div>

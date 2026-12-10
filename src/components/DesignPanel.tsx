@@ -184,7 +184,7 @@ export function TowersTool() {
             <button key={x.id} onClick={() => selectTower(x.id)} aria-pressed={x.id === t.id} className={`rounded-md border px-2 py-1 text-xs ${x.id === t.id ? 'border-accent bg-accent/10 text-accent' : 'border-line text-muted hover:text-ink'}`}>{x.name}</button>
           ))}
         </div>
-        {/* Add, Move and Delete side by side, at one level (Ruijie, 6 Nov), as icons with a key word like every tool. */}
+        {/* Add, Move and Delete side by side, at one level (6 Nov), as icons with a key word like every tool. */}
         <div role="group" aria-label="Tower actions" className="mt-2 flex flex-wrap gap-0.5">
           <IconTile size="sm" icon={Plus} word="Add" label="Add tower" onClick={addTower} hint="A new tower next to the last one, 30 m lower and without a podium." />
           <IconTile size="sm" icon={placing ? Crosshair : Move} word="Move" label={`Move ${t.name}`} active={placing} aria-pressed={placing} onClick={() => set({ placing: !placing })}
@@ -207,7 +207,7 @@ export function TowersTool() {
 /** Massing: height, rotation, floor-to-floor, the stacked blocks and the podium use (or the imported model). */
 export function MassingTool() {
   const { t, up } = useEditedTower()
-  // Open = the view edits the tower (Sinnie Choi's Face / Mass, components/MassingEdit3D.tsx).
+  // Open = the view edits the tower (the Face / Mass, components/MassingEdit3D.tsx).
   useMassingEditSession()
   if (!t) return null
   if (t.imported) return <><ImportedPanel t={t} /><GenerateFold /></>
@@ -230,7 +230,7 @@ export function MassingTool() {
             {Object.entries(USES).map(([id, u]) => <option key={id} value={id}>{u.label}</option>)}
           </select>
         </label>
-        {/* The tower in figures, as icon stats (Ruijie, 6 Nov: information as graphics and icons, not a sentence). */}
+        {/* The tower in figures, as icon stats (6 Nov: information as graphics and icons, not a sentence). */}
         <dl className="grid grid-cols-2 gap-1 text-meta" aria-label="The tower in figures" data-testid="massing-stats">
           <Stat icon={Layers} label="Floors" value={String(floors.length)} />
           <Stat icon={Building2} label="Gross area" value={`${Math.round(floors.reduce((a, f) => a + f.area, 0)).toLocaleString('en-CA')} m²`} />
@@ -252,7 +252,7 @@ export function ProgramTool() {
   const setBand = (i: number, patch: Partial<{ use: UseId; share: number }>) => up({ bands: t.bands.map((b, k) => (k === i ? { ...b, ...patch } : b)) })
   const moveBand = (i: number, d: number) => { const b = [...t.bands]; const j = i + d; if (j < 0 || j >= b.length) return; [b[i], b[j]] = [b[j], b[i]]; up({ bands: b }) }
   const shareTotal = t.bands.reduce((s, b) => s + b.share, 0) || 1
-  // 17 Nov (Sinnie: "make sure program equalizer always evens out to 100"): the shares always sum to 1. Moving one band
+  // 17 Nov ("make sure program equalizer always evens out to 100"): the shares always sum to 1. Moving one band
   // sets it to that share of the tower and scales the others in proportion (evenly when they are all at nought); adding
   // or removing a band rebalances the same way; the percentages shown are rounded by largest remainder, so they read 100.
   const norm = (bs: typeof t.bands) => { const s = bs.reduce((a, b) => a + b.share, 0); return s > 0 ? bs.map((b) => ({ ...b, share: b.share / s })) : bs.map((b) => ({ ...b, share: 1 / bs.length })) }
@@ -296,7 +296,7 @@ export function ProgramTool() {
       <ToolBlock title={`Floors and programme · ${t.name}`}>
         <FloorStack t={t} />
       </ToolBlock>
-      {/* Floor area and FSR moved to the Your site tab (17 Nov, Sinnie: "remove this from the left panel completely"): components/site/SiteFloorArea.tsx. */}
+      {/* Floor area and FSR moved to the Your site tab (17 Nov: "remove this from the left panel completely"): components/site/SiteFloorArea.tsx. */}
       {/* The FSR tier moved to the Floor area and FSR card on the Your site tab, beside the FSR it changes (17 Nov). */}
     </>
   )
@@ -433,7 +433,7 @@ export function CoreTool() {
             })}
           </div>
         </div>
-        {/* Views of the model in the 3D viewport, as icons with a key word like every tool (Ruijie, 6 Nov). */}
+        {/* Views of the model in the 3D viewport, as icons with a key word like every tool (6 Nov). */}
         <div className="flex gap-0.5">
           <IconTile size="sm" icon={Scissors} word="Section" label="Section cut" active={sectionOn} aria-pressed={sectionOn} onClick={() => set({ sectionOn: !sectionOn, explode: false })}
             hint="Cuts the tower at a height in the 3D view to show the plate, core and stairs; set the height below." />

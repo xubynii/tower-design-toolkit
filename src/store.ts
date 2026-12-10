@@ -53,8 +53,7 @@ const cityTower = (): Tower => ({
 })
 
 /**
- * The starting tower of each project, placed by "Place a tower" (Form step). A project opens with no tower (Ruijie,
- * 6 Nov: "start the project with no tower, then introduce the placing tower experience"); the first tower stands on the
+ * The starting tower of each project, placed by "Place a tower" (Form step). A project opens with no tower (* 6 Nov: "start the project with no tower, then introduce the placing tower experience"); the first tower stands on the
  * study site's centre (Real Vancouver) or the competition block, and the user then clicks where it goes.
  */
 export function defaultTower(project: ProjectKind, at?: [number, number] | null): Tower {
@@ -176,7 +175,7 @@ export const useStore = create<State>((set, get) => ({
   selectedNode: BUILT_NODES[0].id,
   fsrTier: 2,
   transitLink: false,
-  // 15 m is only the placeholder until the terrain loads; in 'terrain' mode CityContext replaces it (decided by Ruijie, 27 Oct).
+  // 15 m is only the placeholder until the terrain loads; in 'terrain' mode CityContext replaces it (decided 27 Oct).
   groundElevation: 15,
   groundMode: 'terrain',
   sun: { month: 9, day: 22, hour: 12 },

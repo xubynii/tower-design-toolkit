@@ -1,4 +1,4 @@
-// Massing efficiency from the form alone, ported from Sinnie Choi's Sun & Wind Studio (energy.js formStudy, rate,
+// Massing efficiency from the form alone, ported from the Sun & Wind Studio (energy.js formStudy, rate,
 // daylitShare). The Studio reads each floor's facade[o] (exposed mask edge per face), terrace, roof and coveredVoid;
 // here they come from the SwFloor plates (floorExposure), so the input is SwFloor[] of one tower.
 //

@@ -1,4 +1,4 @@
-// The interface as a table of contents (Ruijie, 17 Nov: "a drawer holding everything that helps model, understand the
+// The interface as a table of contents (17 Nov: "a drawer holding everything that helps model, understand the
 // model and add information … almost all the information on the site shown as a table of contents … a clear hierarchy,
 // from a few big categories down to the modules and their small components"). One registry: every part of the app
 // that can be shown or hidden says its id, label, parent and default here (the static tree) or registers itself when

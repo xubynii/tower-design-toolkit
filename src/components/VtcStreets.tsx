@@ -1,4 +1,4 @@
-// The competition block's four streets as streets (16 Nov, Sinnie: "i want to be able to see actual street and not
+// The competition block's four streets as streets (16 Nov: "i want to be able to see actual street and not
 // just a line"): each one drawn to its measured right-of-way (engine/publicRealm VTC_EDGES: the retail high street
 // 24.3 m, the arterial 30.2 m, the two local streets 20.1 m), as a sidewalk on each side, an asphalt carriageway and a
 // dashed centre line, running past the block's corners through the intersections. Sidewalk widths are a team

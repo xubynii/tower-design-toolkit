@@ -16,7 +16,7 @@
 # Site boundary (any other tag can be mapped by hand). Faces on Untagged take the tag of the group or component
 # they are in. Hidden faces and hidden tags are left out.
 #
-# Written by the Tower Design Toolkit team (UBC ARCH 540), MIT licence. Not yet tested inside SketchUp (it was not
+# Written by the Tower Design Toolkit team (UBC ), MIT licence. Not yet tested inside SketchUp (it was not
 # installed where it was written): treat it as unverified and tell us what happens.
 
 require 'sketchup.rb'

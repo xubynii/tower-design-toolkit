@@ -1,4 +1,4 @@
-// The 3D view's display modes (Ruijie's design system §9, 7 Nov): one model, four explicit ways of colouring it, so a
+// The 3D view's display modes (the design system §9, 7 Nov): one model, four explicit ways of colouring it, so a
 // colour on screen always means one thing. Massing shows geometry (a neutral matte model, the proposal lighter than its
 // context and edged); Program shows building uses in the categorical palette with a legend; Analysis shows one measured
 // or calculated quantity with its units, range and legend; Materials shows the illustrative textures, only where the
@@ -17,7 +17,7 @@ export const DISPLAY_MODES: { id: DisplayMode; word: string; hint: string }[] = 
   { id: 'program', word: 'Building use', hint: 'Building uses in one labelled palette: your towers by floor, the context by type' },
   { id: 'analysis', word: 'Analysis', hint: 'One measured or calculated quantity on a neutral model, with its units, range and legend' },
   { id: 'materials', word: 'Materials', hint: 'Illustrative material textures, where the model has them' },
-  // 17 Nov (Sinnie): the tower's exterior as the Façade zones set it: glass, spandrels, mullions and shading devices.
+  // 17 Nov: the tower's exterior as the Façade zones set it: glass, spandrels, mullions and shading devices.
   { id: 'facade', word: 'Façade', hint: 'Your towers as built outside: each zone\u2019s glass, spandrels, mullions and shading devices (illustrative materials)' },
 ]
 
@@ -143,7 +143,7 @@ interface DisplayState {
   /** Pinned (8 Nov): the View stays as it is when another tool opens (lib/workflow/toolView.ts); this visit only. */
   pinned: boolean
   setPinned: (v: boolean) => void
-  /** The surrounding buildings of the competition context, shown or hidden (Ruijie, 9 Nov: see the model better while
+  /** The surrounding buildings of the competition context, shown or hidden (9 Nov: see the model better while
    *  modelling). Display only: the checks still count the context. Remembered in this browser. */
   context: boolean
   setContext: (v: boolean) => void

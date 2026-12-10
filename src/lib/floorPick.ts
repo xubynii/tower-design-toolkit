@@ -1,4 +1,4 @@
-// Floors picked in Program (Sinnie, 13 Nov: "users should be able to see division of floors so when im in program i can
+// Floors picked in Program (13 Nov: "users should be able to see division of floors so when im in program i can
 // select floors and adjust the programming type"). One tower at a time; a click picks a floor, Shift extends the range
 // from the last pick, Ctrl / Cmd adds or removes one. The picked floors take a use of their own (Tower.floorUses), which
 // every check reads through engine/massing.ts towerFloors.
@@ -43,7 +43,7 @@ export function setPickedUse(use: UseId) {
 }
 
 /**
- * The bands rebuilt from the floors as they now stand (17 Nov, Sinnie: "when I make changes directly on the viewport,
+ * The bands rebuilt from the floors as they now stand (17 Nov: "when I make changes directly on the viewport,
  * it should also reflect on the equalizer on the side"): every run of tower floors with one use becomes a band whose
  * share is its count of floors, so the Program sliders show what the model shows and the per-floor overrides are no
  * longer needed above the podium (podium floors keep theirs: the bands do not cover the podium). Sky lobbies and plant
@@ -98,7 +98,7 @@ export function floorPlates(t: Tower): { f: Floor; rings: Pt[][] }[] {
     const holds = prisms.filter((p) => p.z0 <= mid && mid < p.z1)
     if (!holds.length) { out.push({ f, rings: [towerFootprint(t) as Pt[]] }); continue }
     // A parametric tower's casters each run from the ground to their block's top, so every block below a floor's top
-    // "holds" it: the floor's own plate is the block with the lowest top above it (17 Nov, Sinnie: a twisted or tapered
+    // "holds" it: the floor's own plate is the block with the lowest top above it (17 Nov: a twisted or tapered
     // shaft showed a second, straight mass, every floor having taken the smallest plate, the top block's). Ties (two
     // blocks ending together) keep the old rule: the larger for podium floors, the smaller above.
     const own = holds.reduce((a, p) => (p.z1 < a.z1 - 1e-6 || (Math.abs(p.z1 - a.z1) <= 1e-6 && (f.podium ? area(p.ring) > area(a.ring) : area(p.ring) < area(a.ring))) ? p : a))

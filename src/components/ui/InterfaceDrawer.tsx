@@ -1,4 +1,4 @@
-// Interface: the drawer in the top bar (Ruijie, 17 Nov: "another button whose drop-down is about personalising the
+// Interface: the drawer in the top bar (17 Nov: "another button whose drop-down is about personalising the
 // interface … a drawer holding everything that helps model, understand the model and add information … click an item
 // and it shows or hides on the interface … like a library: almost all the information on the site shown as a table of
 // contents"). The tree is drawn from lib/ui/registry.ts, the one list every hideable part registers in; nothing is
@@ -126,7 +126,7 @@ function Drawer({ onClose }: { onClose: () => void }) {
         <span className="text-meta text-muted">in {MODE_NAME[mode]}</span>
         <button type="button" onClick={onClose} aria-label="Close" className="ml-auto rounded p-1 text-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"><X size={14} aria-hidden /></button>
       </div>
-      {/* Workspaces (Ruijie, 17 Nov): Illustrator-style presets of the whole arrangement. */}
+      {/* Workspaces (17 Nov): Illustrator-style presets of the whole arrangement. */}
       <WorkspaceMenu onNote={setNote} />
       <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
         <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border border-line px-2 py-1"><Search size={13} className="shrink-0 text-muted" aria-hidden /><span className="sr-only">Search the parts</span>

@@ -1,9 +1,9 @@
-// The Site step's palette (left panel, first in the Site step; Ruijie, 3 Nov): where the design starts. Top to bottom:
+// The Site step's palette (left panel, first in the Site step; , 3 Nov): where the design starts. Top to bottom:
 // in Real Vancouver an address (the project itself is the top bar's switch; 5 Nov: no project choice here);
 // the map (place names that fly to their neighbourhood, PlaceNames.tsx, and the click menu in SiteMapMenu.tsx); the
 // way on to Volume. The site as it stands is the right panel's Your site tab (SiteInfo.tsx). Site actions: lib/siteActions.ts.
-// 4 Nov (Ruijie): the neighbourhood list ("Or start from a neighbourhood") is gone; the names on the map do its job.
-// 6 Nov (Ruijie): the actions are icons with a key word under each (Replace, Combine, Next), the full name and
+// 4 Nov: the neighbourhood list ("Or start from a neighbourhood") is gone; the names on the map do its job.
+// 6 Nov: the actions are icons with a key word under each (Replace, Combine, Next), the full name and
 // what each does on hover (components/IconTile.tsx), like the design tools.
 import { useRef } from 'react'
 import { ArrowRight, Building2, Combine, Crosshair, Loader2, MousePointerClick, Undo2 } from '../icons'
@@ -26,7 +26,7 @@ import { openCity } from '../../lib/openCity'
 
 const fmt = (v: number) => Math.round(v).toLocaleString('en-CA')
 
-/** A numbered step; `help` (how the step works) sits behind a "?" beside its title (Ruijie, 5 Nov). */
+/** A numbered step; `help` (how the step works) sits behind a "?" beside its title (5 Nov). */
 function Step({ n, title, help, children }: { n: string; title: string; help?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="border-t border-line px-3 py-2.5 first:border-t-0">
@@ -46,8 +46,8 @@ export default function SiteStart() {
 }
 
 /**
- * The competition project's Site tool (Ruijie, 5 Nov: "for competition, keep the site tab but remove site selection").
- * 17 Nov (Ruijie): the competition model is shown from the start, like the city, and no block bounds what you bring in:
+ * The competition project's Site tool (5 Nov: "for competition, keep the site tab but remove site selection").
+ * 17 Nov: the competition model is shown from the start, like the city, and no block bounds what you bring in:
  * any model of your own can replace the context (Context), next to a massing of your own (Upload).
  */
 function VtcSite() {
@@ -79,7 +79,7 @@ function ContextTiles() {
   )
 }
 
-/** The way on from the Site tool: on the competition site, a context model of your own (Ruijie, 17 Nov); then the Form
+/** The way on from the Site tool: on the competition site, a context model of your own (17 Nov); then the Form
  *  step. (13 Nov: its Upload tile went; it repeated the Import tool above.) */
 function SiteFooter({ context = false }: { context?: boolean }) {
   return (
@@ -94,9 +94,9 @@ function SiteFooter({ context = false }: { context?: boolean }) {
 function CityStart() {
   const { data } = useCityData()
   const onPlace = (p: Pt, label: string, source: string) => placeSiteAt(p, label, source, data?.footprints)
-  // The tools only: the site as it stands is the right panel's Your site tab (Ruijie, 5 Nov: "keep the left side only
+  // The tools only: the site as it stands is the right panel's Your site tab (5 Nov: "keep the left side only
   // things"; site/SiteInfo.tsx).
-  // A set site is locked (12-13 Nov, Sinnie): another one only after "Select another site"; a new site locks it again.
+  // A set site is locked (12-13 Nov): another one only after "Select another site"; a new site locks it again.
   const site = useStore((s) => s.citySite)
   const reselect = useSiteStep((s) => s.reselect)
   const open = !site || reselect
@@ -171,7 +171,7 @@ export function PickOnMap() {
   )
 }
 
-// ---------------------------------------------------------------- the sun-hours map's area (Ruijie, 4 Nov: "add a function to modify the boundary")
+// ---------------------------------------------------------------- the sun-hours map's area (4 Nov: "add a function to modify the boundary")
 function SunArea() {
   const on = useStore((s) => nodeOn(s, SOLAR_NODE))
   if (!on) return null

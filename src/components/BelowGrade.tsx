@@ -1,4 +1,4 @@
-// Basements dug into the ground (engine/basement.ts; Ruijie, 6 Nov: "assume that users will need to dig on the ground to
+// Basements dug into the ground (engine/basement.ts; , 6 Nov: "assume that users will need to dig on the ground to
 // bring in basement levels"). Always: the dig's outline on the ground. In the dig view (Below grade tool): every level as
 // a translucent box seen through the ground, its slab lines, and on the competition block the ramp from each ramp pin of
 // the parking node down to B1. Drawn in the model frame (x east, y north, z up), inside the scene's rotated group.

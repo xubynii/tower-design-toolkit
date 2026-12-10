@@ -12,14 +12,14 @@ const TEAM: Source = { label: 'Team assumption (research P13)' }
 // ---------------------------------------------------------------- sheet
 /**
  * The sheet in millimetres: A2 landscape by default (brief p.27: four A2 landscape boards; ISO 216 size). Portrait
- * (18 Nov, Sinnie: "page size, orientation") swaps the two; these are live bindings, so every importer sees the change.
+ * (18 Nov: "page size, orientation") swaps the two; these are live bindings, so every importer sees the change.
  */
 export let BOARD_W = 594
 export let BOARD_H = 420
 export let A2_RATIO = BOARD_W / BOARD_H
 export type Orientation = 'landscape' | 'portrait'
 /**
- * Paper sizes, long × short side in real millimetres (19 Nov, Sinnie: "add arch sizes"): ISO 216 A sizes and the US
+ * Paper sizes, long × short side in real millimetres (19 Nov: "add arch sizes"): ISO 216 A sizes and the US
  * ARCH series (ANSI/ASME Y14.1). The board is drawn in sheet units with the long side always 594, so an A sheet is
  * 594 × 420 and an ARCH sheet keeps its own proportion (ARCH D 594 × 396); `k` is real mm per sheet unit.
  */
@@ -110,13 +110,13 @@ export type FrameContent =
 export interface Frame { id: string; x: number; y: number; w: number; h: number; role: 'title' | 'body'; content: FrameContent; caption?: string; tag?: DeliverableId | null }
 
 export type TemplateId = 'hero' | 'grid' | 'plans' | 'story' | 'single' | 'halves' | 'feature' | 'six' | 'sidebar' | 'mosaic' | 'drawing'
-export interface Board { id: string; template: TemplateId; frames: Frame[]; /** The board's own name (Ruijie, 17 Nov): shown on its tab, used for the file name and to order the boards. */ name?: string }
+export interface Board { id: string; template: TemplateId; frames: Frame[]; /** The board's own name (17 Nov): shown on its tab, used for the file name and to order the boards. */ name?: string }
 
 /** Sheet sizes (ISO A, landscape): all share one proportion, so a board laid out on A2 prints on the others to scale. */
 export const MAX_SHEETS = 40
 
 /**
- * The sheet name and the board title are one thing (19 Nov, Sinnie: "sheet name/board title is the same thing, merge
+ * The sheet name and the board title are one thing (19 Nov: "sheet name/board title is the same thing, merge
  * it together"): naming a sheet writes the first line of its title band, and typing in the title band names the sheet.
  */
 export function withSheetName(b: Board, name: string): Board {
@@ -178,7 +178,7 @@ export function sortBoardsByName(list: Board[]): Board[] {
   named.sort((x, y) => x.b.name!.trim().localeCompare(y.b.name!.trim(), undefined, { numeric: true, sensitivity: 'base' }) || x.i - y.i)
   return [...named, ...rest].map((x) => x.b)
 }
-/** The board-wide pair (Ruijie, 17 Nov): headings (the title band) and text (frames, captions, evidence), as CSS family names. */
+/** The board-wide pair (17 Nov): headings (the title band) and text (frames, captions, evidence), as CSS family names. */
 export interface BoardFonts { heading: string; body: string }
 /** Every family a board names: the pair and each text frame's own, in use order (the first is the heading). */
 export const familiesUsed = (b: Board, fonts: BoardFonts): string[] => [...new Set([fonts.heading, fonts.body, ...b.frames.flatMap((f) => (f.content.kind === 'text' && f.content.font ? [f.content.font] : []))])]
@@ -195,7 +195,7 @@ export const TEMPLATES: Record<TemplateId, { label: string; hint: string; text?:
   six: { label: 'Six up', hint: 'Six equal images, three by two' },
   sidebar: { label: 'View + notes', hint: 'One large view with a text column beside it', text: [2] },
   mosaic: { label: 'Hero + four', hint: 'One large view and four small ones' },
-  // 19 Nov (Sinnie: "add a layout option of just 1 drawing"): one drawing, no title band; the name is in the title block.
+  // 19 Nov ("add a layout option of just 1 drawing"): one drawing, no title band; the name is in the title block.
   drawing: { label: 'Drawing only', hint: 'One drawing on the whole sheet, no title band' },
 }
 
@@ -288,7 +288,7 @@ export function imagePlacement(frame: Frame, img: { w: number; h: number }, fit:
 export const effectivePpi = (mmPerPx: number) => 25.4 / mmPerPx
 
 // ---------------------------------------------------------------- text checks
-/** Deny-list match: case-insensitive, whitespace-tolerant ("ARCH 540" also finds "ARCH540"), whole words for short terms. */
+/** Deny-list match: case-insensitive, whitespace-tolerant ("" also finds ""), whole words for short terms. */
 export function findTerms(text: string, terms: string[]): string[] {
   const hay = text.normalize('NFC').replace(/[_\-.]+/g, ' ')
   const out: string[] = []
@@ -549,4 +549,4 @@ export const GATES: Gate[] = [
   { id: 'signed', label: 'Team sign-off', detail: 'Every member has seen the final JPEGs. Upload once: after the first upload, changes need a paid reactivation.', source: TERMS('4.7'), flag: 'unverified' },
 ]
 
-export const DEFAULT_DENY = ['UBC', 'University of British Columbia', 'SALA', 'ARCH 540', 'Tower Design Toolkit', 'Tower Studio']
+export const DEFAULT_DENY = ['Tower Design Toolkit', 'Tower Studio']

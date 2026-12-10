@@ -1,4 +1,4 @@
-// The whole building around a clicked roof part (Sinnie, 12 Nov: "it's not selecting the entire building"). The city
+// The whole building around a clicked roof part (12 Nov: "it's not selecting the entire building"). The city
 // model stores buildings as roof parts (Vista's OSM parts: a tower can be four or five parts of one height), so a click
 // lands on one part. The building is grown from it: parts of the same OSM way (a multipart building), and parts that
 // touch it with about the same roof height (within 3 m, or 12 % for parts over 40 m). A podium at another height stays a

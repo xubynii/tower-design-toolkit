@@ -1,4 +1,4 @@
-// The boards as one PDF (Ruijie, 17 Nov: "export JPEG, PNG or PDF"): one A2 landscape page per board (1683.78 ×
+// The boards as one PDF (17 Nov: "export JPEG, PNG or PDF"): one A2 landscape page per board (1683.78 ×
 // 1190.55 pt), each page the board's JPEG drawn edge to edge. A minimal PDF 1.4 written here: no Info dictionary, so no
 // author, software or title travels with it (brief p.27 anonymity), and nothing is uploaded.
 import { jpegSize } from './pdf/miniPdf'

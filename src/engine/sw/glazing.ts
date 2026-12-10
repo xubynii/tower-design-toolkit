@@ -1,5 +1,5 @@
 // Solar gain through the glass and low-sun glare by façade zone, and the tower's window-to-wall ratio, ported from
-// Sinnie Choi's Sun & Wind Studio (study.js solarStudy, stratT, zoneLabel, zoneGlazing; keyItems 'strat' WWR).
+// the Sun & Wind Studio (study.js solarStudy, stratT, zoneLabel, zoneGlazing; keyItems 'strat' WWR).
 //
 // Deviations from the Studio (stated, not hidden):
 //  - Beam on each face comes from the CWEC hourly direct-normal irradiance on the face's true azimuth (faceHours),

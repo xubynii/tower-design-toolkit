@@ -1,4 +1,4 @@
-// One floor as thermal zones, hour by hour, ported from Sinnie Choi's Sun & Wind Studio (study.js thermalFloor,
+// One floor as thermal zones, hour by hour, ported from the Sun & Wind Studio (study.js thermalFloor,
 // thermMoments; energy.js thermalZones, T_BINS). Each façade side's outer 5 m band and the interior are a zone of the
 // ISO 13790 5R1C hourly model (energy.ts's constants: OPS, MASS, schedOf, occupied, ENERGY_DEFAULTS), with or without
 // heating, cooling and opening windows: the Studio's 'temp' and 'loss' plan layers.

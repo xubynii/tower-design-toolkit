@@ -1,6 +1,6 @@
 // "How the toolkit runs": the research site's three figures (https://ruijieliu6.github.io/vancouver-tower-toolbench/#research,
 // same authors), the design loop, why one platform, and two designers' node graphs. Redrawn here in the toolkit's own
-// style (Ruijie, 7 Nov: "redesign all these diagrams so that it matches the rest style of your site"): one glass window,
+// style (7 Nov: "redesign all these diagrams so that it matches the rest style of your site"): one glass window,
 // the figures inside it drawn with the same icon tiles and thin wires as the landing page's Orbit (figures/), the long
 // texts in one info line that answers hover and tap, and the research site's legend of who does what as the dots on
 // the tiles. Same content and meaning as the research site's figures; no external script, styles or pictures.

@@ -1,4 +1,4 @@
-// Runs the daylight study (engine/daylightSW.ts, Sinnie Choi's engine) off the main thread: the hourly sky of the typical
+// Runs the daylight study (engine/daylightSW.ts's engine) off the main thread: the hourly sky of the typical
 // year and a tower of floors take a second or more. The hourly climate is bundled here only (src/data/sunWindHourly.json),
 // so the main bundle does not carry it. Floors and zones arrive prepared (engine/daylightSWInput.ts); progress per floor.
 import hourly from '../data/sunWindHourly.json'

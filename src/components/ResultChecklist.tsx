@@ -1,4 +1,4 @@
-// The selected check's results at a glance (Ruijie, 6 Nov: "use icons and symbols to simplify the right side analysis
+// The selected check's results at a glance (6 Nov: "use icons and symbols to simplify the right side analysis
 // result and turn them into pass or fail as well as instructions on fixing them"). One row per result: a status symbol
 // (✓ pass, ✕ fail, ! check, ? unknown), the result and the number that decides it, and for anything that does not pass,
 // what to change and where (lib/fixes.ts). Rows come from the decision trace's live digest (TraceRecorder keeps it
@@ -74,7 +74,7 @@ export default function ResultChecklist({ nodeId }: { nodeId: string }) {
         })}
       </div>
       {open.length === 0 && <p className={`mt-2 flex items-center gap-1.5 text-xs font-semibold ${resultClass('pass').fg}`}><CircleCheck size={16} aria-hidden />Pass: every line here meets its stated criterion.</p>}
-      {/* 13 Nov (Sinnie: graphs, not text): the three most pressing lines lead; the rest open on demand, and the graphs follow below. */}
+      {/* 13 Nov (graphs, not text): the three most pressing lines lead; the rest open on demand, and the graphs follow below. */}
       {open.length > 0 && <ul className="mt-1 divide-y divide-line">{open.slice(0, LEAD).map((r) => <Row key={r.id} r={r} />)}</ul>}
       {open.length > LEAD && (
         <details className="mt-1" data-testid="checklist-more">

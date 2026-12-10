@@ -1,5 +1,5 @@
 // Lines for the parcel readout (Context layers › Parcels): the lot's zoning height reference and the height suggestion
-// over it, after Vista v37 (Ruijie Liu). Starts loading the references on first use; cached per lot.
+// over it, after Vista v37. Starts loading the references on first use; cached per lot.
 import { combine, surfacesOver } from '../engine/heightModel'
 import { readRule } from '../engine/heightPolicy'
 import type { Pt } from '../engine/vista'

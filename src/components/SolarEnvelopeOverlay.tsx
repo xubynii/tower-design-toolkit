@@ -34,7 +34,7 @@ export default function SolarEnvelopeOverlay() {
     m.instanceMatrix.needsUpdate = true
     if (m.instanceColor) m.instanceColor.needsUpdate = true
   }, [cells, r])
-  // In the analysis view only (Sinnie, 13 Nov).
+  // In the analysis view only (13 Nov).
   if (!inView || !r || !cells.length) return null
   const top = r.under.min < r.env.cap ? r.under.min : null
   return (

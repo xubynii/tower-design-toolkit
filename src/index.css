@@ -1,11 +1,11 @@
 @import "tailwindcss";
 /* Inter Variable, self-hosted (npm @fontsource-variable/inter, OFL-1.1) with the optical-size axis, so the offline app
-   keeps it and large headings get Inter's display cut. The single font of the landing page and the app (Ruijie, 7 Nov). */
+   keeps it and large headings get Inter's display cut. The single font of the landing page and the app (7 Nov). */
 @import "@fontsource-variable/inter/opsz.css";
 
 @theme {
   --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  /* Typography (Ruijie, 7 Nov), one size per role:
+  /* Typography (7 Nov), one size per role:
        main heading 42/48 600 (32/38 on narrow screens), the only text with tighter letter spacing;
        section heading 18/26 600; AI input and body 16/24 400; buttons, preset controls and node names 14/20 500;
        secondary metadata 12/16 400. Body text keeps normal letter spacing; quantities use tabular numerals. */
@@ -44,7 +44,7 @@
   --text-base--line-height: 24px;
   --text-lg: 18px;
   --text-lg--line-height: 26px;
-  /* ---- Colour by meaning (Ruijie, 7 Nov, design system §4). Four separate roles that share one character:
+  /* ---- Colour by meaning (7 Nov, design system §4). Four separate roles that share one character:
      1 interface (surfaces, text, action, selection), 2 workflow phases, 3 status, 4 building objects and data
      (3D and charts: see DESIGN_SYSTEM.md, lib/design/tokens.ts). Blue is only for interaction and selection. */
   --color-canvas: #f7f8fa;      /* page and workspace background */
@@ -204,7 +204,7 @@ body {
 
 /* rounded-full stays round: dots, badges, switch knobs and progress bars. */
 
-/* No frame on what can't be clicked (Ruijie, 7 Nov: "get rid of the frame for any unclickable component … check this
+/* No frame on what can't be clicked (7 Nov: "get rid of the frame for any unclickable component … check this
    across site to keep it consistent"). A box drawn with a neutral full border (border border-line) that holds nothing
    to click, type into or open loses its border and shadow. Kept: windows and panels that hold controls, dividers
    (border-t / border-b), colour swatches (inline background), dashed "not yet" marks, coloured state and evidence chips,
@@ -213,7 +213,7 @@ body {
   border-color: transparent;
   box-shadow: none;
 }
-/* No frame inside a frame (Ruijie, 7 Nov: "avoid double frame or too many frame over lapping, only use double when
+/* No frame inside a frame (7 Nov: "avoid double frame or too many frame over lapping, only use double when
    necessary"): inside a window, a neutral bordered box that is not itself clickable drops its frame even when it holds
    controls; its controls keep theirs. Kept: input fields (a box around an input is the field), windows, dashed marks,
    swatches, and anything with a role or focus. */
@@ -240,9 +240,9 @@ body {
   background: var(--color-subtle);
   box-shadow: 0 1px 2px rgb(32 38 48 / 0.08); }
 .group:hover .gicon, .gicon-lift:hover .gicon { transform: translateY(-2px); }
-/* Opaque tiles (Ruijie, 7 Nov: the cover's Start and Enter): a solid tile, nothing showing through. */
+/* Opaque tiles (7 Nov: the cover's Start and Enter): a solid tile, nothing showing through. */
 .gicon.gicon-solid { background: #fff; }
-/* Design-node tiles (components/NodeTile.tsx; Ruijie, 7 Nov): a neutral white tile, one size per place, a soft shadow,
+/* Design-node tiles (components/NodeTile.tsx; , 7 Nov): a neutral white tile, one size per place, a soft shadow,
    never turned; the illustration carries the colour. The clickable element around it (.node-hit) gives the states:
    hover lifts, keyboard focus rings in the accent, selected (data-selected) wears an accent ring. Soft: available, a
    little quieter; off: not in use, the drawing desaturated. */
@@ -269,7 +269,7 @@ body {
   --f3: hsl(calc(var(--gh) - 14) calc(72% * var(--gs)) 38%); --fa: hsl(calc(var(--gh) + 140) calc(88% * var(--gs)) 57%); }
 .gicon[data-level="off"], .ficon[data-off] { --gs: 0.22; }
 .ficon[data-off] { opacity: 0.8; }
-/* Grey until chosen (IconTile greyUnlit; Ruijie, 17 Nov: the transfer dialog's purposes, the chosen one vivid, the rest
+/* Grey until chosen (IconTile greyUnlit; , 17 Nov: the transfer dialog's purposes, the chosen one vivid, the rest
    grey): no hue at all, a hint of it back on hover. */
 .gicon.gicon-grey { --gs: 0; color: hsl(0 0% 42%); }
 .group:hover .gicon.gicon-grey { --gs: 0.45; color: hsl(var(--gh) 30% 40%); }
@@ -312,7 +312,7 @@ body {
     linear-gradient(#2c2c2a, #2c2c2a) right 10px bottom 0 / 1px 8px no-repeat; }
 .crop-marks::after { display: none; }
 
-/* Text over the 3D view waits for the pointer (Ruijie, 7 Nov: "hide as much text as possible"): map place names (all
+/* Text over the 3D view waits for the pointer (7 Nov: "hide as much text as possible"): map place names (all
    but the picked one) and the mouse hints show while the pointer is over the view (lib/hoverLabels.ts sets
    data-view-hover), or when one takes keyboard focus. */
 /* The gesture hints appear at once (no fade), so they are never read half-transparent. */
@@ -337,7 +337,7 @@ body {
 /* The Toolkit icon set (components/icons): its stroke keeps the same width on screen at any icon size. */
 .tdt-icon * { vector-effect: non-scaling-stroke; }
 
-/* Aligned quantities and measurements read in tabular numerals (Ruijie, 7 Nov): table cells, number inputs and the
+/* Aligned quantities and measurements read in tabular numerals (7 Nov): table cells, number inputs and the
    value spans already marked tabular-nums. */
 :where(td, th, input[type="number"], output, [data-num]) { font-variant-numeric: tabular-nums; }
 /* Form controls take the page's font (browsers give them their own). */
@@ -347,7 +347,7 @@ body {
    interaction blue (design system §4, §10). */
 .react-flow__edge.selected .react-flow__edge-path, .react-flow__edge:focus-visible .react-flow__edge-path { stroke: var(--color-accent) !important; stroke-width: 2.5px !important; }
 
-/* ---- landing.atmosphere (Ruijie, 7 Nov): the landing page's warm, luminous light. Mood only: these values never mark
+/* ---- landing.atmosphere (7 Nov): the landing page's warm, luminous light. Mood only: these values never mark
    a phase, an action, a selection, a status, a model material or a data scale (those keep their own roles). One static,
    responsive composition of large soft colour fields: ivory and cream in the middle where people read, peach and coral
    at the lower left and along the bottom, rose through the lower centre, lavender and soft blue on the right, a little
@@ -398,7 +398,7 @@ body {
   --right-w: 17.5rem;
 }
 @media (min-width: 1400px) { :root { --left-w: 18rem; --right-w: 19rem; } }
-/* Ruijie, 17 Nov: each mode gets its own gradient, a sibling of the landing page's (the same clean, warm, colourful light
+/* , 17 Nov: each mode gets its own gradient, a sibling of the landing page's (the same clean, warm, colourful light
    from the edges, an ivory middle), in other colours, so the mode reads at a glance. Mood only, like --atmo-*: never a
    phase, action, selection, status, material or data colour. Panels and the model stay opaque on top; only the frame
    around them shows it. Mirrored in lib/design/tokens.ts MODE_ATMOSPHERE.
@@ -429,7 +429,7 @@ body {
 }
 @media (prefers-contrast: more) { .workspace-shell { background-image: none; } }
 
-/* iPad and other touch screens (9 Dec 2026, Sinnie: "I want the iPad version of my tool").
+/* iPad and other touch screens (9 Dec 2026: "I want the iPad version of my tool").
    - No grey flash on a tap, no double-tap zoom on controls (pinch-zoom stays), no text-size boost in landscape.
    - The 3D views take every finger: no page scroll or zoom under them, no magnifier or callout on a long press.
    - The shell keeps clear of the rounded corners and the Home indicator (index.html viewport-fit=cover).
@@ -456,7 +456,7 @@ html[data-input="touch"] [data-resize] { width: 24px; height: 24px; right: -12px
 /* Hover-only reveals show at once on a touch screen. */
 @media (hover: none) { .group .group-hover\:opacity-100 { opacity: 1; } }
 
-/* The top bar in Presentation (Ruijie, 17 Nov: the dark bar was too heavy; keep the sense of switching). Golden glass,
+/* The top bar in Presentation (17 Nov: the dark bar was too heavy; keep the sense of switching). Golden glass,
    chosen from three looks: the bar takes the mode's golden-hour light (after Arc, whose toolbar takes the space's colour). */
 [data-stage="present"] {
   --bar-bg: linear-gradient(100deg, #fff3df 0%, #fde7dc 52%, #e4f2ec 100%);
@@ -483,7 +483,7 @@ html[data-input="touch"] [data-resize] { width: 24px; height: 24px; right: -12px
   font-size: var(--text-control); line-height: var(--text-control--line-height);
 }
 
-/* The home screen's workflow tiles float a little on their strings (17 Nov, Sinnie: "more fun"); only those on the
+/* The home screen's workflow tiles float a little on their strings (17 Nov: "more fun"); only those on the
    string, never in the shelves, and not at all for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   [data-cover-node][data-on="1"] .cover-float { animation: cover-float 4.2s ease-in-out infinite; }

@@ -1,10 +1,10 @@
-// Tower Design Toolkit → Sinnie Choi's Sun & Wind Studio (github.com/xubynii/sun-wind-studio): the massing in that tool's
+// Tower Design Toolkit → the Sun & Wind Studio (github.com/xubynii/sun-wind-studio): the massing in that tool's
 // own JSON model format, so the selected tower is studied there for sun, shadow, wind, daylight and energy.
-// Ruijie (6 Nov 2026): "link the toolkit to sun & wind studio on the branch".
+// (6 Nov 2026) "link the toolkit to sun & wind studio on the branch".
 //
 // Two ways over, both made in the browser, nothing uploaded:
 //   - One click (components/SunWindSend.tsx): the Toolkit opens Sun & Wind Studio and hands the payload over by
-//     postMessage. Its receiver (toolkit.js) is on the branch ruijie/tower-toolkit-link until Sinnie merges it.
+//     postMessage. Its receiver (toolkit.js) is on the branch ruijie/tower-toolkit-link until merges it.
 //   - A file: sunWindFile() is the JSON Sun & Wind Studio's "Your model" import already reads ({meshes: [{layer, role,
 //     part, v, f}]}, metres, z up; a file with a top-level `meta` is read as a whole site, so the model file has none).
 //     For Real Vancouver, sunWindSiteFile() is a site file (with `meta`) for its Site tab.
@@ -16,7 +16,7 @@
 //
 // North. The Toolkit reads true north on the competition model at 45° clockwise from +Y (context.ts, from the model's
 // drawn north arrow); Sun & Wind Studio takes +Y as north. The payload carries trueNorthDeg and the receiver says when
-// they differ; neither tool is changed here (open question for Sinnie and Ruijie).
+// they differ; neither tool is changed here (open question for and ).
 import { earClip } from '../coneVolume'
 import { buildScene, LAYER } from '../export/scene'
 import { towerFloors } from '../../engine/massing'
@@ -24,7 +24,7 @@ import type { Tower, UseId } from '../../engine/types'
 import type { Footprint, FootprintHeights } from '../cityLayers'
 
 export const SW_PROTOCOL = 'tdt-sunwind@1'
-/** Sinnie's live page (served from her main branch). */
+/** the live page (served from the main branch). */
 export const SW_URL = 'https://xubynii.github.io/sun-wind-studio/'
 export const SW_BRANCH = 'ruijie/tower-toolkit-link'
 /** Context around a Real Vancouver tower (m from the massing's centre). */

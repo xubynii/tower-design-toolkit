@@ -1,4 +1,4 @@
-// The design tool rail (Sinnie, 12 Nov: "properly import the design tools from the tower design tool to design toolkit.
+// The design tool rail (12 Nov: "properly import the design tools from the tower design tool to design toolkit.
 // exactly the same"): the Tower Workspace's rail, tool for tool, in its order, with its keys and its own icons: Select V
 // | Line L, Rectangle R, Circle O, Erase E | Move M, Copy / array C, Rotate Q, Offset F | Push / pull P, Split X,
 // Boolean J, Edit length, Core | Tape T | Place A (here: place a toolkit tower). The pointer logic is
@@ -13,7 +13,7 @@ const Sep = () => <span aria-hidden className="my-1 h-px w-7 shrink-0 bg-line" /
 export default function TowerRail() {
   const tool = useDraw((s) => s.tool)
   const selMode = useDraw((s) => s.selMode)
-  // Select › Mass or Face (16 Nov, Sinnie: "select mass vs select face"); Face also sets the block editor to faces.
+  // Select › Mass or Face (16 Nov: "select mass vs select face"); Face also sets the block editor to faces.
   const pickSel = (m: 'mass' | 'face') => {
     useDraw.setState({ selMode: m })
     if (m === 'face') useBlockEdit.setState({ mode: 'face' })

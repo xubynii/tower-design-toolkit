@@ -1,4 +1,4 @@
-// The workflow editor: the whole project workflow, on demand, in the centre view (Ruijie, 9 Nov: "when they click on
+// The workflow editor: the whole project workflow, on demand, in the centre view (9 Nov: "when they click on
 // edit … the central viewport will turn into the workflow edit, like how the landing page was … drawers and the workflow
 // streams … once the user added and fixed it, they can click enter or confirm. And then exit out to … work on each part
 // of the process"). It opens from the Workflow header in the phase panel and the bar's Edit
@@ -179,7 +179,7 @@ function Expanded({ info, order, board, current, phase, open, fit, setFit }: {
     w.commit(connect(board, from, to), wouldLoop(board, from, to) ? `Loop created: ${info(from).name} returns to ${info(to).name}` : `Connected ${info(from).name} to ${to === 'enter' ? 'the end' : info(to).name}`)
   }
 
-  // ---- adding from the shelf (Ruijie, 9 Nov: "drag the nodes out from the bottom and then it will … indicate where is
+  // ---- adding from the shelf (9 Nov: "drag the nodes out from the bottom and then it will … indicate where is
   // the ideal place to put it"): the best place is right after the last tool of the tool's own phase (or of an earlier
   // phase), in its own lane. It lights up as soon as a drag starts; a drop anywhere in the lanes puts the tool there,
   // and a click puts it in the best place. The editor's Confirm (or Discard) settles every change at the end.
@@ -281,7 +281,7 @@ function Expanded({ info, order, board, current, phase, open, fit, setFit }: {
       <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2 text-control">
         <h2 id="overview-title" className="text-section font-semibold text-ink">Edit the project workflow</h2>
         <Help label="About the workflow editor">The order you work in, the same workflow as on the start page and in the phase panel on the left: every change shows there at once. To add a tool, drag it up from the shelf under the lanes: the best place lights up (after the last tool of its phase), and you can drop it anywhere else. Clicking a shelf tool puts it in the best place. Hover a tool to see its four connection points: drag from one to another tool to connect them, or back to an earlier tool to create a loop (a route for revisiting work: it never reruns anything on its own). Drag a tool to a gap to move it; click it for Move, Open and Remove. Confirm workflow (or Esc, or Enter at the end of the lanes) takes you back to the design with the new workflow; Discard changes puts back the workflow you opened. Taking a tool off never deletes your model or its results.</Help>
-        {/* The ready-made presets (17 Nov, Sinnie: "a drop down menu of different preset that was already set up and confirm my
+        {/* The ready-made presets (17 Nov: "a drop down menu of different preset that was already set up and confirm my
             change"): picking one replaces the workflow here as one Undo step; Confirm workflow keeps it, Discard puts it back. */}
         <div className="mx-auto"><PresetPicker showCurrent /></div>
         <div className="flex flex-wrap items-center gap-1">

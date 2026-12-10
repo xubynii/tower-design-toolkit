@@ -1,4 +1,4 @@
-// Massing starts on a cleared site (16 Nov, Sinnie: "for massing, users should start with a cleared site"). The first
+// Massing starts on a cleared site (16 Nov: "for massing, users should start with a cleared site"). The first
 // time the Form (Massing) step opens in a visit, for each project, the towers and the imported model already on the
 // site are put away as one Undo step, with a note that says so and an Undo button. Massing then opens on its start
 // choices (components/tools/NoTower.tsx MassingStart). Later visits to the step in the same visit keep the design.

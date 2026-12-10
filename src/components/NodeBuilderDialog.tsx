@@ -176,7 +176,7 @@ function BuildTab({ seed, onImport }: { seed: string; onImport: () => void }) {
   )
 }
 
-// Node icons for agents (Ruijie, 7 Nov): the versioned instructions to paste, and the style pack to download.
+// Node icons for agents (7 Nov): the versioned instructions to paste, and the style pack to download.
 const STYLE_PACK_ZIP = `${import.meta.env.BASE_URL}style-pack/node-icons/v${CURRENT_STYLE}/node-icon-style-pack-v${CURRENT_STYLE}.zip`
 function IconInstructions() {
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)

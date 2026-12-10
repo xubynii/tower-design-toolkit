@@ -1,4 +1,4 @@
-// The page switch of the Tower Workspace (Sinnie, 13 Nov: "add also this page toggle, just model and present right
+// The page switch of the Tower Workspace (13 Nov: "add also this page toggle, just model and present right
 // now, no nodes"): Model = the workspace, Presentation = the drawing sheets (the board composer). Shown in the top bar
 // and in the presentation's own header, so either page leads to the other.
 import { useBoardStore } from '../lib/boardStore'

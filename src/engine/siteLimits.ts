@@ -1,4 +1,4 @@
-// Site limits beyond height (17 Nov 2026, Sinnie: tower separation and floor plate size, merged with the height limits
+// Site limits beyond height (17 Nov 2026: tower separation and floor plate size, merged with the height limits
 // into one Site limits tool). Read from the City of Vancouver Downtown South Guidelines (adopted 30 July 1991, amended
 // 1994, 1997 and 10 June 2004), opened 17 Nov 2026:
 //   4.2.4 / 4.1.x  "Higher elements (i.e. those portions of a building over 70 feet (21.4 m) in height) of the building

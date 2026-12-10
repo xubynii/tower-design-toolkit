@@ -226,7 +226,7 @@ export const CASES: EvalCase[] = [
     run: () => { const w = windProcedure(box({ height: 40, podiumHeight: 0 })); const s = w.rules.find((r) => r.id === 'height-60')?.state; return { observed: `height rule: ${s}; procedure ${w.procedure}`, pass: s === 'pass', flag: 'verified' } },
   },
 
-  // ---------- Pedestrian wind comfort (Sun & Wind Studio port, Sinnie Choi) ----------
+  // ---------- Pedestrian wind comfort (Sun & Wind Studio port) ----------
   {
     id: 'WC-T', node: 'built.wind-comfort', type: 'typical', title: 'One wind case on an empty domain: a calm-ground line, and the bands add up to the open ground',
     input: 'A 46 × 46 m tower of 285 m alone on the 680 × 440 m domain, wind from 270° at 4.5 m/s, context loaded (empty)',
@@ -251,7 +251,7 @@ export const CASES: EvalCase[] = [
     run: () => { const line = windLines(false).find((r) => r.id === 'calm-ground'); return { observed: `calm-ground ${line?.state ?? 'missing'}`, pass: line?.state === 'unknown', flag: 'team_assumption' } },
   },
 
-  // ---------- Energy use: TEUI / TEDI / GHGI (Sun & Wind Studio port, Sinnie Choi) ----------
+  // ---------- Energy use: TEUI / TEDI / GHGI (Sun & Wind Studio port) ----------
   {
     id: 'ES-T', node: 'built.energy-sw', type: 'typical', title: 'Her office tower on a heat pump: the port gives her TEUI, TEDI and GHGI, and the TEUI line is judged against the office target',
     input: 'Twenty office floors of 46 × 46 m, her default facade, envelope and systems (heat pump, 70% heat recovery), no daylight dimming',
@@ -276,7 +276,7 @@ export const CASES: EvalCase[] = [
     },
   },
 
-  // ---------- Natural ventilation potential (Sun & Wind Studio port, Sinnie Choi) ----------
+  // ---------- Natural ventilation potential (Sun & Wind Studio port) ----------
   {
     id: 'VT-T', node: 'built.ventilation-sw', type: 'typical', title: 'Her default facade, cross ventilation: the port gives her hours and openable area, and the 62.1 line is judged',
     input: 'Thirty floors of a 46 × 46 m tower with her default facade zones (all four faces operable), 10% of the glass opening, fixed 12–24 °C band, 8 m/s gust limit, the whole year',
@@ -301,7 +301,7 @@ export const CASES: EvalCase[] = [
     },
   },
 
-  // ---------- Daylight sDA / ASE (Sun & Wind Studio port, Sinnie Choi) ----------
+  // ---------- Daylight sDA / ASE (Sun & Wind Studio port) ----------
   {
     id: 'DL-T', node: 'built.daylight-sw', type: 'typical', title: 'Her plain tower: the port gives her sDA and ASE, and the sDA line is judged',
     input: 'Six floors of a 46 × 46 m curtain-wall tower (WWR 60%, VT 0.60, 16 m core, 4.2 m floors), no neighbours, context loaded (empty), the whole year',
@@ -426,7 +426,7 @@ export const CASES: EvalCase[] = [
     run: () => { const r = whatIfCeiling(square(491272.2, 5458589.7), {}, 15, 165); return { observed: `${r.status}; ceiling ${r.ceilingElevationM}; missing ${r.missingViews.join(', ')}`, pass: r.status === 'unknown' && r.ceilingElevationM === null && r.maxHeightM === null && r.missingViews.join() === '3.2.2', flag: 'unresolved' } },
   },
 
-  // ---------- Vista v34 site and envelope tools (3 Nov; Ruijie Liu's Vista as reference, ported on City data) ----------
+  // ---------- Vista v34 site and envelope tools (3 Nov; Vista as reference, ported on City data) ----------
   {
     id: 'ENV-T', node: 'built.vista', type: 'typical', title: 'Exact triangle check equals the View-cone check at the case 5 site',
     input: 'Default study tower (30 × 30 m at 491636, 5458756), base 32.8 m, top 152.8 m, cone 3.2.3', expected: 'Clearance = −(top − limit) of checkFootprint and the cone overlay governing limit, to 1 mm',
@@ -560,7 +560,7 @@ async function upload(which: 'typicalTower' | 'mixedUnitsNoNorth' | 'noGeometry'
 }
 /**
  * Latitude, longitude to UTM 10N by the sixth-order Krüger series with PROJ's coefficients, as in Vista v34
- * georeference.js (Ruijie Liu): an independent check on the app's own toUtm10 (third order).
+ * georeference.js: an independent check on the app's own toUtm10 (third order).
  */
 function vistaUtm(lon: number, lat: number): [number, number] {
   const RAD = Math.PI / 180, R = 6378137, f = 1 / 298.257222101, e = Math.sqrt(f * (2 - f)), n = f / (2 - f)
@@ -620,7 +620,7 @@ CASES.push(
     id: 'RHINO-N', node: 'built.model', type: 'boundary', title: 'Saved without render meshes: exact planar faces rebuilt, curved faces reported, never faked',
     input: 'no-render-mesh-mm.3dm ("Save small"): an L-shaped polysurface tower (concave caps), an atrium tower (caps with a hole), a cylinder (curved faces)',
     expected: 'L tower and atrium tower rebuilt from their BRep edges, closed, volume = plate area × height (1,200 m² × 120 m; 1,152 m² × 90 m); the cylinder left out as "3 curved faces not imported", no bounding box',
-    basis: 'Vista v34 rhino-planar.js (Ruijie Liu): exact planar rebuild with an area check, curved faces never sampled; research P14 correction in src/data/evidence_index.json', basisFlag: 'team_assumption',
+    basis: 'Vista v34 rhino-planar.js: exact planar rebuild with an area check, curved faces never sampled; research P14 correction in src/data/evidence_index.json', basisFlag: 'team_assumption',
     run: async () => {
       const { raw } = await upload('noRenderMesh')
       const [{ signedVolume }, { topology }] = await Promise.all([import('../engine/importGeom'), import('../engine/meshHealth')])
@@ -635,7 +635,7 @@ CASES.push(
     id: 'RHINO-K', node: 'built.model', type: 'typical', title: 'Blocks done right: nested, rotated and scaled, mirrored; no phantom definitions',
     input: 'nested-blocks-m.3dm: a Tower block holding two Floor stack blocks, placed plainly, rotated 30° and scaled 1.5 in plan, mirrored, and once on a hidden layer',
     expected: '6 stacks (3 visible towers × 2), every one closed with outward normals (volume 20,000 m³, or 45,000 m³ scaled); the upper stack 50 m up; the hidden one listed with its reason; no copy of the definitions',
-    basis: 'Vista v34 browser-rhino.js (Ruijie Liu): nested instance transforms, reflected winding fixed, definitions never imported; Rhino audit row 7', basisFlag: 'team_assumption',
+    basis: 'Vista v34 browser-rhino.js: nested instance transforms, reflected winding fixed, definitions never imported; Rhino audit row 7', basisFlag: 'team_assumption',
     run: async () => {
       const { raw } = await upload('nestedBlocks')
       const { signedVolume } = await import('../engine/importGeom')
@@ -649,7 +649,7 @@ CASES.push(
     id: 'RHINO-A', node: 'built.model', type: 'typical', title: 'Align to the map: anchor point and turn, or the file\u2019s Earth anchor',
     input: 'typical-two-towers-mm.3dm in Real Vancouver: (a) podium south-west corner (-50, -32 m) on project point (120, 340), turned 90°; (b) the file\u2019s Earth anchor 49.2827, -123.1207 at the base point',
     expected: '(a) that corner lands exactly on (120, 340) and the 100 × 64 m podium spans 64 × 100 m; (b) tower A (centred on the base point) sits on the anchor\u2019s UTM 10N point, within 1 mm of Vista\u2019s sixth-order Krüger series',
-    basis: 'Vista v34 georeference.js (Ruijie Liu; Krüger series, PROJ tmerc/utm, checked 2 Nov 2026); NAD83 and WGS84 taken as equal (about 1 m), so the placement is unverified', basisFlag: 'unverified',
+    basis: 'Vista v34 georeference.js (; Krüger series, PROJ tmerc/utm, checked 2 Nov 2026); NAD83 and WGS84 taken as equal (about 1 m), so the placement is unverified', basisFlag: 'unverified',
     run: async () => {
       const [{ read3dmWith }, { autoMapping }, { buildModel, defaultOptions }, fx, { default: rhino3dm }] = await Promise.all([import('../lib/import/rhino'), import('../lib/interchange/mapping'), import('../lib/interchange/build'), import('../lib/interchange/fixtures'), import('rhino3dm/rhino3dm.module.js')])
       const rh = await rhino3dm()

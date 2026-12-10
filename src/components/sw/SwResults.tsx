@@ -1,6 +1,6 @@
 // Results of the Sun & Wind Studio tools: the key readings first, as a visual row each (the Studio's Key results panel:
 // a bar against the passing range, the detail in the hover text), then the tool's main drawings, then the secondary
-// figures in folded sections. Sinnie finds the Studio text-heavy, so captions stay to one line.
+// figures in folded sections. finds the Studio text-heavy, so captions stay to one line.
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { AseTower, DaylightTower } from '../../engine/sw/daylight'
 import { STRATS, type Face, type FacadeZone } from '../../engine/sw/plate'
@@ -132,7 +132,7 @@ type FacadeRead = { sdaBare: number; aseBare: number; zones: FacadeZone[] }
 
 /**
  * What the façade does to sDA and ASE: with the façade zones as set against the same glass with no shading devices, and
- * the façade itself, face by face (17 Nov, Sinnie: the LEED results should show the façade's changes).
+ * the façade itself, face by face (17 Nov: the LEED results should show the façade's changes).
  */
 function FacadeEffect({ sda, ase, f }: { sda: number; ase: number; f: FacadeRead }) {
   const pc = (v: number) => `${Math.round(v * 100)}%`

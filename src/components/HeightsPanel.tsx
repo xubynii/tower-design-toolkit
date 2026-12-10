@@ -1,4 +1,4 @@
-// Results for "Height references & suggestion" (built.heights, Real Vancouver), after Vista v37 (Ruijie Liu): the
+// Results for "Height references & suggestion" (built.heights, Real Vancouver), after Vista v37: the
 // selected tower's site read against Vista's zoning height references and every view cone over it (City-sourced
 // estimates and Vista study surfaces, kept visibly apart), Vista's stacked-block suggestion naming what controls it,
 // the map layer, and the method with its limits. Engines: engine/heightPolicy.ts, engine/heightModel.ts.

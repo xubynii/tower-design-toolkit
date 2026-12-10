@@ -1,10 +1,10 @@
-// Real Vancouver's protected view cones drawn as Vista draws them (Ruijie, 3 Nov: "replace the viewcone to the viewcone
+// Real Vancouver's protected view cones drawn as Vista draws them (3 Nov: "replace the viewcone to the viewcone
 // from Vista"). Ported from Vista's explorer @ 917b28e, read only: coneGeometry (plan outline, the featured cone's
 // vertical corridor walls to CONE_TOP 260 m with its top outline and apex line), the origin marker (a 2.4 m box and a
 // 70 m line), the observer ray and viewing-angle wedge (wedgeGeometry), and the cone-ceiling plane style, in Vista's
 // Plain colours (lib/vistaLook.ts). The outlines are the same City ViewCone polygons Vista uses (checked: within
 // 0.01 m through latitude/longitude), so nothing moves.
-// Every cone shown is a Vista Viewcone volume (Ruijie, 3 Nov: "most of them are shown as lines"; lib/coneVolume.ts,
+// Every cone shown is a Vista Viewcone volume (3 Nov: "most of them are shown as lines"; lib/coneVolume.ts,
 // from viewcone-geometry.js prepareSurface): the ceiling over the corridor, curtains standing on it along every side up
 // to Vista's display cut (a scene cut, never a policy cap), and glowing edges, in Vista's Viewcone blues
 // (drawViewconeOverlay): the featured cone at Vista's single-cone strength, the others at the alphas Vista uses when it
@@ -41,9 +41,9 @@ export const CONE_BLUE = { surface: '#0575f0', walls: '#0587ff', glow: '#0887ff'
  * at once and downtown sits inside several of them, so the fills are lighter (checked on screenshots, 3 Nov: at Vista's
  * values the city under the cones washed blue); the edges and glow keep Vista's strengths, so the volumes still read.
  */
-// Lighter to draw (Ruijie, 4 Nov: "can the cones be lighter so the view runs faster"; measured on the Intel UHD: glow
+// Lighter to draw (4 Nov: "can the cones be lighter so the view runs faster"; measured on the Intel UHD: glow
 // ribbons about 2 ms, fat edge lines 1.5-2.5 ms, fills 1-3 ms). Glow only where the design meets a cone: the featured
-// cone and the other cones over the site. Every cone is a 3D volume (Ruijie, 4 Nov: "make sure to build up the other
+// cone and the other cones over the site. Every cone is a 3D volume (4 Nov: "make sure to build up the other
 // viewcone as 3d geometry as well", then "now it only shows one ... until you have all the viewcone"): at the faint
 // many-cone alphas (walls 1-2%, one-pixel edges) only the featured cone could be seen, so every cone now has curtains
 // that read (4-6%), a ceiling, and screen-pixel edges at 0.65-0.9 (solid: City-sourced estimate; dashed: study surface).
@@ -102,7 +102,7 @@ function volumeGeometry(surfaces: ConeSurface[], shown: (id: string) => boolean,
 
 /**
  * The design towers' footprints under the featured cone, projected onto its ceiling (blue outlines on the surface).
- * Vista also traced every existing building there; Ruijie (4 Nov): "you dont need to show line overlap of the building
+ * Vista also traced every existing building there; (4 Nov) "you dont need to show line overlap of the building
  * footprint from underneath", so the existing buildings are left out (with the OpenStreetMap fill they covered the
  * ceiling in lines). One line set; nothing is computed from it.
  */

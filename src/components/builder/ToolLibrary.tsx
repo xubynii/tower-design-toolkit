@@ -1,4 +1,4 @@
-// The workflow builder's tool library (Ruijie's Result A brief, 9 Nov, §3 and §6): the left column, where a designer
+// The workflow builder's tool library (the Result A brief, 9 Nov, §3 and §6): the left column, where a designer
 // finds a tool to add. Search, the five phases as filters, then Available (the design steps, then the implemented
 // checks; a preview says so, and a tool that only runs in the other project is muted with that said), My tools (the
 // custom tools installed here, then the references a saved workflow still holds to ones that are not: kept visible, never

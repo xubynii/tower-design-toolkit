@@ -1,4 +1,4 @@
-// Hourly energy model for a tower, ported from Sinnie Choi's Sun & Wind Studio (energy.js modelHourly, program OPS,
+// Hourly energy model for a tower, ported from the Sun & Wind Studio (energy.js modelHourly, program OPS,
 // TARGETS, schedOf, occupied, PROF; settings defaults from core.js initState `energy`). It is the ISO 13790 five-
 // resistance, one-capacitance (5R1C) hourly model as in the open-source RC_BuildingSimulator: one zone per program,
 // all 8,760 hours of the CWEC typical year, Perez all-weather solar gains on each face at its true azimuth, program

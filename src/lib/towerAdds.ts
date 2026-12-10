@@ -1,4 +1,4 @@
-// Which towers were just added (Ruijie, 5 Nov: "once you add volume in the map, allow the right site panel to indicate
+// Which towers were just added (5 Nov: "once you add volume in the map, allow the right site panel to indicate
 // that a tower is added"): a tower whose id appears next to towers already there, in the same project (Add tower, an
 // upload, a Rhino link update with a new tower). A project switch or a restore replaces the whole list and adds none.
 // The right panel's Your site tab shows them with a "New" mark (components/site/SiteInfo.tsx) and opens on each addition.

@@ -1,8 +1,8 @@
-// What the daylight port (daylightSW.ts, Sinnie Choi's engine) is given from the Toolkit's model, and the evidence lines it
+// What the daylight port (daylightSW.ts's engine) is given from the Toolkit's model, and the evidence lines it
 // returns. Her frame has +y = north and the four cardinal faces; the Toolkit's plates go in turned so that +y is TRUE north
 // (competition site: 45° from the model grid, VTC_NORTH_DEG; Real Vancouver: grid north), because the sun and the sky on
 // each face depend on it. A preset keeps the model grid as north instead, to compare with her app, which reads the
-// Toolkit's coordinates as they are (open question 3 to Sinnie, 6 Nov). Everything is relative to the domain centre the wind
+// Toolkit's coordinates as they are (open question 3 to , 6 Nov). Everything is relative to the domain centre the wind
 // port uses (the block centre on the competition site, the selected tower on Real Vancouver), then turned about it.
 import type { FacadeInput, FacadeSystem, Quadrant } from './facade'
 import { SYSTEMS } from './facade'
@@ -13,14 +13,14 @@ import { DEFAULT_TARGET, DEFAULT_VT, DEFAULT_ZONES, maskFloor, sdaPoints, type A
 export type P = [number, number]
 
 export const SRC = {
-  engine: { label: 'Sun & Wind Studio, Sinnie Choi (physics.js, study.js, core.js at c24addb, 16 Nov 2026): climate-based daylight after Radiance / Daysim / Honeybee practice, ported with her method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
+  engine: { label: 'Sun & Wind Studio (physics.js, study.js, core.js at c24addb, 16 Nov 2026): climate-based daylight after Radiance / Daysim / Honeybee practice, ported with its method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
   climate: { label: 'CWEC2020 typical year, Vancouver Intl AP (WMO 718920), climate.onebuilding.org, hourly records as Sun & Wind Studio loads them (weather.json)', url: 'https://climate.onebuilding.org/' },
   leed: { label: 'LEED v4.1 BD+C EQ Daylight, option 1, as Sun & Wind Studio states it: sDA300/50% 40 / 55 / 75% for 1 / 2 / 3 points; ASE1000/250h at most 10% (the USGBC reference guide was not opened: unverified)' },
   df: { label: 'Mean daylight factor read against EN 17037 as Sun & Wind Studio labels it: 2% well daylit, under 1% electric light most of the day (no edition or clause cited there: unverified)' },
   lm83: { label: 'IES LM-83 method as Sun & Wind Studio applies it: occupied hours 8:00–18:00 clock time, direct sun left to the blinds for sDA (the IES document was not opened: unverified)' },
   vtc: { label: 'Vancouver Tall Challenge base model (Buildner), derived context: neighbours, heritage, future towers' },
   city: { label: 'City of Vancouver building footprints 2015 with LiDAR 2022 heights where measured, else OpenStreetMap via Vista (heights by source, unverified)' },
-  team: { label: 'Team mapping (Ruijie, 17 Nov 2026): the facade node’s system, WWR by facing and VLT as her strategy zones; otherwise her default zones; plates turned to true north; plant floors left out' },
+  team: { label: 'Team mapping (17 Nov 2026): the facade node’s system, WWR by facing and VLT as her strategy zones; otherwise her default zones; plates turned to true north; plant floors left out' },
 } satisfies Record<string, Source>
 
 export interface DaylightPresets {

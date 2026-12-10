@@ -1,4 +1,4 @@
-// A mass lines itself up with its lot (16 Nov, Sinnie: "after selecting or placing a mass, i want it to automatically
+// A mass lines itself up with its lot (16 Nov: "after selecting or placing a mass, i want it to automatically
 // orient itself to make the most sense on a lot instead of basing it off true north"). The first time a box tower
 // appears (a case study, a typology, Add, a copy) or is selected while it still stands at the true-north default (turn
 // 0°), it gets the Align placement of the tower bar (lib/towerEdit alignToLot: the study site or the City lot under it

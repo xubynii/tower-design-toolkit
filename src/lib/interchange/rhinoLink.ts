@@ -1,5 +1,5 @@
-// Live link to Rhino through the Tower Design Toolkit Link plugin (public/rhino/tdt_link.py; Ruijie, 5 Nov: "develop a
-// Rhino plugin just like how Sinnie did with the sun & wind analysis"). The plugin serves the open Rhino document on this
+// Live link to Rhino through the Tower Design Toolkit Link plugin (public/rhino/tdt_link.py; , 5 Nov: "develop a
+// Rhino plugin just like how did with the sun & wind analysis"). The plugin serves the open Rhino document on this
 // computer, at http://127.0.0.1:8798 (or 8799, 8800): GET /tdt/rev says which copy is current, GET /tdt/model.3dm is that
 // copy, a .3dm with render meshes. Here it becomes a FileHandleLike for lib/interchange/live.ts, so the first copy goes
 // through the upload dialog (layer roles, units, north, placement) and every later one updates the model in place with

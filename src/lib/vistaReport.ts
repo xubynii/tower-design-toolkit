@@ -81,7 +81,7 @@ function header(doc: D, p: P, title: string, sub: string, page: number) {
   doc.text(p, M, 48, title, 15, true, INK)
   if (sub) doc.text(p, M, 62, sub, 8, false, MUTED)
   doc.line(p, M, 70, PT.w - M, 70, LINE, 0.6)
-  doc.text(p, M, PT.h - 16, 'Estimates for design study only. The City of Vancouver View Cone Assessment governs. Tower Design Toolkit (MIT); view-study kernels after Vista by Ruijie Liu (ARCH 540).', 6.2, false, MUTED)
+  doc.text(p, M, PT.h - 16, 'Estimates for design study only. The City of Vancouver View Cone Assessment governs. Tower Design Toolkit (MIT); view-study kernels after Vista by .', 6.2, false, MUTED)
 }
 
 function relation(e: ExactCone) {
@@ -288,7 +288,7 @@ function sources(doc: D, inp: ReportInput, page: number) {
     ['unverified', inp.buildings ?? 'Buildings: City LiDAR 2022 roof parts in the core, City Building footprints 2009 heights around it (OGL-Vancouver).'],
     ['team_assumption', 'Vista cone-fit camera rule (hfov = clamp(1.5 × spread + 8, 24, 100), pitch rule) and eye height 1.6 m where no Lv exists.'],
     ...(inp.removal ? [['team_assumption', inp.removal.note] as [Flag, string]] : []),
-    ['unverified', 'Vista v10.1 (Ruijie Liu, ARCH 540, handoff 22 Oct 2026): exact cone clip, study planes, report layout and examples, ported into Tower Design Toolkit (MIT). Vista was read, not run.'],
+    ['unverified', 'Vista v10.1 (handoff 22 Oct 2026): exact cone clip, study planes, report layout and examples, ported into Tower Design Toolkit (MIT). Vista was read, not run.'],
   ]
   doc.text(p, M, y, 'Sources', 9, true, INK); y += 14
   for (const [f, s] of src) { chip(doc, p, M, y, f); y = doc.paragraph(p, M + 98, y, s, 7.4, PT.w - 2 * M - 100, { color: INK }) + 5 }

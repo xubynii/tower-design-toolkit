@@ -1,4 +1,4 @@
-// Façade zones, drawn rather than listed (17 Nov 2026, Sinnie: "make this more visual"). A plan of the tower with its
+// Façade zones, drawn rather than listed (17 Nov 2026: "make this more visual"). A plan of the tower with its
 // four faces: each face wears its strategy as a glyph and its glazing as a tint, and a click on a face opens its zone.
 // Under it the unrolled elevation: one column per face, each zone a band from its first to its last level, later zones
 // on top (they win where they overlap). The zone cards are compact: face · strategy (a picker of glyph tiles) · levels,

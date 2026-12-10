@@ -1,4 +1,4 @@
-// Loads the Vista height model for Real Vancouver (after Vista v37, Ruijie Liu): Vista's zoning height references
+// Loads the Vista height model for Real Vancouver (after Vista v37): Vista's zoning height references
 // (public/data/vista/height_policy.json, checked against its published SHA-256, converted to the local frame once) and
 // the 24 cone surfaces (8 City-sourced estimates, 16 Vista study surfaces) built on the Real Vancouver terrain; plus
 // what the map layer, the parcel readout, the node panel and the design tool share. (The hook that also waits for the

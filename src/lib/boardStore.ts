@@ -11,7 +11,7 @@ import { DEFAULT_FONTS } from './fonts/catalog'
 /** The drawings of one workflow phase for the Architectural set (lib/boardCapture.ts). */
 export interface ArchGroup { title: string; items: { imageId: string; caption: string }[] }
 
-/** What the title block along the bottom of every sheet shows (18 Nov, Sinnie: "title block options"). */
+/** What the title block along the bottom of every sheet shows (18 Nov: "title block options"). */
 export interface TitleBlock { show: boolean; project: string; date: boolean; number: boolean }
 export const DEFAULT_TITLE_BLOCK: TitleBlock = { show: true, project: '', date: true, number: true }
 
@@ -23,7 +23,7 @@ interface BoardState {
   images: Record<string, BoardImage>
   denyList: string[]
   dpi: 150 | 200
-  /** The heading and body faces of the boards (Ruijie, 17 Nov; lib/fonts): family names, Inter behind each. */
+  /** The heading and body faces of the boards (17 Nov; lib/fonts): family names, Inter behind each. */
   fonts: BoardFonts
   /** Ticks for the upload gates: `${gateId}` or `${gateId}:${boardId}` for per-board gates. */
   ticks: Record<string, boolean>
@@ -53,7 +53,7 @@ interface BoardState {
   makeArchSet: (typicalLevel: number, topLevel: number, groups: ArchGroup[], o?: { title?: string; renders?: string[] }) => void
   /** The Presentation set: four competition boards in colour, with the renders, the drawings and the analysis you added. */
   makePresentationSet: (typicalLevel: number, topLevel: number, o: { renders: string[]; analysis: { imageId: string; caption: string }[] }) => void
-  /** The typical drawing set (20 Nov, Sinnie): cover, site plan, ground, typical and roof plans, elevations, sections, program: nine sheets, every frame drawn. */
+  /** The typical drawing set (20 Nov): cover, site plan, ground, typical and roof plans, elevations, sections, program: nine sheets, every frame drawn. */
   makeTypicalSet: (typicalLevel: number, topLevel: number) => void
   setOpen: (open: boolean) => void
   select: (board: number, frame?: string | null) => void
@@ -67,7 +67,7 @@ interface BoardState {
   tick: (key: string) => void
   setExport: (boardId: string, rec: ExportRecord | null) => void
   unpark: (i: number, board: number, frame: string) => void
-  /** Name a board (Ruijie, 17 Nov); empty goes back to "Board n". */
+  /** Name a board (17 Nov); empty goes back to "Board n". */
   renameBoard: (board: number, name: string) => void
   /** Move a board to another place; the selection follows it. */
   moveBoard: (from: number, to: number) => void
@@ -167,7 +167,7 @@ export const useBoardStore = create<BoardState>()(persist((set, get) => ({
         return c ? { ...f, content: c } : f
       }) }
     }
-    // The cover (17 Nov, Sinnie: "bring back the axo drawing as the cover sheet"): the exterior axonometric large, the
+    // The cover (17 Nov: "bring back the axo drawing as the cover sheet"): the exterior axonometric large, the
     // analysis summary and the site plan beside it.
     fill(0, 'hero', 'Cover', [{ kind: 'drawing', vt: 'axo' }, { kind: 'table' }, { kind: 'drawing', vt: 'site' }, null])
     fill(1, 'plans', 'Floor plans', [{ kind: 'drawing', vt: 'plan', level: 1 }, { kind: 'drawing', vt: 'plan', level: typ }, { kind: 'drawing', vt: 'plan', level: top }, null])
@@ -178,7 +178,7 @@ export const useBoardStore = create<BoardState>()(persist((set, get) => ({
     return { boards, parked: [], exports: {}, selected: { board: 0, frame: null } }
   }),
   makeArchSet: (typ, top, groups, o = {}) => set((s) => {
-    // The Architectural set (17 Nov 2026, Sinnie): cover, context plan, site plan, the analysis drawings, the program
+    // The Architectural set (17 Nov 2026): cover, context plan, site plan, the analysis drawings, the program
     // diagram, floor plans (ground, typical mid, typical high, roof), two sections, the exterior axonometric and the
     // renders, in the black-and-white poche style. It replaces the sheets; what was placed on them is kept aside.
     const M = 12, G = 6, TITLE_H = 20, W = BOARD_W, H = BOARD_H, y0 = M + TITLE_H + G, BW = W - 2 * M, BH = H - y0 - M
@@ -225,7 +225,7 @@ export const useBoardStore = create<BoardState>()(persist((set, get) => ({
     return { boards: all, parked: [], exports: {}, style: 'architectural' as StyleId, selected: { board: 0, frame: null } }
   }),
   makePresentationSet: (typ, top, o) => set((s) => {
-    // 18 Nov (Sinnie: "style: architectural set, presentation set, etc."): the four boards the competition asks for,
+    // 18 Nov ("style: architectural set, presentation set, etc."): the four boards the competition asks for,
     // in the competition style: the idea, the plans, the section and elevations, then the performance.
     const r = o.renders, an = o.analysis
     const img = (id: string | undefined, fit: 'cover' | 'contain' = 'cover'): FrameContent | null => (id ? { kind: 'image', imageId: id, fit } : null)
@@ -238,7 +238,7 @@ export const useBoardStore = create<BoardState>()(persist((set, get) => ({
         return c ? { ...f, content: c, caption: captions[k] } : f
       }) }
     }
-    // Every frame starts drawn (20 Nov, Sinnie: "preset templates with drawings filled in"): where there are no
+    // Every frame starts drawn (20 Nov: "preset templates with drawings filled in"): where there are no
     // analysis drawings yet, the performance board carries the cross section, the roof plan, the program and the
     // site plan until Add to sheet replaces them.
     const spare: FrameContent[] = [{ kind: 'drawing', vt: 'section', axis: 'cross' }, { kind: 'drawing', vt: 'roof' }, { kind: 'drawing', vt: 'program' }, { kind: 'drawing', vt: 'site' }]
@@ -253,7 +253,7 @@ export const useBoardStore = create<BoardState>()(persist((set, get) => ({
     return { boards, parked: [], exports: {}, style: 'competition' as StyleId, selected: { board: 0, frame: null } }
   }),
   makeTypicalSet: (typ, top) => set((s) => {
-    // A typical drawing set (20 Nov, Sinnie: "one for typical drawing set"), every sheet drawn from the model: the cover
+    // A typical drawing set (20 Nov: "one for typical drawing set"), every sheet drawn from the model: the cover
     // with the axonometric and the sheet index, the site plan, the ground, typical and roof plans, the four elevations
     // (two sheets), the two sections, and the program with the area table. Architectural style; the sheets are
     // numbered by what leads them (sheetNumbers). What was placed before is kept aside in the Library.
@@ -343,9 +343,9 @@ export const useBoardStore = create<BoardState>()(persist((set, get) => ({
   reset: () => set({ boards: freshBoards(), parked: [], exports: {}, ticks: {}, selected: { board: 0, frame: null } }),
 }), {
   name: 'ts.boards',
-  // v2 (17 Nov, Sinnie: "all the analysis drawing should only appear if the user presses (add on sheet) … remove all the
+  // v2 (17 Nov: "all the analysis drawing should only appear if the user presses (add on sheet) … remove all the
   // analysis page by default"): sheets filled by the old automatic capture (images 'arch-…') are dropped from saved sets.
-  // v3 (18 Nov, Sinnie): the "moved off a board" list is gone; its images stay in the library.
+  // v3 (18 Nov): the "moved off a board" list is gone; its images stay in the library.
   version: 4,
   migrate: (state, from) => {
     const st = state as { boards?: { frames: { content?: { kind: string; imageId?: string } }[] }[]; parked?: unknown[] }

@@ -1,4 +1,4 @@
-// Hourly climate physics, ported from Sinnie Choi's Sun & Wind Studio (physics.js, commit c24addb) so it takes the
+// Hourly climate physics, ported from the Sun & Wind Studio (physics.js, commit c24addb) so it takes the
 // climate as an input instead of reading the app's global state. After the open-source engines it cites: Perez 1990
 // all-weather sky on tilted faces (pvlib 'allsitescomposite1990', Radiance gendaymtx, EnergyPlus), Perez 1990 luminous
 // efficacy (EnergyPlus WeatherManager), NOAA sun position for every hour of the CWEC typical year, LM-83 occupied hours

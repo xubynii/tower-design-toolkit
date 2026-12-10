@@ -1,7 +1,7 @@
 // The landing page's one drawing (the research site's design loop, made live): one shared tower model in the middle,
 // the analysis categories around it, each a node every stage can call. When a workflow is in view, the categories in
 // it light up and wire to the model, so the idea and the visitor's own starting point are one picture. Drawn in the
-// toolkit's own style (Ruijie, 7 Nov: "recreate this diagram so that it matches the overall style of your website"):
+// toolkit's own style (7 Nov: "recreate this diagram so that it matches the overall style of your website"):
 // the categories are the same frosted icon tiles as everywhere else (GlassIcon, lit = opaque, off = clear glass), the
 // wires take each category's bright hue, and the model is a glass tower on a frosted podium.
 import GlassIcon, { CATEGORY_HUE, ICON } from '../GlassIcon'

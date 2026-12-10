@@ -1,11 +1,11 @@
-// Real Vancouver's viewport in Vista's layout (Ruijie, 3 Nov: "Make the model viewport page looks exactly like this as the
+// Real Vancouver's viewport in Vista's layout (3 Nov: "Make the model viewport page looks exactly like this as the
 // one shown in vista"): mode tabs and "Study scene" top left, compass, Focus site, + / − and Layers top right, the caption
 // and legend bottom left, and Vista's place labels over the city. Tokens from lib/vistaLook.ts (Vista @ 917b28e).
-// The tabs (Ruijie, 3 Nov: "make sure that it changes the view accordingly"): City flies back to the large Vancouver
+// The tabs (3 Nov: "make sure that it changes the view accordingly"): City flies back to the large Vancouver
 // context; Observer puts the eye at a protected viewpoint (a cone picker, defaulting to the cone that controls the
 // tower; View from here stays one button away); Inspect flies to a close near-parallel axonometric of the proposed
 // tower, where clicking a building still gives its card; Plan looks straight down, north up, centred on the proposed
-// tower; Viewcone is one toggle, all view cones on or all off (Ruijie, 3 Nov: "a single tab could turn on all and turn
+// tower; Viewcone is one toggle, all view cones on or all off (3 Nov: "a single tab could turn on all and turn
 // off all"), in step with the Layers dock (lib/coneVisibility.ts).
 // VistaLookRig runs inside the canvas (model frame x east, y north, z up); the rest is DOM over the view.
 import { ViewModeMenu } from './DisplayModeSwitch'
@@ -98,7 +98,7 @@ export interface PlacePick {
 /**
  * Vista's place labels as DOM boxes, positioned each frame by VistaLookRig (Vista's own overlap rule). `extra` names
  * join after Vista's (the City local areas Vista does not name); `active` is drawn as picked. With `pick`, a click on a
- * name flies there (Ruijie, 4 Nov: the map's names replace the Site step's neighbourhood list).
+ * name flies there (4 Nov: the map's names replace the Site step's neighbourhood list).
  */
 export function PlaceLabels({ extra, pick, active = null }: { extra?: readonly PlaceLabel[]; pick?: PlacePick; active?: string | null }) {
   const vista = usePlaceLabels()
@@ -285,7 +285,7 @@ export function towerAxo(aspect: number, insets: { top: number; bottom: number }
 
 /**
  * Fly to the view that fits `points` (an outline in the model frame, z = ground) into the part of the view the overlays
- * leave free, north up (Ruijie, 4 Nov: a picked neighbourhood fills the view). Plan stays a top view; Inspect and the
+ * leave free, north up (4 Nov: a picked neighbourhood fills the view). Plan stays a top view; Inspect and the
  * eye-level views go back to the City orbit first, since they hold their own cameras.
  */
 export function flyToFit(points: [number, number, number][], minSpan = 300) {
@@ -402,12 +402,12 @@ const CORNER_IDS = ['nw', 'ne', 'sw', 'se'] as const
 const PARALLEL = [['axo', 'Axo'], ['iso', 'Iso']] as const
 
 /**
- * The 2D / 3D switch (12 Nov, Sinnie: "for plan, can you change it to a 2D/3D"), always in the view bar on both sites
+ * The 2D / 3D switch (12 Nov: "for plan, can you change it to a 2D/3D"), always in the view bar on both sites
  * (19 Nov, "wheres my 2d/3d view toggle"). Each is a drop-down (19 Nov, "i want the free axo iso to be like a drop down
  * from 3d; for 2d, plan, north, south, east, west"): 2D holds the plan and the four elevations, 3D holds Free (the
  * perspective orbit) and the four corners (NW, NE, SW, SE), each as Axo or Iso (19 Nov, "angle is the main button, and
  * then you can choose iso or axo"). The pressed one shows its option. Every view but
- * Perspective is locked (19 Nov, Sinnie: "users shouldn't be able to suddenly go back to a perspective view"): the
+ * Perspective is locked (19 Nov: "users shouldn't be able to suddenly go back to a perspective view"): the
  * camera cannot be turned, and Frame, a picked neighbourhood and the view's own re-centre keep the angle.
  */
 export function PlanSwitch() {
@@ -456,7 +456,7 @@ function ViewDrop({ id, word, on, options, active, pick, corners = false }: { id
             )
           })}
           {/* The corners (a compass: NW NE over SW SE): a corner enters the parallel view from there; one Axo | Iso toggle
-              under them sets the projection (19 Nov, Sinnie: "just make axo/iso a toggle"), and switches a corner view
+              under them sets the projection (19 Nov: "just make axo/iso a toggle"), and switches a corner view
               in place. */}
           {corners && <span aria-hidden className="my-0.5 h-px bg-line" />}
           {corners && CORNER_IDS.map((c) => {
@@ -515,7 +515,7 @@ function ModeTabs() {
         // City, Observer, Inspect and Plan are view angles: they live in the view bar at the bottom (AngleButtons, 12 Nov).
         return []
       })}
-      {/* Names: a toggle like Viewcone (Ruijie, 9 Nov: the neighbourhood names on and off from the view itself). */}
+      {/* Names: a toggle like Viewcone (9 Nov: the neighbourhood names on and off from the view itself). */}
       <button type="button" aria-pressed={names} onClick={() => setPlaceNames(!names)} data-testid="names-toggle"
         title={names ? 'Neighbourhood names on: press to hide them' : 'Neighbourhood names off: press to show them'}
         className={`flex h-[30px] items-center gap-1.5 rounded-lg px-2 text-control hover:bg-subtle ${focusRing}`} style={{ color: CHROME.tabInk }}>
@@ -526,7 +526,7 @@ function ModeTabs() {
   )
 }
 
-/** North on screen; turned each frame by VistaLookRig. A click turns the view to face north (Ruijie, 6 Nov). */
+/** North on screen; turned each frame by VistaLookRig. A click turns the view to face north (6 Nov). */
 function Compass() {
   return (
     <button type="button" data-testid="north-arrow" onClick={() => { flight.to = null; faceNorth(upNorthDeg()) }}
@@ -565,7 +565,7 @@ function focusSite() {
   if (isFlat(m)) { flyTo(flatRequest(m, viewAspect(), useVistaLook.getState().corner).req); return }
   const t = s.towers.city.find((k) => k.id === s.selectedTower) ?? s.towers.city[0]
   const cam = live.camera, ctl = live.ctl
-  // No tower yet (Massing starts on a cleared site): frame the site instead of doing nothing (16 Nov, Sinnie: "the zoom
+  // No tower yet (Massing starts on a cleared site): frame the site instead of doing nothing (16 Nov: "the zoom
   // button on the right is not working").
   if (!t) { void import('../lib/siteFit').then((m) => m.fitSite()); return }
   if (!cam || !ctl) return
@@ -584,7 +584,7 @@ function Utilities() {
     <div className="flex flex-col items-end gap-[5px]">
       <Compass />
       <div className="h-3" />
-      {/* 12 Nov (Sinnie: "change this to icons instead of words"): icon buttons, the words on hover and for screen readers. */}
+      {/* 12 Nov ("change this to icons instead of words"): icon buttons, the words on hover and for screen readers. */}
       {utilityButton(<Crosshair size={17} aria-hidden />, 'Focus site: frame the selected tower, or the site when there is none', focusSite, iconSq, 'Focus site')}
       {utilityButton(<Plus size={17} aria-hidden />, 'Zoom in', () => zoom(-0.35), iconSq, 'Zoom in')}
       {utilityButton(<Minus size={17} aria-hidden />, 'Zoom out', () => zoom(0.35), iconSq, 'Zoom out')}
@@ -669,7 +669,7 @@ function InspectCard() {
 // ---------- Observer: the cone picker ----------
 /**
  * Protected views by number and name; the eye at the City's viewpoint elevation Lv, looking along the cone's axis.
- * Previous / Next step through them in order (Ruijie, 6 Nov, after Vista's "← Previous · Protected views 3 / 27 · Next →").
+ * Previous / Next step through them in order (6 Nov, after Vista's "← Previous · Protected views 3 / 27 · Next →").
  */
 // 12 Nov ("move the function where you can select view cone to the one on the bottom right"): drawn inside the
 // location-map card (VistaInset), on top of the map, at the map's width.
@@ -813,7 +813,7 @@ export function PlanRig() {
     flyTo(req)
     gl.clippingPlanes = plane ? [plane] : []
     invalidate()
-    // Locked: no turning in any of them (19 Nov, Sinnie), left-drag pans.
+    // Locked: no turning in any of them (19 Nov), left-drag pans.
     const buttons = { ...ctl.mouseButtons }, touches = { ...ctl.touches }
     ctl.enableRotate = false
     ctl.mouseButtons = { ...ctl.mouseButtons, LEFT: THREE.MOUSE.PAN }

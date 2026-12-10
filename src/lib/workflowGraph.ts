@@ -71,7 +71,7 @@ export function dropLoops(board: Board): Board {
   return { nodes: board.nodes, edges: board.edges.filter((e) => !back.has(edgeKey(e))) }
 }
 
-// ---------- loops, from the directed wires alone (Ruijie, 7 Nov: "Determine whether a connection closes a loop from
+// ---------- loops, from the directed wires alone (7 Nov: "Determine whether a connection closes a loop from
 // the graph's directed connections, not from node positions or stage columns") ----------
 const outs = (edges: Edge[]) => { const m = new Map<string, Edge[]>(); for (const e of edges) m.set(e.a, [...(m.get(e.a) ?? []), e]); return m }
 

@@ -1,4 +1,4 @@
-// A user type's starting workflows (lib/userTypes.ts) as cards, icons first (Ruijie, 7 Nov: "create them with icons or
+// A user type's starting workflows (lib/userTypes.ts) as cards, icons first (7 Nov: "create them with icons or
 // visual information instead of list of data, avoid long written words, hide it through hover … always show the icon
 // nice and big"). Each card: a big icon for the workflow, its name, where it opens as two icon chips, and its analysis
 // nodes as big category tiles with a count; the node names and the workflow's goal show on hover or focus. Start opens

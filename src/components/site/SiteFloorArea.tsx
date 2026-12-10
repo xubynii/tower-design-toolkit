@@ -1,4 +1,4 @@
-// Floor area and FSR on the Your site tab (17 Nov, Sinnie: moved from the Program tool on the left — "if there's any
+// Floor area and FSR on the Your site tab (17 Nov: moved from the Program tool on the left — "if there's any
 // updated information on the site for area and stuff, reflect it in the site properties panel on the right instead").
 // The gross floor area of every tower by use, as bars, then the FSR over the site (FsrSiteLine: the competition block
 // with its tier gauge, or the Real Vancouver study site's lots or boundary with its source and flag).

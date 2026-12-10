@@ -19,7 +19,7 @@ import { useBoardFonts, useDrawData, useEvidence, useLoadedImages, useOverflow }
 import { BOARD_STYLES, SCALES, drawDrawing, drawTable, type DrawData, type StyleId } from '../../lib/boardDrawings'
 
 const DRAG = 'application/x-board-image'
-/** A board tab being dragged to a new place (Ruijie, 17 Nov). */
+/** A board tab being dragged to a new place (17 Nov). */
 const BOARD_DRAG = 'application/x-board-order'
 const AI_NAME = /render|gpt|dall|midjourney|firefly|imagen|stable.?diffusion|\bai\b/i
 
@@ -67,7 +67,7 @@ function BoardCanvas({ index, evidence, onFrame, rev }: { index: number; evidenc
   const canvas = useRef<HTMLCanvasElement>(null)
   const [width, setWidth] = useState(0)
   const [over, setOver] = useState<string | null>(null)
-  // Typing on the board (19 Nov, Sinnie: "two ways of editing, either directly on the board, or on the side panel").
+  // Typing on the board (19 Nov: "two ways of editing, either directly on the board, or on the side panel").
   const [typing, setTyping] = useState<string | null>(null)
   const renameBoard = useBoardStore((s) => s.renameBoard)
   const startTyping = (f: Frame) => {
@@ -161,7 +161,7 @@ function BoardCanvas({ index, evidence, onFrame, rev }: { index: number; evidenc
 }
 
 /**
- * One board's tab (Ruijie, 17 Nov: boards can be renamed and rearranged): its preview and its name. Click selects; drag a
+ * One board's tab (17 Nov: boards can be renamed and rearranged): its preview and its name. Click selects; drag a
  * tab onto another, or Alt+← / Alt+→, to move it. The name is edited on the board or under Sheet name (19 Nov: two ways).
  */
 function Thumb({ index, evidence, active, onClick, rev }: { index: number; evidence: Record<string, EvidenceSet>; active: boolean; onClick: () => void; rev?: DrawData }) {
@@ -202,7 +202,7 @@ function Thumb({ index, evidence, active, onClick, rev }: { index: number; evide
 }
 
 /**
- * The board's type (Ruijie, 17 Nov: "an option to change the font, and users can also download and upload the font
+ * The board's type (17 Nov: "an option to change the font, and users can also download and upload the font
  * type they want"): a heading and a text face for the whole board (each text frame may name its own), the built-in
  * faces and your own files (lib/fonts), every name drawn in its face, and where free fonts come from.
  */
@@ -331,7 +331,7 @@ function DrawingThumb({ c, evidence, d }: { c: FrameContent; evidence: Record<st
 }
 
 /**
- * Everything already on the sheets, in one place (Sinnie, 18 Nov: "after users add an image to sheets, these diagrams
+ * Everything already on the sheets, in one place (18 Nov: "after users add an image to sheets, these diagrams
  * should show up in the right panel with all the other images and act as a library"): images, shots and every
  * drawing or table placed on any sheet. Drag one onto a frame, or click it to fill the selected frame.
  */
@@ -538,9 +538,9 @@ function FrameInspector({ evidence, levels }: { evidence: Record<string, Evidenc
   )
 }
 
-// The left panel (18 Nov, Sinnie: "sheet | style | render | export"): what goes on a sheet. The drawings, drawn from
+// The left panel (18 Nov: "sheet | style | render | export"): what goes on a sheet. The drawings, drawn from
 // the model and always current, then the Library (uploads, captures from Model mode, renders, drawings already placed).
-// Each drawing as a small picture of itself (Sinnie, 18 Nov: "ICONs and not text"); the name is the tooltip.
+// Each drawing as a small picture of itself (18 Nov: "ICONs and not text"); the name is the tooltip.
 const DRAWING_ICONS: Record<string, ReactNode> = {
   'Site plan': <><rect x={3} y={4} width={18} height={16} strokeDasharray="2 1.6" /><rect x={8} y={8} width={7} height={8} fill="currentColor" /><path d="M18.5 6.5 v4 M17 8 l1.5-1.5 1.5 1.5" /></>,
   'Floor plan': <><rect x={3.5} y={4.5} width={17} height={15} strokeWidth={2.2} /><path d="M12 4.5 v8 M3.5 12.5 h5" strokeWidth={1.4} /><path d="M12 19.5 a5 5 0 0 0 -5 -5" strokeWidth={1} /></>,
@@ -739,7 +739,7 @@ function StyleSwatch({ id }: { id: StyleId }) {
   )
 }
 
-// The four styles in Ruijie's original order, then the architectural one.
+// The four styles in the original order, then the architectural one.
 const STYLE_ORDER: StyleId[] = ['competition', 'technical', 'concept', 'blueprint', 'architectural']
 
 type SetId = 'presentation' | 'typical' | 'drawings' | 'arch'
@@ -749,7 +749,7 @@ const SETS: { id: SetId; name: string; sheets: string; hint: string }[] = [
   { id: 'arch', name: 'Architectural set', sheets: 'Cover to renders', hint: 'Cover, context and site plans, your analysis, program, floor plans, sections, axonometric and renders, in black and white with poché walls.' },
   { id: 'drawings', name: 'Drawing set', sheets: '5 sheets', hint: 'An axonometric cover with the site plan, floor plans, elevations, section and a sheet for analysis.' },
 ]
-/** The two presets offered in the sheet set-up (20 Nov, Sinnie: "preset templates with drawings filled in… one for competition and one for typical drawing set"). */
+/** The two presets offered in the sheet set-up (20 Nov: "preset templates with drawings filled in… one for competition and one for typical drawing set"). */
 const PRESETS: SetId[] = ['presentation', 'typical']
 
 // Style (18 Nov): a ready set of sheets, the drawing style and the type.
@@ -792,7 +792,7 @@ function StyleTab({ onCreate, busy, msg }: { onCreate: (id: SetId) => void; busy
   )
 }
 
-// One Present page (Sinnie, 13 Nov), reorganised 18 Nov ("sheet | style | render | export"): the sheets in the
+// One Present page (13 Nov), reorganised 18 Nov ("sheet | style | render | export"): the sheets in the
 // middle, what goes on them on the left, and four tabs on the right. No 3D view here: views are captured in Model mode.
 type PanelTab = 'sheet' | 'style' | 'render' | 'export'
 const PANEL_TABS: { id: PanelTab; word: string; hint: string }[] = [

@@ -1,4 +1,4 @@
-// The workflow preview card (Sinnie, 12 Nov: "replace the workflow tab with what it looks like in the tower workspace"),
+// The workflow preview card (12 Nov: "replace the workflow tab with what it looks like in the tower workspace"),
 // after the Tower Workspace's node preview card: a header with how the checks stand (pass / near a limit / to look at)
 // and an open icon, the whole workflow drawn small as the workflow editor draws it (a band per phase, the current one
 // tinted, every tool in working order on its phase's band, right-angle wires, Start and Enter), then the guide: one dot per tool in working order (12 Nov: "node preview should go through every single tool, not just the phase"), the open tool's name and question, and Back / Next from tool to tool, across phases. The phase's tool list and Add tool stay under it (PhasePanel).
@@ -18,7 +18,7 @@ import type { Info } from './WorkflowOverview'
 import { nodeById } from '../../data/registry'
 import { useStore } from '../../store'
 
-// All five phases, Present included (Sinnie, 12 Nov: "add present back to the node preview"); the phase row is gone, so
+// All five phases, Present included (12 Nov: "add present back to the node preview"); the phase row is gone, so
 // the card is where you move between them.
 const LANES: PhaseId[] = PHASE_IDS
 const W = 240, TOP = 2, BAND = 19, H = TOP + LANES.length * BAND + 1, GUT = 12, TILE = 9

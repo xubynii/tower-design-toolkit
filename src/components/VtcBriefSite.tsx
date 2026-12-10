@@ -1,5 +1,5 @@
 // The competition site from the brief alone, for a computer without the base model (the live website before an entrant
-// adds their copy; Ruijie, 6 Nov: "now the competition site is missing on the other computer"). VtcScene draws the
+// adds their copy; , 6 Nov: "now the competition site is missing on the other computer"). VtcScene draws the
 // 144.8 x 79.2 m block (BRIEF_SITE) as the site surface; this names the four streets from engine/publicRealm's measured
 // edges and, once the model is known to be missing, frames the camera on the block (the default view is sized for the
 // 600 m context model, where the bare block reads as a speck). Nothing here is read from Buildner's model file.

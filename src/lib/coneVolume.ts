@@ -1,4 +1,4 @@
-// Vista's view-cone volume (Ruijie, 3 Nov: draw every view cone as Vista does, as 3D volumes, not lines), ported from
+// Vista's view-cone volume (3 Nov: draw every view cone as Vista does, as 3D volumes, not lines), ported from
 // Vista's explorer/viewcone-geometry.js prepareSurface @ 917b28e (read only).
 // A cone is its ceiling (the limit surface over the corridor polygon) and curtain walls standing on the ceiling along
 // every side up to a display cut; edges outline both. Display only: the cut is a scene cut, never a policy cap.

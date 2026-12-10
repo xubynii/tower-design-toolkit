@@ -1,4 +1,4 @@
-// Tower forms in the Typology tab (16 Nov, Sinnie): dtmass's Tapered shaft, Twisting tower, Set-back tiers and Shifted
+// Tower forms in the Typology tab (16 Nov): dtmass's Tapered shaft, Twisting tower, Set-back tiers and Shifted
 // stack as her silhouette tiles, plus the Swelling shaft (gap G78), each with her sliders, shaping the selected tower's shaft above its podium live
 // (engine/towerForms.ts, lib/towerForm.ts). With no tower yet, picking a form places the starting tower first. A drawn
 // or imported mass keeps its own geometry. Each pick and each slider drag is one Undo step.

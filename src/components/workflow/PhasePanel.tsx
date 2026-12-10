@@ -1,4 +1,4 @@
-// The left panel, one per phase (Ruijie, 8 Nov: "The left panel should show the selected phase's local tool workflow and,
+// The left panel, one per phase (8 Nov: "The left panel should show the selected phase's local tool workflow and,
 // below it, the active tool's parameters, controls and results"). Three parts:
 //   the phase header: its name and Hide (Import… and Export… are the project menu's, Result B, 9 Nov);
 //   the phase workflow (9 Nov): the Workflow header opens the editor in the centre view (WorkflowOverview.tsx); under it a
@@ -49,7 +49,7 @@ const TILE = 24
 const BUILT = BUILT_NODES.map((n) => n.id)
 
 /**
- * Where the open design tool's tools go (16 Nov, Sinnie: the starting choices "should stay on the left, i might the
+ * Where the open design tool's tools go (16 Nov: the starting choices "should stay on the left, i might the
  * tools to edit the mass after (position, height, etc.)"): once there is a mass, a design tool past the Site step edits
  * it from the right panel's Design tab; before that (Massing's start choices) and on the Site step, it stays here.
  */
@@ -61,7 +61,7 @@ export function useDesignOnRight(): boolean {
 }
 
 /**
- * Design tools that carry a check as one row (17 Nov, Sinnie: "merge program with the FSR one"): Program and its Program &
+ * Design tools that carry a check as one row (17 Nov: "merge program with the FSR one"): Program and its Program &
  * FSR accounting check are one tool in the left panel, the phase line and Back / Next. Opening it opens Program's tools
  * here and the FSR results on the right; its expand button opens the FSR section. The check still runs on its own.
  */
@@ -72,7 +72,7 @@ export function foldMerged(ids: string[], lead?: string): string[] {
   const has = new Set([...ids, ...(lead ? [lead] : [])])
   return ids.filter((id) => !(MERGED_INTO[id] && has.has(MERGED_INTO[id])))
 }
-/** A tool that runs on this project (17 Nov, Sinnie: "VTC shouldnt show up on the real vancouver site"): a check made for
+/** A tool that runs on this project (17 Nov: "VTC shouldnt show up on the real vancouver site"): a check made for
  *  the other project only (the VTC hard rules on Real Vancouver) leaves the lists; it stays in the workflow. */
 export const runsOn = (id: string, project: string) => { const n = nodeById(id); return !n?.projects || n.projects.includes(project as never) }
 /** The name shown for a row: a design tool with its merged check reads as both. */
@@ -136,7 +136,7 @@ export default function PhasePanel() {
 
   return (
     <div className="panel-slide flex w-[var(--left-w)] min-h-0 shrink-0 flex-col gap-2" data-testid="left-column">
-    {/* 17 Nov (Sinnie, merging Ruijie's main: "keep Ruijie's workflow panel style, but function should still be mine"):
+    {/* 17 Nov (merging the main: "keep the workflow panel style, but function should still be mine"):
         his phase header and Workflow fold with the phase line replace the workflow card; the rows, Add tool and the open
         tool's controls (Start your massing on Form, the analysis expand buttons) are this panel's own. */}
     <aside aria-label="Design tools" data-testid="phase-panel" data-phase={phase} className="glass-edge flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-panel">
@@ -159,7 +159,7 @@ export default function PhasePanel() {
 }
 
 /**
- * The phase's part of the workflow (Ruijie, 9 Nov: "Turn the left side upper corner of the workflow section into a button
+ * The phase's part of the workflow (9 Nov: "Turn the left side upper corner of the workflow section into a button
  * which you could click in to add, drag and iterate the workflow … under the workflow, … a very overview of … the orders of
  * the workflow. And it will show the user which phases they're on"). The Workflow header opens the editor in the centre
  * view; under it, the whole workflow at a glance (PhaseMap) and this phase's tools, which open on a click. Add tool stays
@@ -270,7 +270,7 @@ function PhaseWorkflow({ phase, mode, counts, rows, design, active, open, info, 
 }
 
 /**
- * The phases and the whole workflow on one line (Ruijie, 17 Nov: "remove all the Site / Form / Program / Schematic text
+ * The phases and the whole workflow on one line (17 Nov: "remove all the Site / Form / Program / Schematic text
  * … the left and right arrows can be the buttons for changing which phase you are in"). One coloured segment per phase
  * of the mode, as wide as its share of tools (at least one share, so an empty phase still shows its colour), the one
  * you are in on a tint; a click or the arrow keys on a segment go there (it is the phase navigation: the
@@ -373,7 +373,7 @@ function Counts({ c }: { c: { fail: number; warn: number } }) {
   )
 }
 
-/** The previous and the next phase of the mode (Ruijie, 17 Nov): disabled at the ends, never wrapping; Presentation is the top bar's switch. */
+/** The previous and the next phase of the mode (17 Nov): disabled at the ends, never wrapping; Presentation is the top bar's switch. */
 function PhaseNav({ phase, mode }: { phase: PhaseId; mode: Mode }) {
   const phases = phasesOf(mode), i = phases.indexOf(phase), prev = phases[i - 1], next = phases[i + 1]
   const btn = 'flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted outline-none hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-40 disabled:hover:bg-transparent'
@@ -500,7 +500,7 @@ export function ActiveTool({ id, phase, info }: { id: string; phase: PhaseId; in
         {(!d || mc) && <button type="button" onClick={showResults} data-testid="phase-results" className="flex h-8 shrink-0 items-center rounded-lg bg-panel px-2.5 text-control text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent">Results</button>}
       </div>
       {/* With a mass, a design node's editing tools are in the right panel's Design tab (useDesignOnRight). */}
-      {/* Massing keeps its four ways to start here at all times (16 Nov, Sinnie: "on the left, i should always see the 4
+      {/* Massing keeps its four ways to start here at all times (16 Nov: "on the left, i should always see the 4
           massing options"), also once there is a mass and its editing tools are on the right. */}
       {d ? (phase === 'present' ? <UiShow id="present.filmstrip"><Filmstrip tone="light" /></UiShow> : phase === 'form' && id === designOf('form').id ? <MassingStart /> : <ToolPanel embedded />)
         : controls ? <ToolPanel embedded only={controls} />

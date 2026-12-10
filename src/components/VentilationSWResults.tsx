@@ -1,4 +1,4 @@
-// Results of the natural-ventilation node (a port of Sinnie Choi's Sun & Wind Studio ventilation engine,
+// Results of the natural-ventilation node (a port of the Sun & Wind Studio ventilation engine,
 // engine/ventilationSW.ts): the run's status, her ASHRAE 62.1 readings and the share of hours the windows can do the work,
 // month by month, floor by floor, and her week-by-hour carpet; the evidence lines with sources and flags; the presets.
 // Indicative, one zone per floor, as her own note says.
@@ -166,7 +166,7 @@ export default function VentilationSWResults() {
             </select></label>
         </div>
         {edited && <p className="mt-1 text-meta text-amber-800">Edited presets (your own team assumption).</p>}
-        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio, Sinnie Choi</a> · weather: CWEC2020 Vancouver Intl AP, hourly, as her app loads it.</p>
+        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio</a> · weather: CWEC2020 Vancouver Intl AP, hourly, as the app loads it.</p>
       </Section>
     </div>
   )

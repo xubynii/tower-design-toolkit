@@ -1,11 +1,11 @@
-// The Tower Workspace's design tools in the toolkit's 3D view (Sinnie, 12 Nov: "properly import the design tools from the
+// The Tower Workspace's design tools in the toolkit's 3D view (12 Nov: "properly import the design tools from the
 // tower design tool to design toolkit. exactly the same"). A port of the workspace's model pointer logic: Line (with
 // inference, typed length / angle, Freeform / Offset), Rectangle, Circle, Erase, Move, Copy / array, Rotate, Offset,
 // Push / pull (hover face, teal old face, yellow new face, guide, dimension box, click-move-click or drag, typed value),
 // Split (snapping to corners / middles / edges, the dashed line, the chord, a floor split in a side view), Boolean
 // (union / subtract / intersect with polygon-clipping), Edit length, Core, Tape and Place. The plan frame is the toolkit's:
 // x east, y north, z up; heights are above this scene's ground (`baseZ`). Shape tools act on drawn masses only
-// (Sinnie's choice); Move, Copy, Rotate and Erase also take the toolkit's parametric towers.
+// (the choice); Move, Copy, Rotate and Erase also take the toolkit's parametric towers.
 import { useEffect, useMemo, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
 import { Html, Line } from '@react-three/drei'
@@ -115,7 +115,7 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
   const setTag = (text: string, x = 0, y = 0, h = 0) => useDraw.setState({ tag: text ? { text, at: [x, y, Z(h)] } : null })
   const showDim = (text: string | null, typing = false) => useDraw.setState({ dim: text == null ? null : { text, x: R.current.ptr[0] + 16, y: R.current.ptr[1] - 30, typing } })
   const commitStart = () => breakStep()
-  // Select is the resting tool (16 Nov, Sinnie: "it should always be defaulted as select, unless i choose the push pull
+  // Select is the resting tool (16 Nov: "it should always be defaulted as select, unless i choose the push pull
   // function"): every finished edit goes back to Select; Push / pull stays on until another tool or Esc.
   const commit = (msg?: string) => { breakStep(); if (msg) toast(msg); if (tools().tool !== 'pull') setTool('select') }
 
@@ -526,7 +526,7 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
       // block editor's (components/MassingEdit3D.tsx) for box towers and Push / pull for drawn masses.
       if (t === 'select') {
         if (e.button !== 0 || e.ctrlKey || e.metaKey) return
-        // A Select drag moves or pulls a mass only inside the Massing tool (17 Nov, Sinnie: outside it, "I shouldn't be
+        // A Select drag moves or pulls a mass only inside the Massing tool (17 Nov: outside it, "I shouldn't be
         // able to move the massing around just by dragging it"); elsewhere a press just selects.
         if (!massingToolOpen()) return
         const sh = hit(e)
@@ -698,7 +698,7 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
       if (e.ctrlKey || e.metaKey || e.altKey) return
       const typed = tools().typed
       if (e.key === 'Backspace' && typed) { useDraw.setState({ typed: typed.slice(0, -1) }); hintTyped(); return }
-      // Delete / Backspace removes the selected mass with any tool, Select included (16 Nov, Sinnie: "i should be able
+      // Delete / Backspace removes the selected mass with any tool, Select included (16 Nov: "i should be able
       // to select and delete the mass with delete button"); only from the 3D view (or nothing focused), so a key in a
       // panel, list or the workflow canvas keeps its own meaning. One Undo step.
       if (e.key === 'Delete' || e.key === 'Backspace') {

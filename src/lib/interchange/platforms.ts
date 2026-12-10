@@ -1,4 +1,4 @@
-// The design software a model comes from (Ruijie, 6 Nov: "merge 'import' and 'upload' … choose to upload from multiple
+// The design software a model comes from (6 Nov: "merge 'import' and 'upload' … choose to upload from multiple
 // platforms, for each include the icon of their software … Archicad, Revit, AutoCAD, and SketchUp, and for each one
 // include an instructions just like how you did with rhino"). Each platform says what file to upload, and how its live
 // link works:

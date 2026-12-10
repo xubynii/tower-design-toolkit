@@ -58,7 +58,7 @@ function PinView() {
   )
 }
 
-// ---------- the View menu (Sinnie, 12 Nov: "make this into a view mode and place it on the top where you can drop down
+// ---------- the View menu (12 Nov: "make this into a view mode and place it on the top where you can drop down
 // to see which mode you want it to be") ----------
 // One pill in the view's top row ("View: Geometry ▾"), next to Working view. It opens a menu with the four modes (each
 // with what it shows, or why this project can't show it), Pin view, and below them whatever the site adds: its

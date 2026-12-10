@@ -492,7 +492,7 @@
     "name": "Property parcel polygons",
     "publisher": "City of Vancouver",
     "url": "https://opendata.vancouver.ca/explore/dataset/property-parcel-polygons/",
-    "request": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-parcel-polygons/exports/geojson?select=civic_number,streetname,tax_coord,site_id,geom (whole city, 99,685 parcels; Ruijie 4 Nov: property lines for the buildings filled in beyond Vista's model) ; https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/exports/csv?select=land_coordinate,current_land_value,current_improvement_value,zoning_district,tax_assessment_year,report_year,legal_type&where=report_year=\"2026\" (retrieved 2026-10-27)",
+    "request": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-parcel-polygons/exports/geojson?select=civic_number,streetname,tax_coord,site_id,geom (whole city, 99,685 parcels; 4 Nov: property lines for the buildings filled in beyond Vista's model) ; https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/exports/csv?select=land_coordinate,current_land_value,current_improvement_value,zoning_district,tax_assessment_year,report_year,legal_type&where=report_year=\"2026\" (retrieved 2026-10-27)",
     "retrieved": "2026-11-04",
     "sha256": "348bf1ceeb961860ba5ddf65eefc1f94bee6486a6c3c0720d7c5be7642a82ff2",
     "note": "Parcel polygons joined to the Property tax report (tax_coord = land_coordinate); land and improvement values summed over all folios of a parcel."
@@ -1413,7 +1413,7 @@
    "count": 157743,
    "source": {
     "name": "Vista unified context model: generated/unified_buildings + unified_ext_buildings",
-    "publisher": "Ruijie Liu, Vista (vancouver-tall-view-tool), from OpenStreetMap",
+    "publisher": "Vista (vancouver-tall-view-tool), from OpenStreetMap",
     "url": "https://github.com/RuijieLiu6/vancouver-tall-view-tool/tree/917b28e/generated",
     "retrieved": "2026-11-03",
     "commit": "917b28e",
@@ -1425,7 +1425,7 @@
      "unified_ext_buildings_index.json": "897c99a1b4a2db1da869836aa699de8cd531aa38fc4377aff8d5b388011797e0",
      "unified_manifest.json": "73edf36dc0de8808474fec7faad2d23115b7cfa3aafde8d89852e045c6fcb70b"
     },
-    "note": "61,402 Vista buildings: the central model is a browser export of the studio Rhino 'Vancouver DT context.3dm', itself built from 2022 OpenStreetMap; the extension is current OpenStreetMap via Overpass (accessed 2026-09-24). Published with Ruijie's permission (3 Nov 2026). Fill: 95,367 more buildings from current OpenStreetMap over the rest of the model base (Overpass, 4 Nov 2026), 156,769 buildings and 157,743 footprint parts in all.",
+    "note": "61,402 Vista buildings: the central model is a browser export of the studio Rhino 'Vancouver DT context.3dm', itself built from 2022 OpenStreetMap; the extension is current OpenStreetMap via Overpass (accessed 2026-09-24). Published with permission (3 Nov 2026). Fill: 95,367 more buildings from current OpenStreetMap over the rest of the model base (Overpass, 4 Nov 2026), 156,769 buildings and 157,743 footprint parts in all.",
     "fill": {
      "source": "OpenStreetMap via the Overpass API (tools/fetch_osm_buildings.py): building ways and multipolygon relations in the model base minus Vista's rectangle",
      "requests": [
@@ -1544,7 +1544,7 @@
     "name": "Open Database License (ODbL) 1.0",
     "url": "https://opendatacommons.org/licenses/odbl/1-0/"
    },
-   "attribution": "Building footprints and heights (c) OpenStreetMap contributors (ODbL), via Vista (Ruijie Liu). This layer is a derivative database of OpenStreetMap, offered under ODbL 1.0.",
+   "attribution": "Building footprints and heights (c) OpenStreetMap contributors (ODbL), via Vista. This layer is a derivative database of OpenStreetMap, offered under ODbL 1.0.",
    "crs": {
     "horizontal": "EPSG:26910",
     "note": "Vista's model X/Y taken back to latitude/longitude with Vista's own formula, then EPSG:4617 -> EPSG:3157 (pure projection, the City's EPSG:26910 numbers); metres from the local origin"
@@ -1729,7 +1729,7 @@
    "count": 34,
    "source": {
     "name": "Vista place labels: generated/labels.json + generated/extension_labels.json",
-    "publisher": "Ruijie Liu, Vista (vancouver-tall-view-tool)",
+    "publisher": "Vista (vancouver-tall-view-tool)",
     "url": "https://github.com/RuijieLiu6/vancouver-tall-view-tool/tree/917b28e/generated",
     "retrieved": "2026-11-03",
     "commit": "917b28e",
@@ -1738,13 +1738,13 @@
      "labels.json": "53b4b2319a8631fcd6bf3c7e90759922104e38c40dfeeb28d600a8bed0a5c020",
      "extension_labels.json": "9d1cc6027df37d718769c24c1eba1319e892a48ddbd8ca433165e29449378805"
     },
-    "note": "Vista records no source for these anchors; treated as Vista's (Ruijie Liu's) own work. Positions are label anchors, not boundaries."
+    "note": "Vista records no source for these anchors; treated as Vista's own work. Positions are label anchors, not boundaries."
    },
    "licence": {
-    "name": "Ruijie Liu's own work (Vista), used with Ruijie's permission in this course project",
+    "name": "Vista's own work, used with permission",
     "url": "https://github.com/RuijieLiu6/vancouver-tall-view-tool/tree/917b28e"
    },
-   "attribution": "Place labels: Vista (Ruijie Liu).",
+   "attribution": "Place labels: Vista (vancouver-tall-view-tool).",
    "crs": {
     "horizontal": "EPSG:26910",
     "note": "Vista's model X/Y -> latitude/longitude with Vista's own formula -> EPSG:4617 -> EPSG:3157 (pure projection)"
@@ -1861,7 +1861,7 @@
    "count": 135925,
    "source": {
     "name": "Vista street network: generated/street_network.json",
-    "publisher": "Ruijie Liu, Vista (vancouver-tall-view-tool), from OpenStreetMap",
+    "publisher": "Vista (vancouver-tall-view-tool), from OpenStreetMap",
     "url": "https://github.com/RuijieLiu6/vancouver-tall-view-tool/tree/917b28e/generated",
     "retrieved": "2026-11-03",
     "commit": "917b28e",
@@ -1938,7 +1938,7 @@
     "name": "Open Database License (ODbL) 1.0",
     "url": "https://opendatacommons.org/licenses/odbl/1-0/"
    },
-   "attribution": "Streets (c) OpenStreetMap contributors (ODbL), via Vista (Ruijie Liu). A derivative database of OpenStreetMap, offered under ODbL 1.0.",
+   "attribution": "Streets (c) OpenStreetMap contributors (ODbL), via Vista. A derivative database of OpenStreetMap, offered under ODbL 1.0.",
    "crs": {
     "horizontal": "EPSG:26910",
     "note": "Vista's model X/Y -> latitude/longitude with Vista's own formula -> EPSG:4617 -> EPSG:3157 (pure projection)"

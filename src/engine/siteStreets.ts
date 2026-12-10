@@ -1,4 +1,4 @@
-// The streets around a Real Vancouver study site (Ruijie, 7 Nov: "type the streets around the Real Vancouver study site:
+// The streets around a Real Vancouver study site (7 Nov: "type the streets around the Real Vancouver study site:
 // names from city_streets.json, widths measured to the facing parcels, a street type I pick per street"). Pure geometry
 // in the local frame (EPSG:26910 minus the City origin, metres).
 //

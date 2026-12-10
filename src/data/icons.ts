@@ -21,7 +21,7 @@ import {
 import type { Category } from './registry'
 import type { Flag, UseId } from '../engine/types'
 
-// The icon book (Ruijie, 7 Nov: "make sure there is no repetitive icons … check across the site to see how many
+// The icon book (7 Nov: "make sure there is no repetitive icons … check across the site to see how many
 // individual icons you need … develop different icons for all tools"). Every meaning shown as an icon has its own
 // drawing, and no drawing stands for two meanings: categories, built nodes, design tools, process steps, user types,
 // the landing page's ways in, preset workflows, uses and evidence flags. icons.test.ts checks the whole book.

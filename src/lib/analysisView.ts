@@ -1,4 +1,4 @@
-// The analysis view: a second viewport beside the model that draws one check's result in more detail (Sinnie, 13 Nov:
+// The analysis view: a second viewport beside the model that draws one check's result in more detail (13 Nov:
 // "under each tool, there should be an expandable window … it will open up a viewport and make it a split viewport …
 // they can compare the main viewport with the tool viewport … make changes in the main to see changes reflected on the
 // second"). Both views read the same store, so an edit in the model redraws the analysis at once.
@@ -24,9 +24,9 @@ const VIEWS: Record<string, AnalysisKind & { plan: boolean; about: string }> = {
   'built.wind-study': { kind: 'layer', layer: 'wind', plan: true, about: 'Indicative pedestrian wind risk zones (screening, not CFD).' },
   'built.energy-carbon': { kind: 'layer', layer: 'surface-sun', plan: false, about: 'Modelled annual sun on roofs and facades, kWh/m²·yr.' },
   'built.viewcones': { kind: 'cones', plan: false, about: 'Parts of the towers above the protected view-cone limits.' },
-  // the Façade tool (20 Nov, Sinnie: the expanded window shows "this version with the facade modelled in")
+  // the Façade tool (20 Nov: the expanded window shows "this version with the facade modelled in")
   'built.facade': { kind: 'facade', plan: false, about: 'The towers as built outside: each zone\u2019s glass, spandrels, mullions and shading devices (illustrative materials).' },
-  // the program checks (17 Nov, Sinnie: "the expandable window should be a perfect section view … like the one in the sun wind studio")
+  // the program checks (17 Nov: "the expandable window should be a perfect section view … like the one in the sun wind studio")
   'built.fsr': { kind: 'section', plan: false, about: 'A section through the tower, every storey coloured by use; pick floors to change their use.' },
   'built.economics': { kind: 'section', plan: false, about: 'A section through the tower, every storey coloured by use; pick floors to change their use.' },
   // Sun & Wind Studio tools (13 Nov)
@@ -48,7 +48,7 @@ const VIEWS: Record<string, AnalysisKind & { plan: boolean; about: string }> = {
 const USES = { kind: 'uses' as const, plan: false, about: 'The towers floor by floor, coloured by use.' }
 /** The drawing for a check: its own where it has one, otherwise the towers by use. */
 export const analysisFor = (node: string) => VIEWS[node] ?? USES
-/** Checks that take no analysis view (Sinnie, 13 Nov: "view cone doesnt need an expandable screen"): the main view
+/** Checks that take no analysis view (13 Nov: "view cone doesnt need an expandable screen"): the main view
  * already draws the cones and the parts above them. */
 const NO_VIEW = new Set(['built.viewcones'])
 export const canExpand = (node: string) => !NO_VIEW.has(node)
@@ -58,14 +58,14 @@ export const hasOwnAnalysis = (node: string) => node in VIEWS
 interface AnalysisViewState { node: string | null; plan: boolean }
 export const useAnalysisView = create<AnalysisViewState>(() => ({ node: null, plan: true }))
 
-/** Opens a check's analysis full screen (17 Nov, Sinnie: "full screen instead of split screen"); the top bar's split
+/** Opens a check's analysis full screen (17 Nov: "full screen instead of split screen"); the top bar's split
  *  button puts it beside the model, Back to model (or the 3D button) closes it. */
 export function openAnalysis(node: string) {
   if (!canExpand(node)) return
   const s = useStore.getState()
   if (s.view !== '3d') s.set({ view: '3d' })
   useAnalysisView.setState({ node, plan: analysisFor(node).plan })
-  // The results follow the analysis open (Sinnie, 13 Nov): the right panel shows this check's results and drawings.
+  // The results follow the analysis open (13 Nov): the right panel shows this check's results and drawings.
   s.selectNode(node)
 }
 export const closeAnalysis = () => useAnalysisView.setState({ node: null })

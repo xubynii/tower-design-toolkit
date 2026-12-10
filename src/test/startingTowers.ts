@@ -1,4 +1,4 @@
-// Vitest setup: a project opens with no tower (Ruijie, 6 Nov), but most tests check engines and files on the starting
+// Vitest setup: a project opens with no tower (6 Nov), but most tests check engines and files on the starting
 // tower of each project, as placed by "Place a tower". So for tests the store's initial state already holds it (one in
 // each project, the competition one selected). store.test.ts checks the real empty start (startingTowers, addTower on an empty project).
 import { defaultTower, useStore } from '../store'

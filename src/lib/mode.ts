@@ -1,4 +1,4 @@
-// The two modes of the guided app (Ruijie, 17 Nov: "At the very top of the page there is a Model / Presentation
+// The two modes of the guided app (17 Nov: "At the very top of the page there is a Model / Presentation
 // switch; one click takes you from design to layout … the whole model is one thing"). Model is the design: Site, Form,
 // Program and Schematic as one continuous run of phases. Presentation is the Present stage: the model locked, the A2
 // board frame, boards, drawings, AI render and the shot strip. The switch changes the view, never the design (nothing

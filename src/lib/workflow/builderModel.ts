@@ -1,4 +1,4 @@
-// The workflow builder's view model (Ruijie's Result A brief, 9 Nov: "a readable workflow builder … What tools am I
+// The workflow builder's view model (the Result A brief, 9 Nov: "a readable workflow builder … What tools am I
 // using? What am I working on now? What comes next? Where can I return to revise the design?"). Pure functions over the
 // saved board (lib/workflowGraph.ts Board: node ids and directed wires) and the catalogues; no store, no React. The
 // builder (components/builder/*) reads the project workflow (lib/workflow/projectWorkflow.ts) and draws what these

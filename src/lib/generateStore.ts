@@ -1,5 +1,5 @@
 // The Generate tool's inputs (Form step): the brief per project, the typology and its parameters, the street side and
-// the variation, kept for the browser session. Running and placing go through engine/dtmassGen.ts (Sinnie Choi's
+// the variation, kept for the browser session. Running and placing go through engine/dtmassGen.ts ('s
 // generator) and lib/generateTowers.ts.
 import { useMemo } from 'react'
 import { create } from 'zustand'
@@ -11,7 +11,7 @@ import { useImportStore } from './import/store'
 import { breakStep } from './project/history'
 
 /**
- * Starting briefs (team assumptions until the user enters theirs). Real Vancouver: Sinnie's own default brief, without
+ * Starting briefs (team assumptions until the user enters theirs). Real Vancouver: the own default brief, without
  * parking (the Toolkit counts area above grade). Competition: a supertall in the brief's 244–305 m band on its
  * 11,468 m² block (the default tower is 285 m), mixed use.
  */

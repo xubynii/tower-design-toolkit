@@ -1,4 +1,4 @@
-// The icon brief (Ruijie, 7 Nov: "The brief should contain the node's name, actual function, category, proposed visual
+// The icon brief (7 Nov: "The brief should contain the node's name, actual function, category, proposed visual
 // metaphor, and requested style-pack version. The icon should represent what the node does; it must not imply
 // capabilities the node does not have"). The same brief comes from the node editor, from our assistant and from an
 // external agent (public/style-pack/node-icons/v1/icon-brief.schema.json); the shared generator (./generate.tsx) draws

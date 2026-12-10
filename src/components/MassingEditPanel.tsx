@@ -1,5 +1,4 @@
-// The Massing tool's part of Sinnie Choi's Downtown Massing Tool (ported with her permission, 6 Nov 2026; Ruijie:
-// "incorporate Sinnie's developed tool … match the functions to the Massing tool"): editing on the model (Face / Mass,
+// The Massing tool's part of the Downtown Massing Tool (ported with permission, 6 Nov 2026; // "incorporate the developed tool … match the functions to the Massing tool"): editing on the model (Face / Mass,
 // the locked view, adding blocks; components/MassingEdit3D.tsx does the 3D side) and her generator, folded below.
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Crosshair, Lock, Move, Plus, ScanLine, Sparkles, Unlock } from './icons'
@@ -30,7 +29,7 @@ const MODES: { id: EditMode; label: string; hint: string }[] = [
 
 /**
  * Face / Mass, the locked view and Add block, for a box tower: icon tiles with a word (what each does on hover), and the
- * tower's blocks as a small elevation to pick from (Ruijie, 6 Nov: information as graphics and icons, not sentences).
+ * tower's blocks as a small elevation to pick from (6 Nov: information as graphics and icons, not sentences).
  */
 export function MassingEditCard({ t }: { t: Tower }) {
   const phase = useStore((s) => s.phase)
@@ -53,7 +52,7 @@ export function MassingEditCard({ t }: { t: Tower }) {
       <h4 id="massing-edit-head" className="flex items-center gap-1.5 text-meta font-semibold text-ink">
         Edit on the model
         <Help label="About editing on the model">
-          After Sinnie Choi's Downtown Massing Tool. The view stays framed on the tower at one scale (zoom and pan locked;
+          After the Downtown Massing Tool. The view stays framed on the tower at one scale (zoom and pan locked;
           drag empty space to orbit around it). Face: drag a face to push or pull it, the roof in whole storeys. Mass: drag a
           block to move it on its floor. Steps of 0.5 m that line up with the other blocks' faces; hold Alt for none. Each
           drag is one undo step, Esc cancels it, and the numbers below stay editable. F switches Face and Mass.
@@ -110,7 +109,7 @@ function BlockStack({ t, picked, label }: { t: Tower; picked: string | null; lab
   )
 }
 
-/** Sinnie Choi's generator inside Massing (opened by a placement, so its result stays in view; then it stays as the user leaves it). */
+/** the generator inside Massing (opened by a placement, so its result stays in view; then it stays as the user leaves it). */
 export function GenerateFold() {
   const placed = useGenerate((s) => !!s.placed)
   const [open, setOpen] = useState(placed)
@@ -119,7 +118,7 @@ export function GenerateFold() {
     <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="group border-b border-line px-4 py-3 last:border-b-0" data-testid="massing-generate">
       <summary className="flex cursor-pointer list-none items-center gap-1.5 text-meta font-semibold text-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
         <Sparkles size={13} aria-hidden className="text-accent" />Generate a massing from a brief
-        <span className="font-normal">· Sinnie Choi's Downtown Massing Tool</span>
+        <span className="font-normal">· the Downtown Massing Tool</span>
       </summary>
       <Suspense fallback={<p className="py-2 text-meta text-muted">Loading the generator…</p>}>
         <div className="-mx-3"><GenerateTool /></div>

@@ -1,4 +1,4 @@
-// Minimal PDF writer with no dependencies, ported from Vista's pdf.js (Ruijie Liu, ARCH 540, v09): A4 landscape
+// Minimal PDF writer with no dependencies, ported from Vista's pdf.js (v09): A4 landscape
 // pages, Helvetica text (WinAnsi; other characters fold to their base letter or '?'), JPEG images and vector drawing.
 // Coordinates are points with the origin at the top left. Produces a Blob.
 

@@ -360,7 +360,7 @@ export default function Inspector() {
         <div className="flex items-center gap-2 text-meta text-muted">
           <span className="h-2.5 w-2.5 rounded-sm" style={{ background: cat.color }} />{cat.label} · {n.phase} · {n.priority}
         </div>
-        {/* The results lead (UI review, 3 Nov); what the check does sits behind a "?" beside its name (Ruijie, 5 Nov). */}
+        {/* The results lead (UI review, 3 Nov); what the check does sits behind a "?" beside its name (5 Nov). */}
         <h2 className="mt-1 flex items-center gap-1.5 text-sm font-semibold">{n.name}<Help label={`About ${n.name}`}>{n.question}</Help></h2>
         <AddToWorkflow id={n.id} name={n.name} />
         <div className="mt-1.5 flex flex-wrap gap-1">{n.jury.map((j) => <span key={j} className="rounded bg-slate-100 px-1.5 py-0.5 text-meta text-slate-600">{JURY_LABEL[j] ?? j}</span>)}</div>
@@ -368,7 +368,7 @@ export default function Inspector() {
         {wrongProject && <div className="mt-2 rounded bg-pending-surface px-2 py-1 text-meta text-pending">Runs in the {n.projects!.includes('city') ? '"Real Vancouver"' : '"Competition site"'} project.</div>}
       </div>
 
-      {/* Results at a glance (Ruijie, 6 Nov): pass or fail with what to fix; the full cards fold under Details. */}
+      {/* Results at a glance (6 Nov): pass or fail with what to fix; the full cards fold under Details. */}
       {/* Site limits read the site, not a mass (17 Nov): the summary leads the tool, with or without a tower. */}
       {n.id === 'built.viewcones' && live && <SiteHeights />}
       {gap && <NeedsInput gap={gap} name={n.name} />}
@@ -590,7 +590,7 @@ export default function Inspector() {
   )
 }
 
-/** A check you are looking at that isn't in your workflow: add it after the current step (Ruijie, 7 Nov). */
+/** A check you are looking at that isn't in your workflow: add it after the current step (7 Nov). */
 function AddToWorkflow({ id: shown, name: shownName }: { id: string; name: string }) {
   // A merged tool's part is added (and counted as in the workflow) through its lead (data/registry.ts MERGES).
   const id = canonicalNode(shown), name = id === shown ? shownName : nodeById(id)?.name ?? shownName

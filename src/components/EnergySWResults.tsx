@@ -1,4 +1,4 @@
-// Results of the energy node (a port of Sinnie Choi's Sun & Wind Studio hourly 5R1C model, engine/energySW.ts): the run's
+// Results of the energy node (a port of the Sun & Wind Studio hourly 5R1C model, engine/energySW.ts): the run's
 // status, TEUI / TEDI / GHGI against her program-weighted targets, the end uses month by month, each program's intensity,
 // where the heat goes, the evidence lines with their sources and flags, and the presets (her envelope and systems).
 // An early-design proxy, as her own note says: compliance needs an energy model to the City's guidelines.
@@ -172,7 +172,7 @@ export default function EnergySWResults() {
           {project === 'vtc' && presets.dimming && <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={presets.future} onChange={(e) => set({ future: e.target.checked })} className="accent-accent" /><span>Count the three future towers</span></label>}
         </div>
         {edited && <p className="mt-1 text-meta text-amber-800">Edited presets (your own team assumption).</p>}
-        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio, Sinnie Choi</a> · weather: CWEC2020 Vancouver Intl AP, hourly.</p>
+        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio</a> · weather: CWEC2020 Vancouver Intl AP, hourly.</p>
       </Section>
     </div>
   )

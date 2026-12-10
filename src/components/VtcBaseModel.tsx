@@ -1,6 +1,6 @@
 // The competition context on the live website. The derived context (outlines, heights, simplified meshes) is included
-// with the app, so the competition site opens with it (Ruijie, 13 Nov). Your own model stays an option: a copy of
-// "Vancouver Tall Base Model.3dm", or since 17 Nov any 3DM, OBJ, glTF or IFC model with no block required (Ruijie: "let
+// with the app, so the competition site opens with it (13 Nov). Your own model stays an option: a copy of
+// "Vancouver Tall Base Model.3dm", or since 17 Nov any 3DM, OBJ, glTF or IFC model with no block required ("let
 // users upload any model of their own"). It is read in this browser, kept on this computer (lib/vtcContextSource.ts)
 // and replaces the competition model here until you go back to it. Two places: the card on the competition view while
 // the context is missing (the included file failed to load), and the "Competition context model" section of the dock.
@@ -143,7 +143,7 @@ export function VtcContextCard() {
         <HelpText />
         <button type="button" onClick={() => setClosed(true)} aria-label="Close" className="-mr-1 -mt-1 rounded p-1 text-muted hover:bg-paper hover:text-ink"><X size={14} aria-hidden /></button>
       </div>
-      {/* What is shown, and what the base model adds, as glyphs and chips (Ruijie, 6 Nov: graphics, not paragraphs); the
+      {/* What is shown, and what the base model adds, as glyphs and chips (6 Nov: graphics, not paragraphs); the
           full story is behind the "?". */}
       <div className="mt-1.5 flex items-center gap-3" data-testid="vtc-card-glyphs">
         <figure className="m-0 flex shrink-0 flex-col items-center" aria-label={`Shown now: the brief's ${BRIEF_SITE.width_m} by ${BRIEF_SITE.depth_m} m block`}>

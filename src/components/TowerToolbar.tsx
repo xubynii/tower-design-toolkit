@@ -1,5 +1,5 @@
 // Floating toolbar for the tower picked in the 3D view (lib/towerEdit.ts, components/TowerGizmo.tsx): its name and
-// height, then the tools as icons with a key word, like the rest of the app (Ruijie, 6 Nov: "tools directly interacting
+// height, then the tools as icons with a key word, like the rest of the app (6 Nov: "tools directly interacting
 // with the view port, make them coherent with the rest of the tool"): Move (M), Rotate (R), Align (L) and Snap, each
 // explained on hover (IconTile.tsx). Moving shows typed x / y / rotation. While a move is dragged or waits for Confirm,
 // the proposal card lists what the new position would mean as status rows (✓ ✕ ! ?, StatusRow.tsx: site, land, view
@@ -9,7 +9,7 @@ import { Building2, Check, Expand, LandPlot, Layers2, LockKeyhole, Magnet, Move,
 import { canScale, planSize, scaleTower } from '../lib/towerScale'
 import { lazy, Suspense, useMemo, useState } from 'react'
 
-// Basement in the tower bar (16 Nov, Sinnie: "i want basement to show up here"): the Basement tool under the tools.
+// Basement in the tower bar (16 Nov: "i want basement to show up here"): the Basement tool under the tools.
 const BasementPanel = lazy(() => import('./basement/BasementTool'))
 import type { Tower } from '../engine/types'
 import { STATE_LABEL } from '../engine/viewCones'
@@ -181,7 +181,7 @@ function ProposalCard({ t, pose, start, dragging }: { t: Tower; pose: Pose; star
   const openCones = coneList.filter((r) => r.state !== 'pass').slice(0, 3)
   const clear = coneList.length - openCones.length
   const wasCones = now?.overall && report.overall && now.overall !== report.overall ? STATE_LABEL[now.overall] : null
-  // One line while the tower moves (Ruijie, 7 Nov: the full card "totally blocked my view" while dragging): the checks as a
+  // One line while the tower moves (7 Nov: the full card "totally blocked my view" while dragging): the checks as a
   // count per state; the rows open on request once it is released.
   const states = [...report.fit.map((f) => f.state), ...openCones.map((r) => r.state), ...(cones && clear > 0 ? Array(clear).fill('pass') : []), ...(cones && coneList.length === 0 ? ['pass'] : [])] as string[]
   const count = (k: string) => states.filter((x) => x === k).length

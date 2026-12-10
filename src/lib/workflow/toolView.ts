@@ -18,7 +18,7 @@ export const TOOL_VIEW: Record<string, ToolView> = {
   'built.wind-comfort': { mode: 'analysis', layer: 'wind-comfort' },
   'built.energy-carbon': { mode: 'analysis', layer: 'surface-sun' },
   'design.program': { mode: 'program' }, 'built.fsr': { mode: 'program' }, 'built.economics': { mode: 'program' }, 'built.interior': { mode: 'program' },
-  // The façade tools show the façade as built (17 Nov, Sinnie: "I want to actually see the changes apply to the 3d model").
+  // The façade tools show the façade as built (17 Nov: "I want to actually see the changes apply to the 3d model").
   'built.facade': { mode: 'facade' }, 'built.sw-glazing': { mode: 'facade' },
   'built.pr-streetwall': { mode: 'massing' }, 'built.pr-frontage': { mode: 'massing' }, 'built.pr-ground': { mode: 'massing' }, 'built.sky-room': { mode: 'program' },
 }
@@ -46,7 +46,7 @@ export function applyToolView(id: string): boolean {
   return true
 }
 
-/** What each tool puts on the model besides its View: leaving the tool takes it off again (16 Nov, Sinnie: "after i pass
+/** What each tool puts on the model besides its View: leaving the tool takes it off again (16 Nov: "after i pass
  *  the tool, the corresponding view should turn off (e.g. height limit stuff should turn off when i move to the next
  *  step)"). The view cones belong to every cone tool, the height-limit surface to Heights, the masks to Relaxation. */
 type Overlay = 'cones' | 'surface' | 'relax'

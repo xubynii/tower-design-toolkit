@@ -1,4 +1,4 @@
-// The landing page's agent. The whole first screen is the agent asking one open question (Ruijie, 7 Nov: "the landing
+// The landing page's agent. The whole first screen is the agent asking one open question (7 Nov: "the landing
 // page whole spread should just be the agent asking … the natural language AI agent could actually be benefiting more
 // with the more open ended questions like what is the concept of your design and provide suggested workflows or
 // otherwise just let the users select the roles"). The visitor describes the concept of their design; a small language

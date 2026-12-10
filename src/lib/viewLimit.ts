@@ -1,5 +1,5 @@
 // Real Vancouver's orbit view stays over the built model: the user can't zoom out or pan past the edge of the
-// buildings (Ruijie, 3 Nov: "make this boundary the maxium that the user can zoom out so that they dont see the unbuild
+// buildings (3 Nov: "make this boundary the maxium that the user can zoom out so that they dont see the unbuild
 // part"). The edge is the bounding box of the building footprints in use (Vista's model by default). CameraClamp applies
 // limitView every frame after OrbitControls, presets and fly-tos, so every way of moving the camera obeys it; eye-level
 // views (View from here, Observer) switch the controls off and are left alone, so the North Shore still shows.
@@ -40,7 +40,7 @@ export interface ViewShape {
  * How far past the model's edge a view may pan, as a share of its half-extent: 0.5 lets at most a quarter of the view
  * show the base's edge and what lies beyond. Since 4 Nov the buildings fill the model base to its edge (OpenStreetMap
  * fill), so a neighbourhood on the edge of the city (Hastings-Sunrise, Killarney, Dunbar) can be fitted in the view
- * (Ruijie: "bring the view fit the boundary of the neighbourhood") without the edge pushing it aside. Zooming out stays
+ * ("bring the view fit the boundary of the neighbourhood") without the edge pushing it aside. Zooming out stays
  * capped at the model's size.
  */
 export const EDGE_SLACK = 0.5

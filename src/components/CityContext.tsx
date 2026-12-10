@@ -142,7 +142,7 @@ export function useCityData(enabled = true) {
 const hasHeight = (h: FootprintHeights | null, i: number) => !!h && Number.isFinite(h.ground[i]) && Number.isFinite(h.roof[i]) && h.roof[i] > h.ground[i]
 
 // ---------- existing buildings under the design (after Vista's automatic demolition; lib/cityRemoval.ts) ----------
-// The switch lives in lib/hideUnderDesign.ts: on by default since 3 Nov (Ruijie), the person's choice remembered in this
+// The switch lives in lib/hideUnderDesign.ts: on by default since 3 Nov, the person's choice remembered in this
 // browser. Re-exported here so existing imports keep working.
 export { useHideUnderDesign }
 const NO_REMOVAL: Removal = { hidden: new Set(), byTower: [] }
@@ -665,11 +665,11 @@ function VistaBuildingMesh({ data, look, ghost, hidden, vista: v }: { data: City
   )
 }
 
-/** Rhino's selection yellow (Ruijie works in Rhino) and a dark amber outline: nothing else in the scene uses them. */
+/** Rhino's selection yellow (works in Rhino) and a dark amber outline: nothing else in the scene uses them. */
 const SELECTED = { fill: '#ffd21f', edge: '#92400e' } as const
 
 /**
- * The buildings the user has clicked, marked on the building itself (Ruijie, 5 Nov: "when I click on a building, I want a
+ * The buildings the user has clicked, marked on the building itself (5 Nov: "when I click on a building, I want a
  * visual indicator to show I have selected it"): the building under the Site step's map menu, the buildings being picked
  * to replace, and the building open in Inspect. Each is drawn again over itself, the same prism as the city mesh, in
  * selection yellow with a dark outline (and the outline faintly through buildings in front, so a selection behind a
@@ -764,7 +764,7 @@ function hatchTexture(): THREE.CanvasTexture | null {
 /**
  * Outlines with no height in any source (on the 2015 map with nothing of the City's 2009 heights on them: mostly small
  * garages and laneway houses the generalised 2009 survey leaves out, or newer buildings): hatched, translucent blocks
- * of a nominal height, chosen by Ruijie (27 Oct) as display only. They are not picked, cast no shadow and stay
+ * of a nominal height, chosen by (27 Oct) as display only. They are not picked, cast no shadow and stay
  * "height unknown" for views, solar and cones.
  */
 function Placeholders({ data, xray, hidden }: { data: CityData; xray: boolean; hidden: ReadonlySet<number> }) {
@@ -959,7 +959,7 @@ function GroundCard({ data, bare = false }: { data: CityData; bare?: boolean }) 
 const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`
 
 /**
- * The existing buildings under the design (Vista's automatic demolition): hidden by default since 3 Nov (Ruijie), so no
+ * The existing buildings under the design (Vista's automatic demolition): hidden by default since 3 Nov, so no
  * existing building shows through a proposal. Says what is hidden, under which tower, and that it is the team's
  * hypothesis; one click shows them again (remembered in this browser). In the Layers dock and inline in the Vista panel.
  */
@@ -998,7 +998,7 @@ export function HideUnderDesignCard({ inline = false, bare = false }: { inline?:
 }
 
 /**
- * The study site as a lot surface in the Context style (Ruijie, 3 Nov: "for conbine property line of the earlier tab it
+ * The study site as a lot surface in the Context style (3 Nov: "for conbine property line of the earlier tab it
  * will change the context as well"): Vista's paving, warm-tinted, over the site the Site step made (drawn, from
  * buildings, or combined City parcels; lib/siteStore.ts `site.ring`), draped on the ground. The buildings it replaces are
  * already gone from the drawing (useRemoval, a hypothetical removal), and SiteRig draws the boundary in both styles.
@@ -1028,7 +1028,7 @@ export default function CityContext({ look, xray, onPick }: { look: Look; xray: 
   const grids = useMemo(() => (data ? data.grids : []), [data])
   const surface = data ? citySurface(data) : null
   useEffect(() => (surface ? registerGround({ at: surface.at, plinth: CITY_PLINTH }) : undefined), [surface])
-  // The orbit view stays over the built model (lib/viewLimit.ts; Ruijie, 3 Nov): its edge is the buildings' bounding box.
+  // The orbit view stays over the built model (lib/viewLimit.ts; , 3 Nov): its edge is the buildings' bounding box.
   const builtEdge = useMemo(() => (data ? footprintBounds(data.footprints) : null), [data])
   useEffect(() => (builtEdge ? registerViewLimit(builtEdge) : undefined), [builtEdge])
   // Context style: Vista's streets replace the City street surfaces (finer detail around the selected tower).
@@ -1138,7 +1138,7 @@ function StyleCard({ data }: { data: CityData }) {
         </ul>
         <p>Type from {USE_BASES.filter((b) => b !== 'none').map((b) => `${USE_BASIS_TEXT[b]} (${counts.basis[b].toLocaleString()})`).join(', then ')}; {counts.basis.none.toLocaleString()} buildings have {USE_BASIS_TEXT.none} and stay <b>other</b>, never guessed from height or shape. Light tints of the design tower's programme colours, so an office reads as office everywhere; the design tower keeps its full colours and outline. A building whose height is an estimate per type is a shade darker.</p>
       </> : <p>Building types come from Vista's OpenStreetMap model; the City model has none, so it stays in plain clay.</p>) : (
-        <p>Vista's <b>Context</b> look: facades by family with illustrative windows (Poly Haven textures, CC0), pale concrete paving and asphalt with centre dashes (Ruijie Liu's own images), grass watercolour in the City's parks, water with ripples (ProcTexture, CC0) and illustrative bridge decks. Streets © OpenStreetMap contributors (ODbL), via Vista. Materials, windows, widths and decks are illustrative, never surveyed.</p>
+        <p>Vista's <b>Context</b> look: facades by family with illustrative windows (Poly Haven textures, CC0), pale concrete paving and asphalt with centre dashes (the own images), grass watercolour in the City's parks, water with ripples (ProcTexture, CC0) and illustrative bridge decks. Streets © OpenStreetMap contributors (ODbL), via Vista. Materials, windows, widths and decks are illustrative, never surveyed.</p>
       )}
     </div>
   )
@@ -1181,7 +1181,7 @@ function VistaBuildingsNote({ data }: { data: CityData }) {
         EPSG:26910{align ? ` (median ${align.median_offset_m} m from the City's 2015 footprints)` : ''}; each building stands on the City ground at its footprint's centre (CGVD28), never on Vista's SRTM terrain.
       </p>
       <p>
-        Each part at its <b>best height</b> (Ruijie, 3 Nov): {n('lidar2022')} from City LiDAR 2022 roofs and {n('city2009')} from the City's 2009 heights where they cover at least half the footprint (measured),
+        Each part at its <b>best height</b> (3 Nov): {n('lidar2022')} from City LiDAR 2022 roofs and {n('city2009')} from the City's 2009 heights where they cover at least half the footprint (measured),
         then Vista's OpenStreetMap values, <b>unverified</b>: {n('osm-tag')} from an {VISTA_SOURCES[0]}, {n('osm-levels')} from an {VISTA_SOURCES[1]} (3.2 m per level),{' '}
         <span className="mr-1 inline-block h-2.5 w-3.5 rounded-sm border border-black/10 align-middle" style={{ background: LOOKS.clay.older }} />
         {n('type-estimate')} {VISTA_SOURCES[2]} (a shade off; e.g. a house 8 m, an office 15 m). Picking a roof names its source.

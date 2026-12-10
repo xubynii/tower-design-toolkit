@@ -1,4 +1,4 @@
-// Visual result rows shared by every analysis tool (Sinnie, 13 Nov: "make sure stuff are represented through visual
+// Visual result rows shared by every analysis tool (13 Nov: "make sure stuff are represented through visual
 // graphs instead of text heavy descriptions"). After Sun & Wind Studio's Key results panel (study.js KR): one row per
 // reading with a bar against the passing range, a tick at the threshold and a pass / check / fail pill; the
 // explanation is in the hover text, never a paragraph.

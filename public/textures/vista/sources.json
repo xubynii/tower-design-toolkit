@@ -1,5 +1,5 @@
 {
- "from": "Vista (Ruijie Liu), github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e, explorer/textures; provenance in FACADE_TEXTURES.json, PAVING_TEXTURES.json, GRASS_TEXTURE.txt, WATER_TEXTURE.txt there",
+ "from": "Vista, github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e, explorer/textures; provenance in FACADE_TEXTURES.json, PAVING_TEXTURES.json, GRASS_TEXTURE.txt, WATER_TEXTURE.txt there",
  "retrieved": "2026-11-03",
  "use": "Real Vancouver's Context style: illustrative surfaces, not surveyed materials",
  "files": [
@@ -63,9 +63,9 @@
     960
    ],
    "encoding": "JPEG q0.86",
-   "licence": "Ruijie Liu's own image (user-supplied to Vista, 27 Oct 2026)",
+   "licence": "the team's own image (user-supplied to Vista, 27 Oct 2026)",
    "url": "https://github.com/RuijieLiu6/vancouver-tall-view-tool",
-   "author": "Ruijie Liu"
+   "author": "the team"
   },
   {
    "file": "paving.jpg",
@@ -79,9 +79,9 @@
     1024
    ],
    "encoding": "JPEG q0.86",
-   "licence": "Ruijie Liu's own image (user-supplied to Vista, 27 Oct 2026)",
+   "licence": "the team's own image (user-supplied to Vista, 27 Oct 2026)",
    "url": "https://github.com/RuijieLiu6/vancouver-tall-view-tool",
-   "author": "Ruijie Liu",
+   "author": "the team",
    "note": "Vista samples inside the photo's grey border (UV inset 0.055, 0.025, scale 0.89, 0.95); the crop is applied here"
   },
   {
@@ -96,9 +96,9 @@
     1024
    ],
    "encoding": "JPEG q0.86",
-   "licence": "Generated for Vista from Ruijie Liu's reference (27 Oct 2026); no third-party licence",
+   "licence": "Generated for Vista from a team reference (27 Oct 2026); no third-party licence",
    "url": "https://github.com/RuijieLiu6/vancouver-tall-view-tool",
-   "author": "Ruijie Liu (reference), image-generation tool"
+   "author": "the team (reference), image-generation tool"
   }
  ]
 }

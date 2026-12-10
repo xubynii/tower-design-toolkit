@@ -25,7 +25,7 @@ export interface DesignTool {
   id: string
   /** Full name, shown when the pointer is over the tool's icon (with the hint). */
   label: string
-  /** One or two key words under the icon (Ruijie, 6 Nov: "Import", "Place", "Massing"); the label when absent. */
+  /** One or two key words under the icon (6 Nov: "Import", "Place", "Massing"); the label when absent. */
   short?: string
   icon: LucideIcon
   /** Stages that show the tool: 'basic' = Massing, 'advanced' = Schematic, 'present' = Present. */

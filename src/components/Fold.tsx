@@ -1,4 +1,4 @@
-// A long text folded behind a summary that says its point (Ruijie, 6 Nov: "for any long texts … could be potentially
+// A long text folded behind a summary that says its point (6 Nov: "for any long texts … could be potentially
 // expandable with a comprehensive summary title or a drop down menu"). The summary must carry what matters on its own
 // (a privacy point, a caveat), so a reader who never opens it still knows it; the details are one click away.
 import type { ReactNode } from 'react'

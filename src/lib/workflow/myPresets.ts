@@ -1,4 +1,4 @@
-// "Save as preset" (Ruijie, 7 Nov: "Changes to the project's workflow should preserve the original library preset.
+// "Save as preset" (7 Nov: "Changes to the project's workflow should preserve the original library preset.
 // Provide a separate Save as preset action if users want to reuse their revised workflow"). A copy of the workflow kept in
 // this browser under its own name; the library presets are never changed. The landing page lists them under "My presets".
 import type { Edge } from '../workflowGraph'

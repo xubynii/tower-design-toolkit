@@ -1,4 +1,4 @@
-// The workflow on the cover, kept in this browser (Ruijie, 7 Nov: "Returning to the landing page must restore the active
+// The workflow on the cover, kept in this browser (7 Nov: "Returning to the landing page must restore the active
 // workflow, including its nodes, connections, local loops, name, and selected starting preset. A fresh default workflow
 // should appear only when the user explicitly starts a new workflow"). The cover saves its board as it changes and when
 // it closes; opening it again restores that board, unless the app has started a newer workflow since (the "Build my

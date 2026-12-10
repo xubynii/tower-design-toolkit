@@ -1,4 +1,4 @@
-// Runs the wind comfort study (engine/windComfort.ts, Sinnie Choi's engine) off the main thread: eight sectors of the
+// Runs the wind comfort study (engine/windComfort.ts's engine) off the main thread: eight sectors of the
 // annual rose take seconds. The obstacles arrive prepared (engine/windComfortInput.ts); progress goes back per sector.
 import { plazaMask, siteRaster, windStudy, type FutureBox, type ObstacleMesh, type WindStudyResult, type WindStudySettings, type WindTower } from '../engine/windComfort'
 

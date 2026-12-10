@@ -1,4 +1,4 @@
-// Status and results vocabulary (Ruijie, 7 Nov, design system: "say what is known, proposed, calculated or missing").
+// Status and results vocabulary (7 Nov, design system: "say what is known, proposed, calculated or missing").
 // Two families that must never look alike:
 //   ASSESSMENT  a check against stated criteria: Pass ✓, Check !, Fail ✕, Unknown ?, and a check that has nothing to
 //               read yet (Needs model / Needs input). Circle symbols, coloured by the STATUS tokens.

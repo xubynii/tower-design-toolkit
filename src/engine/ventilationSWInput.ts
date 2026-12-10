@@ -1,4 +1,4 @@
-// What the ventilation port (ventilationSW.ts, Sinnie Choi's engine) is given from the Toolkit's model, and the evidence
+// What the ventilation port (ventilationSW.ts's engine) is given from the Toolkit's model, and the evidence
 // lines it returns. The plates are the daylight port's (daylightSWInput.ts: the tower's occupied floors in her frame,
 // turned to true north, since the wind's direction and each face's pressure depend on it). Her model needs no context
 // buildings: the wind at each floor is the station record carried to the site and the height. Which faces open, and her
@@ -9,11 +9,11 @@ import { DEFAULT_VENT, type VentQuick, type VentResult, type VentSettings } from
 import { noFloorsRule, type GlazingChoice } from './daylightSWInput'
 
 export const SRC = {
-  engine: { label: 'Sun & Wind Studio, Sinnie Choi (physics.js, study.js, core.js at c24addb, 16 Nov 2026): hourly natural-ventilation potential after Ladybug, the CBE adaptive model and a one-zone CONTAM / AirflowNetwork balance, ported with her method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
+  engine: { label: 'Sun & Wind Studio (physics.js, study.js, core.js at c24addb, 16 Nov 2026): hourly natural-ventilation potential after Ladybug, the CBE adaptive model and a one-zone CONTAM / AirflowNetwork balance, ported with its method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
   climate: { label: 'CWEC2020 typical year, Vancouver Intl AP (WMO 718920), climate.onebuilding.org, hourly temperature and wind as Sun & Wind Studio loads them; her hourly rain is the station normals spread over overcast humid hours', url: 'https://climate.onebuilding.org/' },
   ashrae621: { label: 'ASHRAE 62.1 natural ventilation procedure as Sun & Wind Studio states it: openable area at least 4% of the floor served, every point within 8 m of an operable opening (the standard was not opened: unverified)' },
   ashrae55: { label: 'ASHRAE 55 adaptive comfort as Sun & Wind Studio applies it: 0.31 × prevailing mean outdoor temperature + 17.8 °C, ± 3.5 K, when that mean is 10–33.5 °C; else her fixed band (the standard was not opened: unverified)' },
-  team: { label: 'Team mapping (Ruijie, 17 Nov 2026): the daylight port’s plates turned to true north; operable faces and her ventilation settings as node presets; glazing from the facade node when it is on, else her default zones' },
+  team: { label: 'Team mapping (17 Nov 2026): the daylight port’s plates turned to true north; operable faces and her ventilation settings as node presets; glazing from the facade node when it is on, else her default zones' },
 } satisfies Record<string, Source>
 
 export interface VentilationPresets extends VentSettings {

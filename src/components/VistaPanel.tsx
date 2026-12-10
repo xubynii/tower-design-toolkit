@@ -1,4 +1,4 @@
-// Vista view studies (Real Vancouver): Ruijie Liu's earlier view-cone tool, Vista v10.1, brought into Tower Design Toolkit on
+// Vista view studies (Real Vancouver): the earlier view-cone tool, Vista v10.1, brought into Tower Design Toolkit on
 // its own data (audit: 04 Tool Plan/research/vista-audit-2026-10-22.md). One view-cone system: the City cones and the
 // View-cone height check's estimates, seen through Vista's exact clipping kernel; one camera: View from here, which now
 // also stands at protected-view origins (eye = City Lv); the North Shore mountains are the MRDEM-30 terrain.
@@ -85,7 +85,7 @@ function VistaCity() {
       <Section title="Vista view study">
         <p className="text-meta leading-snug text-ink">{studySentence(t.name, t.height, exact)}</p>
         <Note flag="verified">Plan relations from the City ViewCone polygons (OGL-Vancouver, retrieved 2026-10-21), clipped exactly with Vista's kernel. Heights: the View-cone height check's estimates; the City View Cone Assessment governs.</Note>
-        <Fine>Vista (Ruijie Liu, v10.1) rebuilt on Real Vancouver data: City origins and Lv, Vista's own OpenStreetMap buildings on the City ground, at City LiDAR 2022 or 2009 heights where measured (the City LiDAR model is one switch away in the Layers dock), and the MRDEM-30 North Shore mountains instead of Vista's SRTM backdrop. Audit: <code>04 Tool Plan/research/vista-audit-2026-10-22.md</code>.</Fine>
+        <Fine>Vista (v10.1) rebuilt on Real Vancouver data: City origins and Lv, Vista's own OpenStreetMap buildings on the City ground, at City LiDAR 2022 or 2009 heights where measured (the City LiDAR model is one switch away in the Layers dock), and the MRDEM-30 North Shore mountains instead of Vista's SRTM backdrop. Audit: <code>04 Tool Plan/research/vista-audit-2026-10-22.md</code>.</Fine>
       </Section>
       <SitePanel />
       <OverlapTable exact={exact} top={top} />

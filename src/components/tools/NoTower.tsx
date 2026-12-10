@@ -1,4 +1,4 @@
-// A project opens with no tower (Ruijie, 6 Nov: "start the project with no tower, and then introduce the placing tower
+// A project opens with no tower (6 Nov: "start the project with no tower, and then introduce the placing tower
 // experience"). The Form step leads with one card: "Place a tower" puts the project's starting tower on the site
 // (the study site's centre in Real Vancouver, the competition block otherwise), then the usual placing follows: click
 // the ground where it goes, Confirm in the toolbar, or Esc to keep it where it stands. Other steps say where to start.
@@ -33,7 +33,7 @@ export function placeFirstTower(patch?: Partial<import('../../engine/types').Tow
   }
 }
 
-/** `onGenerate`: opens Generate (a massing from a brief, Sinnie Choi's generator) below the card. */
+/** `onGenerate`: opens Generate (a massing from a brief's generator) below the card. */
 export function PlaceFirstTower({ onGenerate }: { onGenerate?: () => void } = {}) {
   const { project, site } = useStore(useShallow((s) => ({ project: s.project, site: s.citySite })))
   const start = defaultTower(project)
@@ -70,7 +70,7 @@ export function PlaceFirstTower({ onGenerate }: { onGenerate?: () => void } = {}
 }
 
 /** Program and Schematic before any tower: one line and the way to Volume. */
-/** No tower yet: the same card as the right panel's "Needs model" (17 Nov, Sinnie: "match the right UI with left UI"). */
+/** No tower yet: the same card as the right panel's "Needs model" (17 Nov: "match the right UI with left UI"). */
 export function NoTowerYet() {
   return <div data-testid="no-tower-yet"><NeedsInput name="These tools" gap={{ status: 'needs-model', word: 'Needs model', step: 'volume',
     reason: 'There is no building model in this project yet, so these tools have nothing to shape.',
@@ -99,7 +99,7 @@ export function startFromScratch() {
 type StartWay = 'case' | 'import' | 'type'
 
 /**
- * The Massing tool before any tower (13 Nov, Sinnie: "massing tool should give three options before showing any other
+ * The Massing tool before any tower (13 Nov: "massing tool should give three options before showing any other
  * tool information"; 16 Nov: "when users select start from scratch, it means they will use the design tool chain on the
  * right, import tool should give the live update tool with the python file", "for case study, users should be able to
  * select a list of known towers and edit from there", "also add a typology button" with dtmass's typologies).

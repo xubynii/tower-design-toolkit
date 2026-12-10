@@ -1,4 +1,4 @@
-// Fit the camera to an outline (Ruijie, 4 Nov: "once you click on the neighbourhood, bring the view fit the boundary of
+// Fit the camera to an outline (4 Nov: "once you click on the neighbourhood, bring the view fit the boundary of
 // the neighbourhood"). The view looks from a fixed direction (north up by default, so the outline reads like a map) and
 // is moved and zoomed until every point of the outline sits inside the part of the view the overlays leave free, with a
 // small margin. Perspective makes the near edge larger than the far one, so the fit is solved by iteration, not by the

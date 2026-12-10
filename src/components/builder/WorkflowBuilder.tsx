@@ -1,4 +1,4 @@
-// The workflow builder (Ruijie's Result A brief, 9 Nov): the project's design process as a readable sequence of
+// The workflow builder (the Result A brief, 9 Nov): the project's design process as a readable sequence of
 // illustrated tool cards, with a tool library on the left and a contextual inspector on the right. It is drawn over the
 // whole workspace (the model, the phase panel and the results stay mounted under it, so nothing about the design, the
 // camera, the open tool or the results changes by opening or closing it) and it reads and edits the one project

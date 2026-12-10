@@ -1,4 +1,4 @@
-// The parts the three research figures are drawn with (ResearchFigures.tsx; Ruijie, 7 Nov: "redesign all these diagrams
+// The parts the three research figures are drawn with (ResearchFigures.tsx; , 7 Nov: "redesign all these diagrams
 // so that it matches the rest style of your site"). Same language as the landing page's Orbit: the stages, tools and
 // nodes are the toolkit's frosted icon tiles (GlassIcon, one icon per meaning from data/icons.ts), the links are thin
 // wires on one SVG layer behind them, white or in the hue of what they connect, and words stay small. Each figure is

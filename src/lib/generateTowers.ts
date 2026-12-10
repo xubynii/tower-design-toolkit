@@ -1,10 +1,9 @@
-// A generated massing (Sinnie Choi's generator, engine/dtmassGen.ts) placed on the project as Toolkit towers.
+// A generated massing (the generator, engine/dtmassGen.ts) placed on the project as Toolkit towers.
 // The generator works on a site rectangle (origin at its south-west corner, +x along W); this puts that rectangle on the
 // project: the competition block as the brief draws it, or the oriented rectangle around the Real Vancouver study site.
 // Slender, Podium + Tower and Split results become parametric towers (stacked blocks, a use per podium block, program
 // bands above), so every Massing control still edits them. The Courtyard's podium is a ring of four bars around an open
-// court, which one rectangle cannot hold, so it becomes an exact generated mass with its storeys tagged by use (Ruijie,
-// 6 Nov: "courtyard as an exact shape"), checked like an imported model.
+// court, which one rectangle cannot hold, so it becomes an exact generated mass with its storeys tagged by use (// 6 Nov: "courtyard as an exact shape"), checked like an imported model.
 import { withAutoCore, type LiftPresets } from '../engine/lifts'
 import type { EgressPresets } from '../engine/egress'
 import { towerPatch } from '../engine/imported'
@@ -261,7 +260,7 @@ function placeCourt(r: GenResult, f: SiteRect, blocks: GenBlock[], presets: Pres
   notes.push('The courtyard ring is placed as an exact generated mass (storeys tagged by use, like an imported model): the Massing sliders do not reshape it; generate again to change it.')
   const entry: MeshEntry = {
     positions: new Float32Array(positions), indices: new Uint32Array(indices), openSegments: new Float32Array(0), flippedTriangles: new Uint32Array(0), health: [],
-    report: { objects: blocks.length, triangles: indices.length / 3, sources: ["Generated with Sinnie Choi's massing generator (Downtown Massing Tool)"], skipped: [], notes: [], unitNote: 'Metres (generated)', northNote: 'Project frame' },
+    report: { objects: blocks.length, triangles: indices.length / 3, sources: ["Generated with the massing generator (Downtown Massing Tool)"], skipped: [], notes: [], unitNote: 'Metres (generated)', northNote: 'Project frame' },
   }
   return { towers: [t], mesh: { id: meshId, entry } }
 }

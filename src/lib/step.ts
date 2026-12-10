@@ -1,4 +1,4 @@
-// The design steps inside the stages (Ruijie, 3 Nov: "anyone open the website would start with pick the site"):
+// The design steps inside the stages (3 Nov: "anyone open the website would start with pick the site"):
 // Site, Volume and Program are separate steps of Massing; Plates, core, plant is Schematic; Frame and capture is
 // Present. The step decides which design tools lead the left panel and which phase the left panel's phase list lights.
 // A stage change (keys 1–3) moves to that stage's step; Massing returns to the last Massing step used. The Model /
@@ -18,7 +18,7 @@ export const stageOf = (s: StepId): Phase => (PROCESS.find((p) => p.id === s)?.s
 
 /**
  * Which step each design tool belongs to (tools/registry.ts ids). A tool can also say it itself (`DesignTool.steps`).
- * Each Massing step shows only its own topic (Ruijie, 6 Nov): Site = choosing the site and bringing in a Rhino model;
+ * Each Massing step shows only its own topic (6 Nov): Site = choosing the site and bringing in a Rhino model;
  * Volume = placing and shaping the towers; Program = uses, the brief's areas and the ground floor. Once past Site, the
  * site and the import leave the panel. A tool with no step (an add-on) shows in Volume, the modelling step.
  */
@@ -116,7 +116,7 @@ export function pristineDesign(): boolean {
   return s.towers === i.towers && s.models === i.models && s.citySite === i.citySite && s.enabled === i.enabled
 }
 
-/** The tools of a Massing step, in panel order: only that step's own (no "More tools", Ruijie 6 Nov). */
+/** The tools of a Massing step, in panel order: only that step's own (no "More tools" 6 Nov). */
 export function toolsForStep<T extends { id: string; steps?: StepId[] }>(tools: T[], step: StepId): T[] {
   return tools.filter((t) => (t.steps ?? TOOL_STEPS[t.id] ?? [DEFAULT_TOOL_STEP]).includes(step))
 }

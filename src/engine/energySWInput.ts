@@ -1,4 +1,4 @@
-// What the energy port (energySW.ts, Sinnie Choi's engine) is given from the Toolkit's model, and the evidence lines it
+// What the energy port (energySW.ts's engine) is given from the Toolkit's model, and the evidence lines it
 // returns. Every floor of the selected tower (plant floors too, as her unconditioned "mep" zone) goes into her frame as
 // the daylight port does (daylightSWInput.ts: plates turned to true north, the core at the tower centre); her finishMask
 // gives each floor's facade length by orientation and its area; the exposed top of each floor is what the floor above
@@ -11,11 +11,11 @@ import { floorLoops, noFloorsRule, plateOf, toHer, type GlazingChoice, type P } 
 import { DEFAULT_ENERGY, finishPlate, zoneGlazing, type EnergyFloor, type EnergyResult, type EnergySettings, type Prog, type UseKey, USES } from './energySW'
 
 export const SRC = {
-  engine: { label: 'Sun & Wind Studio, Sinnie Choi (energy.js, physics.js, study.js, core.js at c24addb, 16 Nov 2026): ISO 13790 simple hourly 5R1C model per program, after ETH Zurich’s RC_BuildingSimulator, ported with her method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
+  engine: { label: 'Sun & Wind Studio (energy.js, physics.js, study.js, core.js at c24addb, 16 Nov 2026): ISO 13790 simple hourly 5R1C model per program, after ETH Zurich’s RC_BuildingSimulator, ported with its method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
   climate: { label: 'CWEC2020 typical year, Vancouver Intl AP (WMO 718920), climate.onebuilding.org, hourly as Sun & Wind Studio loads it', url: 'https://climate.onebuilding.org/' },
   targets: { label: 'City of Vancouver rezoning targets as Sun & Wind Studio states them ("Zero Emissions Building Plan, approximate"): TEUI / TEDI / GHGI by program, weighted by floor area (the City’s policy text was not opened: unverified)' },
   iso13790: { label: 'ISO 13790 simple hourly method (5R1C) as Sun & Wind Studio implements it; the standard (since replaced by ISO 52016-1) was not opened: unverified' },
-  team: { label: 'Team mapping (Ruijie, 17 Nov 2026): Toolkit uses as her programs (residential → resi, civic and amenity → public, mechanical → her unconditioned plant zone); exposed tops from the plate above; her envelope and systems as presets; glazing from the facade node when on' },
+  team: { label: 'Team mapping (17 Nov 2026): Toolkit uses as her programs (residential → resi, civic and amenity → public, mechanical → her unconditioned plant zone); exposed tops from the plate above; her envelope and systems as presets; glazing from the facade node when on' },
 } satisfies Record<string, Source>
 
 /** Toolkit use → her program (team mapping; her "amenity" is an open, unconditioned sky garden, so the Toolkit's conditioned amenity reads as public). */

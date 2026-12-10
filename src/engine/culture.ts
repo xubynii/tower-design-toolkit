@@ -182,8 +182,8 @@ export function lintClaims(text: string, records: Record<Nation, NationRecord>, 
 /** The generic no-contact rule: shown until a person confirms names, clauses and dates in a browser (P07-M01). */
 export const CONTACT_RULE = 'Do not contact any juror, their firms, the organizer\'s advisors, the Commissioning Party or City staff about the entry. Ask questions only through the competition portal. Do not seek feedback on the entry from anyone on the jury, including in studio reviews.'
 
-/** Fixed non-endorsement line (P07-M01). Wording needs the instructor's agreement; kept off boards to protect anonymity. */
-export const NON_ENDORSEMENT = 'Tower Design Toolkit is a student study tool. It is not affiliated with, reviewed or endorsed by the competition organizer, the City of Vancouver, UBC, or the Musqueam, Squamish or Tsleil-Waututh Nations.'
+/** Fixed non-endorsement line (P07-M01). Kept off boards to protect anonymity. */
+export const NON_ENDORSEMENT = 'Tower Design Toolkit is a student study tool. It is not affiliated with, reviewed or endorsed by the competition organizer, the City of Vancouver or the Musqueam, Squamish or Tsleil-Waututh Nations.'
 
 export interface GateItem { id: string; label: string; ok: boolean }
 
@@ -194,7 +194,7 @@ export function exportGate(records: Record<Nation, NationRecord>, findings: Clai
     { id: 'evidence', label: 'Evidence, counterpart and reference complete for the declared status', ok: NATIONS.every((n) => recordIssues(records[n]).length === 0) },
     { id: 'claims', label: 'No wording above a declared status (claims lint)', ok: findings.every((f) => f.pass) },
     { id: 'contact', label: 'No-contact rule acknowledged', ok: contactAck },
-    { id: 'eligibility', label: 'Eligibility records: each author, the associate question, instructor confirmation', ok: eligibility.authors && eligibility.associate && eligibility.instructor },
+    { id: 'eligibility', label: 'Eligibility records: each author, the associate question, written confirmation', ok: eligibility.authors && eligibility.associate && eligibility.instructor },
   ]
 }
 

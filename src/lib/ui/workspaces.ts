@@ -1,4 +1,4 @@
-// Workspaces (Ruijie, 17 Nov: "like the presets for changing the page in Adobe Illustrator … Getting Started, Essential,
+// Workspaces (17 Nov: "like the presets for changing the page in Adobe Illustrator … Getting Started, Essential,
 // Classic and Manage Workspace … so users set the tools they want to keep while working and where the tools sit"). A
 // workspace is the arrangement of the interface, never the design: which parts show (the Interface drawer's registry,
 // lib/ui/registry.ts), whether each side panel is open and how wide, the tool rail (showing, which side) and the view

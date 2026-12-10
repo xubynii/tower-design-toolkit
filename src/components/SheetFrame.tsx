@@ -1,4 +1,4 @@
-// Any analysis drawing with its "Sheet" button (16 Nov, Sinnie: "for each analysis drawing, there should be a button
+// Any analysis drawing with its "Sheet" button (16 Nov: "for each analysis drawing, there should be a button
 // to add it to the presentation sheet"). Wraps a drawing (SVG or canvas) and adds the compact Add-to-sheet button at
 // its top right; the button sends the drawing(s) inside, as lib/sheetAdd places them on the boards.
 import { useRef, type ReactNode } from 'react'

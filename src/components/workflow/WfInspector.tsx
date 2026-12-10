@@ -71,7 +71,7 @@ function Overview() {
         </label>
         <p className="mt-1.5 text-meta text-muted">{nodes.filter((n) => n.type !== 'wfgroup').length} nodes · {edges.length} wires · {runnable.length} of {evals.length} checks runnable</p>
       </Block>
-      {/* How to build: the two moves stay in sight, the shortcuts fold behind them (Ruijie, 6 Nov: long texts behind a
+      {/* How to build: the two moves stay in sight, the shortcuts fold behind them (6 Nov: long texts behind a
           summary that says their point; components/Fold.tsx). */}
       <Block title="How to build" right={<Keyboard size={13} className="text-muted" aria-hidden />}>
         <p className="text-meta text-ink/80">Drag a tile onto the canvas (or press <Kbd>/</Kbd>), then wire an output dot to an input dot of the same colour.</p>

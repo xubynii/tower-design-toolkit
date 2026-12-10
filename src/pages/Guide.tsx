@@ -84,7 +84,7 @@ export default function Guide() {
                   <span><b>{s.label}</b> <span className="text-muted">({s.subtitle}, key <Key>{s.key}</Key>)</span>: {s.purpose}</span></li>
               ) })}
             </ol>
-            <p>On the Form step the tool rail has the drawing tools (after Sinnie Choi's Tower Workspace): Select <Key>S</Key>, Line <Key>N</Key>, Rectangle <Key>B</Key>, Circle <Key>I</Key>, Erase <Key>E</Key>, Move <Key>M</Key>, Copy <Key>C</Key>, Rotate <Key>R</Key>, Offset <Key>G</Key>, Push / pull <Key>U</Key>, Split <Key>X</Key>, Boolean <Key>J</Key>, Tape <Key>T</Key>; Edit length and Core have no key. Typed values commit on <Key>Enter</Key>; <Key>Esc</Key> ends the tool; <Key>Del</Key> deletes the selected mass; Alt suspends snapping, Shift locks 90°. Move and Rotate act on whatever is selected, a drawn mass or a parametric tower.</p>
+            <p>On the Form step the tool rail has the drawing tools (after the Tower Workspace): Select <Key>S</Key>, Line <Key>N</Key>, Rectangle <Key>B</Key>, Circle <Key>I</Key>, Erase <Key>E</Key>, Move <Key>M</Key>, Copy <Key>C</Key>, Rotate <Key>R</Key>, Offset <Key>G</Key>, Push / pull <Key>U</Key>, Split <Key>X</Key>, Boolean <Key>J</Key>, Tape <Key>T</Key>; Edit length and Core have no key. Typed values commit on <Key>Enter</Key>; <Key>Esc</Key> ends the tool; <Key>Del</Key> deletes the selected mass; Alt suspends snapping, Shift locks 90°. Move and Rotate act on whatever is selected, a drawn mass or a parametric tower.</p>
             <p>The top bar's <b>Model / Presentation</b> switch (key <Key>V</Key>) takes you from the design to the boards and back; within Model, the Workflow block's coloured line in the left panel moves between Site, Form, Program and Schematic (click a segment, or the arrows beside it). A stage changes how the model is drawn and which tools are offered; the checks keep running in every stage. In <b>Massing</b>, the <b>Design</b> tab sets height, footprint, podium and the program by floor band, and <b>Place on map</b> moves the tower. <b>Results &amp; evidence</b> shows every switched-on check; the <b>Trace</b> tab records how the results changed as you worked. <b>Presentation</b> locks the model, frames camera views and captures images for the boards.</p>
           </Section>
 
@@ -128,7 +128,7 @@ export default function Guide() {
             <div className="flex flex-wrap items-center gap-2"><span>Show lengths, heights and areas in</span><UnitSelect /><span className="text-muted">(also in the top bar; remembered in this browser)</span></div>
             <p><b>Metres</b> show the app as written. <b>Feet</b> are decimal feet (984.25 ft, not 984′ 3″), with areas in ft². <b>Millimetres</b> show lengths in mm and keep areas in m², as Canadian drawings do. On drawings the scale bar is in feet when feet are shown, otherwise in metres.</p>
             <p>Only what you see and type changes. Every calculation, the saved project, the decision trace and every export stay in metres, and a value shown in feet and typed back returns the same metres. Rates per area (such as $/m²), speeds (m/s), volumes (m³) and kilometres are left as written.</p>
-            <p className="text-meta text-muted">Conversion follows Ruijie Liu's Vista (explorer/units.js, github.com/RuijieLiu6/vancouver-tall-view-tool).</p>
+            <p className="text-meta text-muted">Conversion follows Vista (explorer/units.js, github.com/RuijieLiu6/vancouver-tall-view-tool).</p>
           </Section>
 
           <Section id="keys" title="Keyboard">

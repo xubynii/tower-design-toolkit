@@ -1,4 +1,4 @@
-// Runs the energy study (engine/energySW.ts, Sinnie Choi's engine) off the main thread: 8,760 hours per program zone, and,
+// Runs the energy study (engine/energySW.ts's engine) off the main thread: 8,760 hours per program zone, and,
 // for daylight dimming, the daylight port over every floor first (a few seconds for a tall tower). The hourly climate is
 // bundled here only (src/data/sunWindHourly.json); floors, plates and glazing arrive prepared (engine/energySWInput.ts).
 import hourly from '../data/sunWindHourly.json'

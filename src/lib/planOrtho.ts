@@ -1,11 +1,11 @@
-// 2D is a true plan (16 Nov, Sinnie: "2D should be perfectly 2d plan view"): a parallel (orthographic) projection
+// 2D is a true plan (16 Nov: "2D should be perfectly 2d plan view"): a parallel (orthographic) projection
 // straight down, so every building shows only its roof outline at its true position, whatever its height or how far it
 // is from the centre. The camera stays the scene's perspective camera, so orbit controls, flights and framing work as
 // before: just before each render its projection is replaced by the orthographic one that matches the perspective
 // scale at the target (half height = distance × tan(fov / 2)), so zoom and pan keep their feel. Picking follows: rays
 // from a plan camera are parallel (Raycaster.setFromCamera, patched once below for cameras flagged `planOrtho`).
 //
-// Axo (19 Nov, Sinnie: "is it a true axo view?") is a plan oblique: the camera looks straight down like the plan, so
+// Axo (19 Nov: "is it a true axo view?") is a plan oblique: the camera looks straight down like the plan, so
 // the plan keeps its true shape (turned to the chosen corner), and a shear in the projection lifts every point up the
 // screen by its height (`camera.userData.shear` = 1: verticals vertical, at true length, the 45° / 45° axonometric).
 // Depth stays the camera's z (height), which orders points along a slanted projector correctly: the viewer is above.

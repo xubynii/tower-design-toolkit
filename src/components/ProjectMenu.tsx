@@ -1,6 +1,6 @@
 // Project menu in the top bar: undo / redo, New, Open, Save as, and the autosave status. Projects live in this browser
 // (IndexedDB); files come and go through the transfer centre, opened by Import… and Export… here (Result B, 9 Nov; the
-// bar's own two buttons went on 17 Nov, Ruijie: "their functions are already incorporated into the project menu").
+// bar's own two buttons went on 17 Nov: "their functions are already incorporated into the project menu").
 import { ChevronDown, FileDown, FilePlus, FileUp, FolderOpen, HardDrive, Plug, Redo2, Save, Trash, Undo2 } from './icons'
 import { openSyncDialog } from './import/SyncModelDialog'
 import { useEffect, useRef, useState, type ReactNode } from 'react'

@@ -1,10 +1,10 @@
-// Case studies to start a massing from (13 Nov, Sinnie: the Massing tool starts with "start from scratch, import, or
+// Case studies to start a massing from (13 Nov: the Massing tool starts with "start from scratch, import, or
 // start through case study"; 17 Nov: "the tower case study should be accurate to what it looks like"). Each is a known
 // tower built as the toolkit's stacked blocks (engine/blocks.ts), so its form reads at a glance and every check, the
 // Scale tool, the block editor and the Typology sliders work on it: Trump's 45° twist, the Gherkin's bulge, Vancouver
 // House's plate growing out over the street, 432 Park's open mechanical floors, Aqua's wavy plates, the Leadenhall
 // wedge on its open base. Heights and storey counts were checked on 17 Nov 2026 against the CTBUH Skyscraper Center
-// (architectural height, floors above ground; Ruijie's check, merged from main): each checked row has its source and
+// (architectural height, floors above ground; the check, merged from main): each checked row has its source and
 // what changed, and its blocks reach the checked figures. Plate sizes, podiums, floor-to-floor and the profiles are team approximations read from drawings and
 // photographs, not survey data. Round and elliptical plans are drawn as rectangles of the same floor area.
 import type { Block, Flag, Tower, UseId } from '../engine/types'

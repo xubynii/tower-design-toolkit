@@ -1,4 +1,4 @@
-// Natural ventilation on a floor plate and over the tower, ported from Sinnie Choi's Sun & Wind Studio (study.js:
+// Natural ventilation on a floor plate and over the tower, ported from the Sun & Wind Studio (study.js:
 // planStudy's ventilation part, cpFace, siteWind, ventOpenings, ventFlow, ventStudy, ventFloorQuick, ventTowerQuick,
 // flowField, flowSeeds). Pure functions: the floors, façade zones, wind, climate and settings come in as arguments
 // instead of LAB.floors / SW.zones / SW.vent / LAB.S.impact.wind / periodInfo().

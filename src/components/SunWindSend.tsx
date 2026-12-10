@@ -1,9 +1,9 @@
-// "Send to Sun & Wind Studio" in the Export menu (Ruijie, 6 Nov 2026: "link the toolkit to sun & wind studio"): the
-// selected tower goes to Sinnie Choi's Sun & Wind Studio in one click, by window-to-window message (nothing uploaded).
+// "Send to Sun & Wind Studio" in the Export menu (6 Nov 2026: "link the toolkit to sun & wind studio"): the
+// selected tower goes to the Sun & Wind Studio in one click, by window-to-window message (nothing uploaded).
 // The Toolkit opens Sun & Wind Studio as ?from=toolkit; its receiver (toolkit.js, branch ruijie/tower-toolkit-link)
 // answers {type: 'sw-ready'}; the Toolkit posts {type: 'tdt-model', payload} to that origin only, and the receiver
-// answers {type: 'sw-imported', ok, summary}. A second click re-sends to the window already open. Until Sinnie merges the
-// branch her live page has no receiver, so after 15 s the menu says so and the JSON downloads (which her page already
+// answers {type: 'sw-imported', ok, summary}. A second click re-sends to the window already open. Until merges the
+// branch the live page has no receiver, so after 15 s the menu says so and the JSON downloads (which her page already
 // imports) are the way over. Payload: lib/interchange/sunWind.ts.
 import { useEffect } from 'react'
 import { create } from 'zustand'
@@ -98,7 +98,7 @@ export function sendToSunWind() {
   link.timer = setTimeout(() => {
     if (!link.waiting) return
     link.waiting = false
-    say('noanswer', `Sun & Wind Studio did not answer. The one-click receiver is on the branch ${SW_BRANCH} until Sinnie merges it into her live page. Until then, download the model below and choose it in Sun & Wind Studio's Model tab.`)
+    say('noanswer', `Sun & Wind Studio did not answer. The one-click receiver is on the branch ${SW_BRANCH} until it is merged into the live page. Until then, download the model below and choose it in Sun & Wind Studio's Model tab.`)
   }, WAIT_MS)
 }
 
@@ -141,12 +141,12 @@ export default function SunWindSend({ item }: { item: string }) {
       <div className="relative">
         <button role="menuitem" type="button" disabled={busy} onClick={sendToSunWind} className={`${item} pr-7`} data-testid="sunwind-send">
           {busy ? <Loader2 size={13} className="mt-0.5 animate-spin" /> : <Sun size={13} className="mt-0.5" />}
-          <span><b>Send to Sun &amp; Wind Studio</b><br /><span className="text-meta text-muted">Sinnie Choi's sun, shadow, wind, daylight and energy studies; opens in a new window{project === 'city' ? `, with the buildings within ${SW_CONTEXT_RADIUS} m` : ', on its competition block'}</span></span>
+          <span><b>Send to Sun &amp; Wind Studio</b><br /><span className="text-meta text-muted">the sun, shadow, wind, daylight and energy studies; opens in a new window{project === 'city' ? `, with the buildings within ${SW_CONTEXT_RADIUS} m` : ', on its competition block'}</span></span>
         </button>
         <span className="absolute right-1.5 top-1.5"><Help label="How the Sun & Wind Studio link works">
           <p>The selected tower goes over as one solid per storey with its program (Toolkit uses mapped to Sun &amp; Wind Studio's list, a team assumption); the other design towers go as context.{project === 'city' ? ` In Real Vancouver the buildings within ${SW_CONTEXT_RADIUS} m (heights by source, seated on flat ground) replace its competition site.` : ' Both tools share the competition block frame, so the tower lands where it is here.'}</p>
           <p className="mt-1">The model passes from this window to Sun &amp; Wind Studio's window in this browser; nothing is uploaded. Press again after a design change to update it.</p>
-          <p className="mt-1">One click needs the receiver on Sinnie's branch {SW_BRANCH} (not yet on her live page). The downloads work with her live page today.</p>
+          <p className="mt-1">One click needs the receiver on the branch {SW_BRANCH} (not yet on the live page). The downloads work with the live page today.</p>
         </Help></span>
       </div>
       {message && <p role="status" aria-live="polite" data-testid="sunwind-status" className={`px-2 pb-1 text-meta ${status === 'error' || status === 'noanswer' ? 'text-flag-false' : status === 'sent' ? 'text-ink' : 'text-muted'}`}>{message}</p>}
@@ -160,7 +160,7 @@ export default function SunWindSend({ item }: { item: string }) {
         <label className="mt-1 grid gap-0.5"><span>Sun &amp; Wind Studio page (a local copy of the branch for testing)</span>
           <input value={address} onChange={(e) => setAddress(e.target.value)} spellCheck={false} className="rounded border border-line bg-white px-1 py-0.5 font-mono text-meta text-ink" aria-label="Sun & Wind Studio address" />
         </label>
-        {address.trim() !== SW_URL && <button type="button" onClick={() => setAddress(SW_URL)} className="mt-0.5 text-accent hover:underline">Back to Sinnie's live page</button>}
+        {address.trim() !== SW_URL && <button type="button" onClick={() => setAddress(SW_URL)} className="mt-0.5 text-accent hover:underline">Back to the live page</button>}
       </details>
     </div>
   )

@@ -1,4 +1,4 @@
-// The design tools of the Tower Workspace, in the toolkit (Sinnie, 12 Nov: "properly import the design tools from the
+// The design tools of the Tower Workspace, in the toolkit (12 Nov: "properly import the design tools from the
 // tower design tool to design toolkit. exactly the same"). Same tools, order, keys, icons, hints and snapping settings as
 // the workspace's TOOLS / HINTS / S.sn / S.line; the pointer logic is components/draw/DrawTools.tsx.
 import { create } from 'zustand'
@@ -56,7 +56,7 @@ export const EMPTY_OVERLAY: Overlay = { lines: [], faces: [], dots: [] }
 export interface Snapping { gs: number; corner: boolean; mid: boolean; edge: boolean; align: boolean; dir: boolean; angle: number }
 interface DrawState {
   tool: ToolId
-  /** Select picks a whole mass (drag moves it) or one face (drag pushes / pulls it) (16 Nov, Sinnie). */
+  /** Select picks a whole mass (drag moves it) or one face (drag pushes / pulls it) (16 Nov). */
   selMode: 'mass' | 'face'
   line: { mode: 'free' | 'offset'; width: number; align: 'c' | 'i' | 'e' }
   bmode: 'union' | 'subtract' | 'intersect'

@@ -1,4 +1,4 @@
-// Scale in the selected tower's bar (16 Nov, Sinnie: "add a scale tool to this bar"): the plan grows or shrinks about
+// Scale in the selected tower's bar (16 Nov: "add a scale tool to this bar"): the plan grows or shrinks about
 // the tower's own centre by a factor, and the height is set on its own, so a tower can be made slimmer, wider or taller
 // without redrawing it. Parametric towers scale every stacked block (width, depth and its offset from the centre; heights
 // in proportion when the height changes); drawn masses scale their outline and holes about the centroid and keep whole

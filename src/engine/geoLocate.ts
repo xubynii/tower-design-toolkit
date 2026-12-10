@@ -1,5 +1,5 @@
-// Geographic location and site-boundary interchange (after Vista v34 georeference.js / georeference-ui.js, Ruijie
-// Liu). Typed coordinates in WGS84 longitude/latitude, UTM 10N or Web Mercator become a point in the Real Vancouver
+// Geographic location and site-boundary interchange (after Vista v34 georeference.js / georeference-ui.js)
+//. Typed coordinates in WGS84 longitude/latitude, UTM 10N or Web Mercator become a point in the Real Vancouver
 // frame; site boundaries go out and come in as GeoJSON with their coordinate provenance. Rules kept from Vista: the
 // CRS is never guessed, every input is range-checked, boundaries are XY only (no vertical value is ever inferred).
 // Frame difference from Vista: Tower Design Toolkit's frame IS EPSG:26910 (the City's numbers: NAD83(CSRS) lon/lat
@@ -130,7 +130,7 @@ export function siteToGeoJson(s: SiteExport): object {
       } },
       { type: 'Feature', geometry: { type: 'Point', coordinates: [Math.round(c[0] * 1e8) / 1e8, Math.round(c[1] * 1e8) / 1e8] }, properties: { role: 'Study site centroid', vertical_coordinate_in_geometry: false } },
     ],
-    towerDesignToolkit: { format: 'tower-design-toolkit-site@1', frame: 'EPSG:26910 (City numbers), local origin ' + s.origin.join(', '), after: 'Vista georeference-ui.js (Ruijie Liu)' },
+    towerDesignToolkit: { format: 'tower-design-toolkit-site@1', frame: 'EPSG:26910 (City numbers), local origin ' + s.origin.join(', '), after: 'Vista georeference-ui.js' },
     note: GEOJSON_NOTE,
   }
 }

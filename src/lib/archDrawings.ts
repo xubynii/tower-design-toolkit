@@ -1,4 +1,4 @@
-// The Architectural set's drawings (17 Nov 2026, Sinnie: "simple black and white clean architectural drawing style …
+// The Architectural set's drawings (17 Nov 2026: "simple black and white clean architectural drawing style …
 // with black poche walls for floor plans and section"). Canvas, true scale, from the same DrawData as the board
 // drawings (lib/boardDrawings.ts): context plan, site plan, floor plans and the roof plan with poché walls, columns and
 // an indicative core (stairs and lift shafts), sections along and across the tower with poché slabs and walls, an
@@ -242,7 +242,7 @@ function drawPlanKind(c: CanvasRenderingContext2D, k: number, f: Rect, spec: Dra
 // ------------------------------------------------------------------ project north
 /** The tallest tower: the one the plans and sections are about. */
 const mainOf = (d: DrawData) => d.towers.reduce((m, t) => (Math.max(...t.prisms.map((p) => p.z1)) > Math.max(...m.prisms.map((p) => p.z1)) ? t : m), d.towers[0])
-/** The drawing data turned to project north (17 Nov, Sinnie: "floor plans should be drawn as project north not true north"):
+/** The drawing data turned to project north (17 Nov: "floor plans should be drawn as project north not true north"):
  *  the main tower's long side runs across the sheet; `north` keeps pointing at true north for the arrow. */
 function turnData(d: DrawData): DrawData {
   const main = mainOf(d), a = axisOf(main).a, T = (p: Pt): Pt => [p[0] * a[0] + p[1] * a[1], -p[0] * a[1] + p[1] * a[0]]
@@ -484,7 +484,7 @@ function isoMass(c: CanvasRenderingContext2D, P: Iso, ring: Pt[], z0: number, z1
 }
 const inRing = (p: Pt, r: Pt[]) => { let s = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if (a[1] > p[1] !== b[1] > p[1] && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) s = !s } return s }
 
-// The presentation axonometric (17 Nov 2026, Sinnie; second pass the same day after a reference image: "axo view should
+// The presentation axonometric (17 Nov 2026; second pass the same day after a reference image: "axo view should
 // look like this in present mode"): a grey city at its real height with cast shadows, streets mid grey, the City lots
 // pale, the site stippled, street trees as white crowns, and the design in charcoal so it reads first. Line weights
 // follow the house drawing standard (arch-drawing-standards): thin grey edges on the city, medium ink edges and a heavy

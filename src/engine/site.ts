@@ -1,4 +1,4 @@
-// The Real Vancouver study site (after Vista v34, Ruijie Liu: site-geometry.js, import-parcels.js). Pure geometry in
+// The Real Vancouver study site (after Vista v34: site-geometry.js, import-parcels.js). Pure geometry in
 // the local frame (EPSG:26910 minus the City origin, metres): a site boundary that is a valid simple polygon, its
 // metrics, a site made from existing City footprints, and the City parcels under it, joined only where that is exact.
 // A drawn site or one taken from buildings is a study boundary, not a legal parcel; parcels are a dated City snapshot.

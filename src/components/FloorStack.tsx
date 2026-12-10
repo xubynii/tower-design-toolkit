@@ -1,4 +1,4 @@
-// Floors and programme (Sinnie, 13 Nov, with a picture of the stack she wanted): the picked tower as a section of
+// Floors and programme (13 Nov, with a picture of the stack she wanted): the picked tower as a section of
 // floors, L1 at the bottom, the core down the middle, each run of one use named at its side with its levels, floor
 // count and area. A click picks a floor (Shift: a range, Ctrl / Cmd: add or remove), as in the model; From / to picks
 // by number; the programme picker gives the picked floors their use (Tower.floorUses, lib/floorPick.ts).

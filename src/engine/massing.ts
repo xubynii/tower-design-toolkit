@@ -8,7 +8,7 @@ export { bandCounts, bandF2f, blockSpans, blocksOf, fitBlocks, legacyBlocks, pod
 
 export const PODIUM_F2F = 4.5
 
-// --- Stacked blocks (after Vista's proposal parts, Ruijie Liu) ------------------------------------------------------
+// --- Stacked blocks (after Vista's proposal parts) ------------------------------------------------------
 // A parametric tower is a stack of rectangular blocks, bottom-up. Each block has its own height, width, depth, plan
 // offset and rotation relative to the tower; the leading run of podium blocks is the podium. Old towers without
 // `blocks` read as two blocks (podium and tower), so every saved project keeps its floors exactly.
@@ -140,7 +140,7 @@ export function floorRing(t: Tower, f: Pick<Floor, 'z0' | 'z1'>): [number, numbe
 export function towerFloors(t: Tower): Floor[] {
   // Imported massing: floors come from slicing the model (engine/imported.ts).
   const floors = t.imported ? importedFloors(t) : parametricFloors(t)
-  // Floors given a use one by one in Program (Sinnie, 13 Nov: "select floors and adjust the programming type").
+  // Floors given a use one by one in Program (13 Nov: "select floors and adjust the programming type").
   const own = t.floorUses
   if (!own) return floors
   return floors.map((f) => { const u = own[f.level]; return u && !f.skyLobby && u !== f.use ? { ...f, use: u } : f })

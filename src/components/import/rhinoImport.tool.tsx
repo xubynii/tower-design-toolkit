@@ -8,12 +8,12 @@ import type { DesignTool } from '../tools/registry'
 
 export default {
   id: 'rhino-import',
-  // One Import for every platform (Ruijie, 6 Nov: merge import and upload): Rhino, Revit, Archicad, AutoCAD, SketchUp,
+  // One Import for every platform (6 Nov: merge import and upload): Rhino, Revit, Archicad, AutoCAD, SketchUp,
   // or any model file, each with its upload and its live link (components/import/RhinoImportPanel.tsx).
   label: 'Import a model',
   short: 'Import',
   icon: TOOL_ICONS['rhino-import'],
-  // Site step only: a Rhino model starts the design; past Site the panel keeps to the step's own tools (Ruijie, 6 Nov).
+  // Site step only: a Rhino model starts the design; past Site the panel keeps to the step's own tools (6 Nov).
   stages: ['basic'],
   order: 15,
   hint: 'From Rhino, Revit, Archicad, AutoCAD, SketchUp or a model file: upload it or link it live',

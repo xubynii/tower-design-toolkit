@@ -1,4 +1,4 @@
-// The Site step's actions on the map (Ruijie, 3 Nov: "if they click on the map they could choose to build the massing
+// The Site step's actions on the map (3 Nov: "if they click on the map they could choose to build the massing
 // there or they could replace the existing building or they could select multiple building to replace, and they could
 // draw select property line boxes to combine … combine property line … will change the context as well").
 //

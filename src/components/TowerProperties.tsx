@@ -1,4 +1,4 @@
-// The right panel's Properties tab while "Tower position" is open (lib/towerPosition.ts; Ruijie, 6 Nov: "on right side
+// The right panel's Properties tab while "Tower position" is open (lib/towerPosition.ts; , 6 Nov: "on right side
 // of the screen you have a property tab which shows the location information and you could enter the exact number
 // from there"). The selected tower's position as numbers to type (each one applies at once, one undo step), where that
 // is (map coordinates, the lot, the site), and the checks there. Icons with a word, the long text behind "?".

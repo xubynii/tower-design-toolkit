@@ -33,7 +33,7 @@ export interface SolarJobInput {
   /** Half width of the map around its centre (m). */
   half?: number
   /**
-   * The map's area set by the user (Ruijie, 4 Nov: "add a function to modify the boundary"), [x0, y0, x1, y1] in the
+   * The map's area set by the user (4 Nov: "add a function to modify the boundary"), [x0, y0, x1, y1] in the
    * project's frame; absent, the map is the automatic square of `half` around the tower. Cells grow above 5 m only
    * when the area would need more than MAX_MAP_CELLS of them.
    */

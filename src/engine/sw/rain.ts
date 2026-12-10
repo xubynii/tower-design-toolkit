@@ -1,4 +1,4 @@
-// Wind-driven rain, ported from Sinnie Choi's Sun & Wind Studio (rain.js, climate.js / weather.json, study.js
+// Wind-driven rain, ported from the Sun & Wind Studio (rain.js, climate.js / weather.json, study.js
 // exposurePass) so it computes only from its inputs instead of LAB.S, LAB.floors and LAB.CLIMATE:
 //   - the hourly rain by wind sector (rain.js rainBySector / rainFrom),
 //   - the ISO 15927-3 airfield driving-rain index per façade orientation, 2/9 · Σ v · r^(8/9) · cos θ over 10° bins

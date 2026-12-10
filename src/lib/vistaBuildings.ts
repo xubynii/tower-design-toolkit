@@ -1,4 +1,4 @@
-// Real Vancouver's default buildings: Vista's unified city model (Ruijie Liu, vancouver-tall-view-tool @ 917b28e), built
+// Real Vancouver's default buildings: Vista's unified city model (vancouver-tall-view-tool @ 917b28e), built
 // into public/data/vista_buildings.{bin,json} by tools/build_vista_buildings.py. Every building is an OpenStreetMap
 // extrusion, (c) OpenStreetMap contributors, ODbL. Heights are Vista's, above each building's own base, and unverified;
 // the app seats every building on its own ground (City LiDAR 2022 1 m, else MRDEM; CGVD28) and never uses Vista's Z.
@@ -11,7 +11,7 @@ export const VISTA_LAYER = 'vista_buildings'
 export const VISTA_SOURCES = ['OSM height tag', 'OSM floor count', 'estimate per building type'] as const
 export const VISTA_ATTRIBUTION = 'Buildings © OpenStreetMap contributors (ODbL), via Vista'
 /**
- * The asset of the buildings the Toolkit added beyond Vista’s model (Ruijie, 4 Nov 2026: "fill in the box"): current
+ * The asset of the buildings the Toolkit added beyond Vista’s model (4 Nov 2026: "fill in the box"): current
  * OpenStreetMap over the rest of the model base, with Vista's height rules (tools/fetch_osm_buildings.py).
  */
 export const FILL_ASSET = 'osm_fill'
@@ -80,7 +80,7 @@ export async function loadVistaBuildings(manifest: Manifest, read: (file: string
  * (LiDAR 2022, then City 2009), with Vista's height only where neither does.
  */
 export type HeightMode = 'vista' | 'measured-first'
-/** Ruijie's choice (3 Nov): Vista's model with each building at its best height, measured first. */
+/** the choice (3 Nov): Vista's model with each building at its best height, measured first. */
 export const HEIGHT_MODE: HeightMode = 'measured-first'
 
 export type HeightBasis = 'lidar2022' | 'city2009' | 'osm-tag' | 'osm-levels' | 'type-estimate'

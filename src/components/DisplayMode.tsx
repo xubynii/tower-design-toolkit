@@ -211,7 +211,7 @@ function WindComfortKey() {
         </div>
       )}
       {!out && <span className="text-meta text-muted">{status === 'running' ? 'Wind comfort: solving the flow…' : status === 'error' ? 'Wind comfort could not run: see its results.' : 'Wind comfort: waiting for the first run.'}</span>}
-      <span className="text-meta text-muted">Sun &amp; Wind Studio engine (Sinnie Choi), 2-D flow on 4 m cells: where the massing accelerates or shelters the wind, not absolute values.</span>
+      <span className="text-meta text-muted">Sun &amp; Wind Studio engine, 2-D flow on 4 m cells: where the massing accelerates or shelters the wind, not absolute values.</span>
     </figure>
   )
 }

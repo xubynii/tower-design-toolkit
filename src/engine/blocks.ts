@@ -1,4 +1,4 @@
-// Stacked-block geometry without dependencies (after Vista's proposal parts, Ruijie Liu), so the solar worker can use
+// Stacked-block geometry without dependencies (after Vista's proposal parts), so the solar worker can use
 // it without the import pipeline. engine/massing.ts re-exports all of it.
 import type { Block, Tower } from './types'
 

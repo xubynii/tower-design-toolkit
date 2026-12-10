@@ -1,5 +1,5 @@
 // Exact check of the proposal's own triangles against every protected view's estimated lower surface (after Vista's
-// view-envelope.js, Ruijie Liu). The surfaces are the View-cone height check's estimates (Z = Lv + k·D, CONE_PARAMS);
+// view-envelope.js). The surfaces are the View-cone height check's estimates (Z = Lv + k·D, CONE_PARAMS);
 // nothing new is estimated here. For each triangle and cone, clearance = limit − z is linear over the part of the
 // triangle inside the wedge, so its minimum is at a vertex of that part: the triangle's own vertices, and where its
 // edges cross the wedge's sides. Vertical faces are covered by their edges. Exact, not sampled.
@@ -184,7 +184,7 @@ export function envelopeJson(origin: P2, result?: EnvelopeResult): string {
   const round = (v: number, d = 3) => Math.round(v * 10 ** d) / 10 ** d
   const doc = {
     format: ENVELOPE_FORMAT,
-    note: 'Estimated lower surfaces of the City protected views (Z = Lv + k·D along the cone axis), not City limits; the City View Cone Assessment governs. After Vista view-envelope.js (Ruijie Liu).',
+    note: 'Estimated lower surfaces of the City protected views (Z = Lv + k·D along the cone axis), not City limits; the City View Cone Assessment governs. After Vista view-envelope.js.',
     frame: { horizontal: 'EPSG:26910 (NAD83 UTM 10N, the City numbers)', vertical: 'CGVD28 (geodetic metres)', localOrigin: origin },
     cones: CONES.map((c) => {
       const p = CONE_PARAMS[c.id]
@@ -208,7 +208,7 @@ export function envelopeJson(origin: P2, result?: EnvelopeResult): string {
 /** OBJ (Y up like the app's model export: x, z, −y), local metres from `origin`, one object per estimated cone. */
 export function envelopeObj(origin: P2): string {
   const lines = ['# Tower Design Toolkit: estimated lower surfaces of the protected views (not City limits; the City View Cone Assessment governs)',
-    `# x = E - ${origin[0]}, y (up) = CGVD28 height, z = -(N - ${origin[1]}); EPSG:26910 metres. After Vista view-envelope.js (Ruijie Liu).`]
+    `# x = E - ${origin[0]}, y (up) = CGVD28 height, z = -(N - ${origin[1]}); EPSG:26910 metres. After Vista view-envelope.js.`]
   let base = 1
   for (const s of constraintSurfaces()) {
     lines.push(`o cone_${s.cone.id.replace(/[^A-Za-z0-9]/g, '_')}`, `# ${s.cone.name}: k ${s.param.k}, ${s.param.flag}; ${s.param.source}`)

@@ -1,4 +1,4 @@
-// Hooks for the Vista height model (after Vista v37, Ruijie Liu): the policy and cone surfaces once the city terrain
+// Hooks for the Vista height model (after Vista v37): the policy and cone surfaces once the city terrain
 // is in, and the selected tower's site answer (zoning reference, cone limits, Vista's stacked-block suggestion).
 import { useMemo } from 'react'
 import { stackSuggestion, surfacesOver, type StackSuggestion, type SurfaceHit } from '../engine/heightModel'

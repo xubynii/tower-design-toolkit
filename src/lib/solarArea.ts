@@ -1,4 +1,4 @@
-// The sun-hours map's area as the user edits it (Ruijie, 4 Nov: placing a building makes a simulation area; "add a
+// The sun-hours map's area as the user edits it (4 Nov: placing a building makes a simulation area; "add a
 // function to modify the boundary"): a north-up rectangle [x0, y0, x1, y1] in the project's frame, resized by its
 // corners and sides or moved by its middle (components/SolarArea.tsx). The solar run (engine/solarJob.ts) takes it.
 import type { MapBounds } from '../engine/solarJob'

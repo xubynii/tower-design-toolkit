@@ -1,4 +1,4 @@
-// Imagine Vancouver on the model (after Vista v37, Ruijie Liu): the scenario roof of every building whose height
+// Imagine Vancouver on the model (after Vista v37): the scenario roof of every building whose height
 // changes, drawn as a cap over its footprint. Higher: green caps above the roofs. Lower: caps seen through the
 // buildings (x-ray), coloured by what cuts them (zoning amber, City-sourced estimate blue, study surface violet).
 // Clicking a cap selects the building in the Results panel. Inside CityScene's z-up group (local metres).

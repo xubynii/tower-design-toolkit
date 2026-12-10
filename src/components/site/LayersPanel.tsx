@@ -1,4 +1,4 @@
-// The masses as layers (16 Nov, Sinnie: "transform this as a layer panel, similar to illustrator where you can turn on
+// The masses as layers (16 Nov: "transform this as a layer panel, similar to illustrator where you can turn on
 // off layers or delete them, each mass should have sublayers, which are the floors (users can assign programming
 // type)"). Each mass is a layer: the arrow opens its floors, the eye hides or shows it in the view (lib/hiddenTowers:
 // hiding never changes a result), double-click renames, the bin deletes it (Undo brings it back). Its sublayers are the

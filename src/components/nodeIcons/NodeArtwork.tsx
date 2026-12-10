@@ -1,4 +1,4 @@
-// A node's artwork, whatever made it (Ruijie, 7 Nov: "The uploaded or generated asset should contain the icon artwork
+// A node's artwork, whatever made it (7 Nov: "The uploaded or generated asset should contain the icon artwork
 // only. The platform must consistently render the surrounding tile … connection points … states … names and tooltips"):
 // a built node's illustration (icons/nodeArt.tsx); a user-created node's icon from the icon store (generated in the
 // style pack, or an uploaded image); else the approved fallback illustration. Only the artwork: the tile, states,

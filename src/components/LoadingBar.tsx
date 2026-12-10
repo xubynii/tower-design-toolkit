@@ -1,4 +1,4 @@
-// The map's loading bar (Ruijie, 7 Nov): while the Real Vancouver map is still downloading its data, a slim bar over the
+// The map's loading bar (7 Nov): while the Real Vancouver map is still downloading its data, a slim bar over the
 // top of the view says so and shows how much has arrived, with the part being loaded in words. It appears only while
 // something loads and fades out at 100%. Shares come from lib/loadProgress.ts (real bytes where the size is known).
 import { useEffect, useState } from 'react'

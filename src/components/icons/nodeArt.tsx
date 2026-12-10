@@ -1,4 +1,4 @@
-// Illustrated icons for the design nodes (Ruijie, 7 Nov: "custom illustrated icons for the design nodes … distinctive,
+// Illustrated icons for the design nodes (7 Nov: "custom illustrated icons for the design nodes … distinctive,
 // architectural, and carefully made, with simple filled forms, coordinated colors, and subtle depth … one family. Keep
 // the viewing angle, lighting, visual weight, detail level, and internal spacing consistent. Each icon should represent
 // the architectural task it performs").

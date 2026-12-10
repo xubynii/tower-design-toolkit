@@ -18,7 +18,7 @@ const readFile = (f: File) => new Promise<string>((res, rej) => { const r = new 
 /** Renders already being filed, so a poll that lands twice imports once. */
 const importing = new Set<string>()
 
-// Dark, like the Sheet, Style and Export tabs beside it (19 Nov, Sinnie: "update render tab to match style of other tabs").
+// Dark, like the Sheet, Style and Export tabs beside it (19 Nov: "update render tab to match style of other tabs").
 const btnCls = 'flex w-full items-center justify-center gap-1.5 rounded-lg bg-sky-600 py-2 text-xs font-medium text-white hover:bg-sky-500 disabled:opacity-50'
 const ghostCls = 'flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 text-meta text-slate-200 hover:border-sky-400'
 function Step({ title, children }: { n?: number; title: string; children: React.ReactNode }) {
@@ -54,7 +54,7 @@ export default function RenderTab() {
   const { project, shots } = useStore(useShallow((s) => ({ project: s.project, shots: s.shots })))
   const { style, notes, jobs, results, set, updateResult } = useRenderStore()
   const [helper, setHelper] = useState<HelperStatus | null>(null)
-  // 18 Nov (Sinnie: "select captured view from model mode and prompting to render, remove 3d view in presentation
+  // 18 Nov ("select captured view from model mode and prompting to render, remove 3d view in presentation
   // mode"): the source is always a view captured in Model mode; the latest one is picked until you choose another.
   const [picked, setSource] = useState<string | null>(null)
   const [asking, setAsking] = useState(false)
@@ -215,7 +215,7 @@ export default function RenderTab() {
                 </li>
               ))}
             </ol>
-            <p className="mt-1 text-meta text-slate-400">Run them in a terminal in the ARCH540 AI Studio folder. The script asks before it uses your plan.</p>
+            <p className="mt-1 text-meta text-slate-400">Run them in a terminal in the AI Studio folder. The script asks before it uses your plan.</p>
           </>
         )}
         {running && (

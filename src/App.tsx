@@ -78,9 +78,9 @@ export default function App() {
       if ((e.key === '[' || e.key === ']') && !e.ctrlKey && !e.metaKey && !e.altKey) { togglePanel(e.key === '[' ? 'left' : 'right'); return }
       // P is Push / pull now (the design tools, components/draw/DrawTools.tsx); Place a tower is A.
       void s
-      // H hides and shows the design tool rail beside the model (TowerRail.tsx; Ruijie's key, 17 Nov).
+      // H hides and shows the design tool rail beside the model (TowerRail.tsx; the key, 17 Nov).
       if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey && route === 'guided') { toggleToolRail(); return }
-      // V: Model / Presentation, the top bar's page switch (PageToggle.tsx; Ruijie's key, 17 Nov).
+      // V: Model / Presentation, the top bar's page switch (PageToggle.tsx; the key, 17 Nov).
       if ((e.key === 'v' || e.key === 'V') && !e.ctrlKey && !e.metaKey && !e.altKey) { const b = useBoardStore.getState(); b.setOpen(!b.open); return }
       // 1-5 move along the phase row (Site, Form, Program, Schematic, Present), like clicking it.
       const k = ['1', '2', '3', '4', '5'].indexOf(e.key)
@@ -127,12 +127,12 @@ export default function App() {
               <Suspense fallback={<Loading what="node canvas" />}><NodeCanvas /></Suspense>
             </div>
           )}
-          {/* The workflow editor takes the centre view when asked for (Ruijie, 9 Nov: "the central viewport will turn into
+          {/* The workflow editor takes the centre view when asked for (9 Nov: "the central viewport will turn into
               the workflow edit"); the phase panel and the results stay beside it and follow every change. Confirm returns. */}
           <WorkflowOverview />
         </main>
         {/* Right: the analysis results (and Present's own tabs). */}
-        {/* The design tool rail stands on its own beside the right panel (13 Nov, Sinnie: "should be on the side"). */}
+        {/* The design tool rail stands on its own beside the right panel (13 Nov: "should be on the side"). */}
         {!present && (view === '3d' || view === 'split') && !railHidden && !analysisFull && <TowerRail />}
         {panels.right ? <><PanelResizer side="right" /><RightPanel /></> : <PanelRail side="right" label={present ? 'Present and results' : 'Results'} />}
         </>)}

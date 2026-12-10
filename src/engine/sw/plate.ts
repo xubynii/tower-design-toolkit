@@ -1,5 +1,5 @@
 // Floor plates and the façade model the interior studies share (daylight, sun exposure, ventilation, glazing, indoor
-// temperature), ported from Sinnie Choi's Sun & Wind Studio (study.js: STRATS, DEFAULT_ZONES, zoneFor, band, edgesOf,
+// temperature), ported from the Sun & Wind Studio (study.js: STRATS, DEFAULT_ZONES, zoneFor, band, edgesOf,
 // cardinalOf, stratParts, devT, zoneAvgT, obstructionAngles; physics.js faceOffset). Each floor is rasterised on a grid in
 // the tower's own axes, as the Studio's floor mask is, so a ray walked across the plate leaves through a façade whose
 // compass face (N, E, S, W) is found the Studio's way (cardinalOf with the floor's rotation).
@@ -98,7 +98,7 @@ export function cardinalOf(nx: number, ny: number, rot: number): Face {
   const deg = (((a * 180) / Math.PI) % 360 + 360) % 360
   // A face exactly on a diagonal (the competition site's true north is 45° off the grid) takes the name its project-grid
   // direction has, the same side faceOffset() measures from: so the right face in project north is East and its sun
-  // azimuth is right (17 Nov, Sinnie: the façade "is not applying on the right face"; the tie used to fall the other way).
+  // azimuth is right (17 Nov: the façade "is not applying on the right face"; the tie used to fall the other way).
   const e = 1e-6
   return deg <= 45 + e || deg > 315 + e ? 'E' : deg <= 135 + e ? 'N' : deg <= 225 + e ? 'W' : 'S'
 }

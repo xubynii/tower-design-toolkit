@@ -1,4 +1,4 @@
-// What each built analysis node needs to run, for the workflow assistant's "Explain" (Ruijie, 7 Nov: "explain why a node
+// What each built analysis node needs to run, for the workflow assistant's "Explain" (7 Nov: "explain why a node
 // is included and what information it requires"). `reads`: what it takes from the shared tower model and the site, with
 // nothing to enter; `asks`: what a person enters or chooses for it (the node's own panel unless said). Written from each
 // engine's inputs (src/engine) and the registry's limits; when a node gains an input, add it here (nodeNeeds.test.ts

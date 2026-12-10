@@ -21,7 +21,7 @@ What it serves (this computer only, http://127.0.0.1:8798, or the next free port
   GET /tdt/rev        -> {"rev", "doc", "objects", "units", "port", "version", "instant", "pending", "settings"}
   GET /tdt/model.3dm  -> the latest copy, with render meshes (header X-TDT-Rev)
 Only the Toolkit's own pages may read it (its GitHub Pages site and copies on localhost). Nothing leaves your computer.
-Written for Rhino 8 (CPython 3) and Rhino 7 (IronPython 2.7). Tower Design Toolkit, Ruijie Liu and Sinnie Choi, 2026.
+Written for Rhino 8 (CPython 3) and Rhino 7 (IronPython 2.7). Tower Design Toolkit and , 2026.
 """
 from __future__ import print_function
 

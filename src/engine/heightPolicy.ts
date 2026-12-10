@@ -1,5 +1,4 @@
-// Zoning height references at any point or footprint, after Vista v37 explorer/height-policy.js (Ruijie Liu,
-// github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e). Data: Vista's generated/height_policy.json, copied
+// Zoning height references at any point or footprint, after Vista v37 explorer/height-policy.js (// github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e). Data: Vista's generated/height_policy.json, copied
 // unchanged to public/data/vista/ (1,621 City zoning polygons, 964 rules; City of Vancouver zoning districts and
 // property parcels, OGL-Vancouver, retrieved 2026-10-27). Each rule is a basic district-schedule height that Vista
 // transcribed with its by-law URL and section; Tower Design Toolkit has not opened those by-laws, so every number is
@@ -62,7 +61,7 @@ export const POLICY_FILE = {
   path: 'data/vista/height_policy.json',
   bytes: 1636010,
   sha256: '85f7ddf730524f3df1b7f5a3fafbe24e8f3e938dc5b76aa735d410a4ebccd7fa',
-  vista: 'Vista v37 (Ruijie Liu), github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e, generated/height_policy.json',
+  vista: 'Vista v37, github.com/RuijieLiu6/vancouver-tall-view-tool @ 917b28e, generated/height_policy.json',
   url: 'https://github.com/RuijieLiu6/vancouver-tall-view-tool',
 } as const
 

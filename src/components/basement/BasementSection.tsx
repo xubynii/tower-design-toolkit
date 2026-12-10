@@ -1,4 +1,4 @@
-// A basement as a small section (Ruijie, 6 Nov: information as graphics, not sentences): the ground line, the tower's
+// A basement as a small section (6 Nov: information as graphics, not sentences): the ground line, the tower's
 // foot above it, the levels dug below (B1 at the top) with the depth dimension, the thick ground they sit in, and the
 // ramp's run at its slope. To scale vertically; widths are schematic. Used by the Basement tool and the import guide.
 import { RAMP_SLOPE, type BasementSummary } from '../../engine/basement'

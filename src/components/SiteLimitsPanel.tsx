@@ -1,4 +1,4 @@
-// Site limits: tower separation and floor plate (engine/siteLimits.ts), the two tabs Sinnie added to the height limits
+// Site limits: tower separation and floor plate (engine/siteLimits.ts), the two tabs added to the height limits
 // (17 Nov 2026). Separation draws the towers above 21.4 m with the 24.4 m clearance around them, the buildings over
 // 21.4 m nearby, and the shortest distance; floor plate shows each tower's plate and width against the limits.
 import { useMemo } from 'react'

@@ -1,5 +1,5 @@
 // In-canvas part of the study site (Real Vancouver, inside CityScene via VistaRig; x east, y north, z up, CGVD28).
-// After Vista v34 step 1 (Ruijie Liu): draw a site boundary on the plan, or click existing City buildings to take
+// After Vista v34 step 1: draw a site boundary on the plan, or click existing City buildings to take
 // their footprints as the site; shows the boundary, the parcels under it, the buildings it replaces (demolished
 // unless kept) and the address or coordinate marker. Clicks are taken only while a site tool is on, so tower
 // placing and the tower gizmo keep their clicks otherwise.
@@ -146,7 +146,7 @@ function SiteLayer({ data }: { data: CityData }) {
     const next = site.replaced.filter((id) => keep.has(id) || !idx.some((i) => data.footprints[i].id === id))
     if (next.length !== site.replaced.length) useStore.getState().set({ citySite: { ...site, replaced: next } })
   }, [site, data])
-  // A site just chosen comes clear (13 Nov, Sinnie: "after selecting a site, i dont want it to generate a mass, can it
+  // A site just chosen comes clear (13 Nov: "after selecting a site, i dont want it to generate a mass, can it
   // clear the site for me"): the buildings standing on it are shown as demolished, once per site in this session, so
   // one brought back by hand stays. "Keep the replaced buildings standing" still shows them all.
   useEffect(() => {
@@ -160,7 +160,7 @@ function SiteLayer({ data }: { data: CityData }) {
   }, [site, data])
   const preview = useMemo(() => (s.tool === 'pick' && s.picked.length ? siteFromFootprints(s.picked.map((i) => data.footprints[i])) : null), [s.tool, s.picked, data])
   const ringOk = !!site && !validateRing(site.ring)
-  // Massing (the Form step): no name on the lot (16 Nov, Sinnie: "when im in massing, i dont want to be able to see the text").
+  // Massing (the Form step): no name on the lot (16 Nov: "when im in massing, i dont want to be able to see the text").
   const massing = useStep((st) => st.step) === 'volume'
   const centre = ringOk ? ringMetrics(site!.ring).centre : null
   const L = (pts: [number, number, number][], color: string, width: number, dashed = false) => (

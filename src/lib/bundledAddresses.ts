@@ -1,4 +1,4 @@
-// Address search without the network (Sinnie, 12 Nov: "the search bar is not working"). The published app cannot reach
+// Address search without the network (12 Nov: "the search bar is not working"). The published app cannot reach
 // the City open-data portal or the BC Address Geocoder (the page may not fetch outside its own files), so the search now
 // reads what the app already ships: every City lot's civic address from the parcel layer (parcels.json, City of
 // Vancouver open data, OGL-Vancouver) placed at the lot's centre, and the 22 local areas (local_areas.json). The online

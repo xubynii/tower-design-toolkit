@@ -1,4 +1,4 @@
-// Place the model on the site, then confirm (Ruijie, 6 Nov: "once you click link rhino, instruct the user to posit the
+// Place the model on the site, then confirm (6 Nov: "once you click link rhino, instruct the user to posit the
 // building on the specific location and confirm site"; and "once the model is brought into the tool figure out a way to
 // define the basement level with the users"). After an upload or the first Rhino copy, a short guide in the Rhino import
 // tool (components/import/PlaceModelGuide.tsx) walks through: the site, where the building stands (click the ground,

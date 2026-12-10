@@ -1,4 +1,4 @@
-// Touch screens (an iPad; 9 Dec 2026, Sinnie: "I want the iPad version of my tool"). An iPad has no keyboard and no
+// Touch screens (an iPad; 9 Dec 2026: "I want the iPad version of my tool"). An iPad has no keyboard and no
 // hover unless one is attached, so what the toolkit asks of a keyboard (Enter to finish a line, Esc to cancel, Delete,
 // a typed length) gets on-screen buttons while the last press was a finger or the Pencil (components/draw/TouchToolBar).
 // With a trackpad or mouse the desktop behaviour stays. <html data-input="touch|mouse"> lets CSS follow the same switch.

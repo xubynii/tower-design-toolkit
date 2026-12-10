@@ -214,7 +214,7 @@ export interface Tower {
   /** Schematic: interior layout (unit mix, hotel keys, activities). When set, lifts, egress and economics use its counts (engine/interior.ts). */
   interior?: InteriorInput
   /**
-   * Stacked blocks, bottom-up (after Vista's proposal parts, Ruijie Liu). When present they are the massing; height,
+   * Stacked blocks, bottom-up (after Vista's proposal parts). When present they are the massing; height,
    * width, depth and the podium fields are then derived from them (engine/massing.ts `withBlocks`). Absent on old saves:
    * the tower then reads as two blocks, podium and tower.
    */

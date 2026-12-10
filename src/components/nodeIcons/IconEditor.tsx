@@ -1,4 +1,4 @@
-// A user-created node's icon (Ruijie, 7 Nov: "In the node editor, show an icon preview with two actions: Generate and
+// A user-created node's icon (7 Nov: "In the node editor, show an icon preview with two actions: Generate and
 // Upload … Keep detailed guidance behind an information control … If an icon is missing or generation fails, use an
 // approved fallback illustration. A missing custom icon should not prevent someone from saving a node"). The preview is
 // the real tile at the sizes it is shown, beside three of the toolkit's own icons. Generate proposes a concept from the

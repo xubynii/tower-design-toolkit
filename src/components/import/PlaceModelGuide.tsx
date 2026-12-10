@@ -1,5 +1,4 @@
-// After an upload or the first copy from Rhino: put the building on the site, give it its basement, confirm (Ruijie,
-// 6 Nov: "once you click link rhino, instruct the user to posit the building on the specific location and confirm site";
+// After an upload or the first copy from Rhino: put the building on the site, give it its basement, confirm (// 6 Nov: "once you click link rhino, instruct the user to posit the building on the specific location and confirm site";
 // "once the model is brought into the tool figure out a way to define the basement level with the users"). Lives in the
 // Rhino import tool, on both projects: the competition block there, the study site in Real Vancouver. The steps drive
 // the toolkit's own placing (click the ground, Confirm in the toolbar), Move / Turn handles and lot alignment

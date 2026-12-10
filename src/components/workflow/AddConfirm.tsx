@@ -1,4 +1,4 @@
-// Adding a tool to the workflow asks first (Ruijie, 8 Nov: "I know it's going to be a little chaotic, so make sure to add
+// Adding a tool to the workflow asks first (8 Nov: "I know it's going to be a little chaotic, so make sure to add
 // on a confirmation if the user wanted to add a node to their current workflow"). One card everywhere a tool is added
 // (the bottom strip's tray, by click or drag, and a phase panel's Add tool): the tool, where it goes (changeable before
 // confirming), which phase panel it will show in, what adding does (its check switches on), Add to workflow / Cancel.

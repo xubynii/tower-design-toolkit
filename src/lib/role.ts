@@ -1,4 +1,4 @@
-// Who is designing (Phase 1 #9; research/workflows/WORKFLOW_STUDY.md §7–8, approved by Ruijie 4 Nov 2026). A role is a
+// Who is designing (Phase 1 #9; research/workflows/WORKFLOW_STUDY.md §7–8, approved by 4 Nov 2026). A role is a
 // starting preset: which project opens, which checks start on (in the study's tool order, mapped onto the built
 // nodes) and which role-only tools show (Brief & plan for VTC students). It never hides a tool or blocks a check: the
 // user can switch anything on or off afterwards, or change role from the top bar. The choice is kept in this browser.

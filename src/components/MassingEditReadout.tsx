@@ -1,5 +1,5 @@
 // The readout beside the pointer while a block is pushed, pulled or moved on the model (components/MassingEdit3D.tsx),
-// as in Sinnie Choi's Downtown Massing Tool: what is changing, its new size and the change, and what it lined up with.
+// as in the Downtown Massing Tool: what is changing, its new size and the change, and what it lined up with.
 import { useBlockEdit } from '../lib/blockEdit'
 
 export default function MassingEditReadout() {

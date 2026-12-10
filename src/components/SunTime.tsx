@@ -1,4 +1,4 @@
-// Sun & time in the Layers panel (Sinnie, 13 Nov: "can you move this sun function to layers"). One tile switches the
+// Sun & time in the Layers panel (13 Nov: "can you move this sun function to layers"). One tile switches the
 // shadows on (the Sun & shadow preview check); while it is on, the date and hour sit under the tiles.
 import { useShallow } from 'zustand/react/shallow'
 import { useStore } from '../store'

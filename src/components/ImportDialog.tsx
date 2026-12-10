@@ -130,7 +130,7 @@ export default function ImportDialog() {
   const blocked = !!built?.blocked
   const one = built?.towers[Math.min(shown, Math.max(0, (built?.towers.length ?? 1) - 1))]
 
-  // A model with no tower in it (Ruijie, 17 Nov: "let users upload any model of their own"): on the competition site it
+  // A model with no tower in it (17 Nov: "let users upload any model of their own"): on the competition site it
   // can be the context instead, every layer not set to Ignore as context buildings and the Site boundary rows as the site
   // line (lib/vtcContextAny.ts). Kept in this browser, like the context added from the Site step.
   const [asContextError, setAsContextError] = useState('')

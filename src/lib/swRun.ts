@@ -329,7 +329,7 @@ const RUNS: Partial<Record<SwId, Run>> = {
     const sda = aw((p) => p.dl.sda), ase = aw((p) => p.ase.pct)
     const pts = sda >= 0.75 ? 3 : sda >= 0.55 ? 2 : sda >= 0.4 ? 1 : 0
     const D0 = per[0]?.dl
-    // What the façade does (17 Nov, Sinnie: "make sure the results reflect changes done to the facade"): the same towers
+    // What the façade does (17 Nov: "make sure the results reflect changes done to the facade"): the same towers
     // with the same glass and no shading devices, so the results show the devices' share of sDA and ASE.
     const bare = allFloors(inp).map(({ t, floors }) => ({ dl: daylightTower(floors, zonesOf(t), C, { target: s.dlTarget, blinds: s.blinds, ctx: inp.ctxBlocks, noDev: true }), ase: aseTower(floors, zonesOf(t), C, undefined, { ctx: inp.ctxBlocks, noDev: true }) }))
     const awB = (g: (p: { dl: DaylightTower; ase: AseTower }) => number) => bare.reduce((a, p) => a + g(p) * p.dl.rows.reduce((q, r) => q + r.area, 0), 0) / A

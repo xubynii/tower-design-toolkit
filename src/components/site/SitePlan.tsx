@@ -1,4 +1,4 @@
-// The site as a small plan (Ruijie, 6 Nov: information as graphics): its outline, the towers' footprints on it, and a north
+// The site as a small plan (6 Nov: information as graphics): its outline, the towers' footprints on it, and a north
 // arrow. Fitted to the box, north as the project has it (Real Vancouver: up; the competition grid: 45° from up). Used by
 // Your site (site/SiteInfo.tsx).
 import { towerFootprint } from '../../engine/massing'

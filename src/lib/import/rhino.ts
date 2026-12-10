@@ -267,7 +267,7 @@ export interface BrepResult {
 
 /**
  * Mesh of a Brep: the render mesh Rhino saved for each face, else (planar faces bounded by straight or polyline edges
- * only) the face rebuilt exactly from its BRep topology, after Vista's rhino-planar.js (Ruijie Liu, Vista v34): loops
+ * only) the face rebuilt exactly from its BRep topology, after Vista's rhino-planar.js (Vista v34): loops
  * from the trims' edges in trim order, one outer loop, every point on the plane, no crossing or touching boundaries,
  * ear clipping, then an area check that the triangles cover exactly the face. Curved faces (or planar faces with a
  * curved edge) are never sampled or replaced by boxes: they are counted as "curved face not imported".

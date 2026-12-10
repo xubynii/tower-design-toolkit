@@ -1,4 +1,4 @@
-// The Workspace menu at the top of the Interface drawer (Ruijie, 17 Nov: "like Adobe Illustrator's workspace presets:
+// The Workspace menu at the top of the Interface drawer (17 Nov: "like Adobe Illustrator's workspace presets:
 // Getting Started, Essentials, Classic and Manage Workspaces"). The built-in workspaces, your own, Reset (back to the
 // active one as saved), New workspace (the current arrangement under a name) and Manage workspaces (rename, update
 // with the current arrangement, delete). Switching applies at once; the arrangement is lib/ui/workspaces.ts.

@@ -87,7 +87,7 @@ export function rankPresets(text: string, type: UserTypeId, model?: { e: Embedde
   return list.map((p, i) => ({ p, i, s: score(p) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.p)
 }
 
-// ---------- a design concept (Ruijie, 7 Nov: "more open ended questions like what is the concept of your design and
+// ---------- a design concept (7 Nov: "more open ended questions like what is the concept of your design and
 // provide suggested workflows") ----------
 
 export interface Suggestion {

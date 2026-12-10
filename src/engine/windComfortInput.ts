@@ -1,4 +1,4 @@
-// What the wind comfort port (windComfort.ts, Sinnie Choi's engine) is given from the Toolkit's model, and the
+// What the wind comfort port (windComfort.ts's engine) is given from the Toolkit's model, and the
 // evidence lines it returns. The engine works in her frame: a 680 × 440 m domain centred on the site origin, 4 m cells,
 // +y = her north. Competition site: the domain's origin is the block centre, as in her site.json (the same base model),
 // so the context buildings, heritage, plazas, mid-block links and the three future towers go in as they are. Real
@@ -35,12 +35,12 @@ export interface WindObstacles {
 }
 
 export const SRC = {
-  engine: { label: 'Sun & Wind Studio, Sinnie Choi (study.js, core.js at c24addb, 16 Nov 2026): 2-D lattice-Boltzmann pedestrian flow, ported with her method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
+  engine: { label: 'Sun & Wind Studio (study.js, core.js at c24addb, 16 Nov 2026): 2-D lattice-Boltzmann pedestrian flow, ported with its method and constants', url: 'https://github.com/xubynii/sun-wind-studio' },
   rose: { label: 'CWEC2020 typical year, Vancouver Intl AP (WMO 718920), climate.onebuilding.org, as distilled by Sun & Wind Studio (weather.json: monthly 8-sector roses)', url: 'https://climate.onebuilding.org/' },
   lawson: { label: 'Lawson comfort criteria as applied in Sun & Wind Studio: sitting ≤ 2.5, standing ≤ 4, strolling ≤ 6, walking ≤ 8 m/s mean; no edition cited there (unverified)' },
   vtc: { label: 'Vancouver Tall Challenge base model (Buildner), derived context: neighbours, heritage, plazas, mid-block links, future towers' },
   city: { label: 'City of Vancouver building footprints 2015 with LiDAR 2022 heights where measured, else OpenStreetMap via Vista (heights by source, unverified)' },
-  team: { label: 'Team mapping (Ruijie, 16 Nov 2026): the Toolkit podium as her uniform podium reach; canopy, corners and plaza shelter as node presets' },
+  team: { label: 'Team mapping (16 Nov 2026): the Toolkit podium as her uniform podium reach; canopy, corners and plaza shelter as node presets' },
 } satisfies Record<string, Source>
 
 /** Competition site: her site.json layers from the Toolkit's own derived context (the same base model). */
@@ -110,7 +110,7 @@ export function windTowerOf(t: Tower, centre: P): WindTower {
 
 export interface WindPresets {
   annual: boolean
-  /** One case: the wind from this bearing (degrees from her north, +y) at this speed (m/s at 10 m). */
+  /** One case: the wind from this bearing (degrees from the north, +y) at this speed (m/s at 10 m). */
   dir: number
   speed: number
   period: { from: string; to: string }

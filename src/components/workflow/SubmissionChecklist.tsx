@@ -1,4 +1,4 @@
-// The Submission checklist (17 Nov 2026, Sinnie: the tools that are not design checks become "a Submission checklist
+// The Submission checklist (17 Nov 2026: the tools that are not design checks become "a Submission checklist
 // on the Present step"). Engagement and claims, the AI use and provenance log and the uploaded model's record are
 // obligations of the entry, not readings of the design, so they leave the workflow and sit at the top of Present ›
 // Check and export: one row each with where it stands; a row opens its full panel in place.

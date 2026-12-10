@@ -1,4 +1,4 @@
-// The quiet Site view (13 Nov, Sinnie: "on default of entering the site, turn off view cone and any other context layers,
+// The quiet Site view (13 Nov: "on default of entering the site, turn off view cone and any other context layers,
 // it should always be in geometry mode"). Each time the Site step opens (and when the app or Real Vancouver opens on it),
 // the view cones, names, height-limit surface, sun and the extra City layers (trees, parcels, zoning, heritage, traffic)
 // go off and the View is Geometry. Each can be switched back on while there (Layers dock, Viewcone, the tools); nothing

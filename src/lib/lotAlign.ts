@@ -1,4 +1,4 @@
-// Lining a tower up with the lot it is placed on (Ruijie, 3 Nov: "when placing the tower, try to align the tower with
+// Lining a tower up with the lot it is placed on (3 Nov: "when placing the tower, try to align the tower with
 // the surrounding context property lines"). Pure plan geometry in the project frame (m), plus the lot lookup.
 //
 // The rule, as documented in the Guide:

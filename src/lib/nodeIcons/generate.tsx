@@ -1,4 +1,4 @@
-// The shared icon generator (Ruijie, 7 Nov: "Prefer one shared icon-generation service for toolkit-style icons. Our
+// The shared icon generator (7 Nov: "Prefer one shared icon-generation service for toolkit-style icons. Our
 // assistant and external agents should send the same structured icon brief to this service"). It draws a brief in the
 // style pack it names, from the same primitives as the built nodes' illustrations (components/icons/nodeArt.tsx): the
 // isometric frame, the ground plate, the three-tone materials and the phase accent. One main object, at most one cue.

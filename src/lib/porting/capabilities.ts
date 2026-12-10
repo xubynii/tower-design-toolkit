@@ -1,4 +1,4 @@
-// What the Toolkit can bring in and take out, as one list the transfer centre reads (Ruijie's Result B brief, 9 Nov,
+// What the Toolkit can bring in and take out, as one list the transfer centre reads (the Result B brief, 9 Nov,
 // §10: "Use a shared capability registry to determine enabled options … It must not disguise unavailable features with
 // polished controls"). Every entry names the reader or writer that does the work and whether a person has verified it;
 // a purpose with no implemented route is listed as unavailable, never as a working control. Nothing here moves a file.
@@ -8,7 +8,7 @@ export type ExportPurpose = 'geometry' | 'backup' | 'workflow' | 'results' | 'to
 export interface Capability {
   /** The choice as the person reads it: the full name, shown on hover. */
   title: string
-  /** One or two key words under the tile's icon (Ruijie, 17 Nov: "simplify the text further, and develop an icon for each"). */
+  /** One or two key words under the tile's icon (17 Nov: "simplify the text further, and develop an icon for each"). */
   short: string
   /** One line: what it is for. */
   purpose: string

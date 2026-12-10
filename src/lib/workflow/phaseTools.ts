@@ -1,4 +1,4 @@
-// The workspace's two levels (Ruijie, 8 Nov): the top row picks the design phase (Site, Form, Program, Schematic,
+// The workspace's two levels (8 Nov): the top row picks the design phase (Site, Form, Program, Schematic,
 // Present); the left panel shows that phase's own part of the project workflow, its tool workflow, and the active
 // tool's controls under it. The same project workflow as the landing page (lib/workflow/projectWorkflow.ts): the landing
 // page shows the whole process, the workspace the selected phase's portion, Overview the whole while designing.
@@ -74,7 +74,7 @@ for (const [lead, m] of Object.entries(MERGES)) {
   const all = [...new Set([lead, ...m.parts.map((p) => p.id)].flatMap((id) => NODE_CONTROLS[id] ?? []))]
   if (all.length) NODE_CONTROLS[lead] = all
 }
-// Sun and shadow: the Studio's Sun settings hold the date, the viewport hour and the study hours (16 Nov, Sinnie), so
+// Sun and shadow: the Studio's Sun settings hold the date, the viewport hour and the study hours (16 Nov), so
 // the separate hour and sun-and-time controls would repeat them.
 NODE_CONTROLS['built.sw-shadow'] = ['sw-sun-set']
 
@@ -114,7 +114,7 @@ export function massingToolOpen(): boolean {
 export const phaseIndexOf = (p: PhaseId) => PHASES.findIndex((x) => x.id === p)
 
 /** The view tool is open (View from here or its Vista tab): the view-angle tabs (City, Observer, Inspect, Plan) show
- *  only then (17 Nov, Sinnie: "it shouldnt show up during other tool or phases"). */
+ *  only then (17 Nov: "it shouldnt show up during other tool or phases"). */
 export function useViewToolOpen(): boolean {
   const step = useStep((s) => s.step)
   const a = usePhaseTools((s) => s.active[STEP_PHASE[step]])

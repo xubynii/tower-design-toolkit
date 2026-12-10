@@ -1,4 +1,4 @@
-// "Make the north arrow clickable: it turns the view to face north" (Ruijie, 6 Nov 2026).
+// "Make the north arrow clickable: it turns the view to face north" (6 Nov 2026).
 // faceNorth(northDeg) turns the orbit camera about its target (same distance, same tilt) until true north points up the
 // screen; at eye level (View from here, a protected viewpoint) the eye turns to look north instead. The turn takes the
 // short way round, eases over about 0.7 s, is instant under reduced motion, and stops when the view is grabbed.
@@ -41,7 +41,7 @@ export function shortestTurn(a: number, b: number): number {
 
 export const reducedMotion = () => useStore.getState().reducedMotion
 
-// ---------------------------------------------------------------- true north or project north (13 Nov, Sinnie)
+// ---------------------------------------------------------------- true north or project north (13 Nov)
 // "I want to be able to toggle between true north and project north": the view turns so the chosen north points up the
 // screen. True north is the model's true north (competition: 45° from the model grid; Real Vancouver: the UTM grid).
 // Project north is the site's own grid: the competition model grid, or the side of the Real Vancouver lot nearest true

@@ -1,7 +1,7 @@
 // Vista's corner location map (v08 "live north-up plan inset"), shown over the 3D view while looking from a viewpoint:
 // the protected cones, the view beam, the design towers and the viewpoint, north up, with a scale bar. DOM + SVG,
 // outside the canvas (no drei <Html>). Local frame: EPSG:26910 minus the City origin.
-// Ruijie (6 Nov): "on the bottom always show where is the proposed tower and the observer, refer to how Vista build
+// (6 Nov) "on the bottom always show where is the proposed tower and the observer, refer to how Vista build
 // this function". As in Vista (explorer.js drawInset + inset-camera.js), the map is framed on both the eye and the
 // proposed tower (lib/insetFit.ts), each with a marker and a word ("you", the tower's name), joined by a line; the beam
 // is as wide as the field of view; the model's edge is outlined when the frame has to run past it.
@@ -30,7 +30,7 @@ export default function VistaInset({ inline = false }: { inline?: boolean } = {}
   const sel = useStore((s) => s.selectedTower)
   const vp = v.viewpoint
   const local = useMemo(() => CONES.map((c) => ({ id: c.id, est: !!CONE_PARAMS[c.id], ring: c.ring.map(([x, y]) => [x - CITY_ORIGIN[0], y - CITY_ORIGIN[1]] as [number, number]) })), [])
-  // 17 Nov (Sinnie: "this view cone panel should show up when you're inside the view cone"): only while looking from a
+  // 17 Nov ("this view cone panel should show up when you're inside the view cone"): only while looking from a
   // protected view cone; a street, roof or dragged viewpoint, or picking one, keeps the view clear.
   // Second pass the same day ("this should only show up when Im on my view cone tool, can you merge it to the left
   // panel"): no floating card over the view any more; the view tool's Protected view cone option holds it (inline).

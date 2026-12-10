@@ -1,4 +1,4 @@
-// Site limits (17 Nov 2026, Sinnie): what zoning and the building code set for a tower on this site, no mass needed.
+// Site limits (17 Nov 2026): what zoning and the building code set for a tower on this site, no mass needed.
 // Second pass the same day ("site limit should be an expandable tab from the site information. organize the information
 // to be more visual"): a fold at the foot of the Your site card (embedded), opened to three pictures instead of lists —
 // a height ladder (the lot's zoning height, the lowest view cone over it, the lower of the two, against the downtown

@@ -2,7 +2,7 @@
 // Consolidate secondary controls in a discoverable menu. Keep the project identity visible; do not build another phase
 // selector here"). 52 px tall, every control 14/20 px. Left: the toolkit's name, the project (Competition site / Real
 // Vancouver), the project file menu with Undo / Redo (its Import… and Export… open the transfer centre; the bar's own
-// Import and Export buttons went on 17 Nov, Ruijie: "their functions are already incorporated into the project menu"). Right: the view (model, model + data graph, data
+// Import and Export buttons went on 17 Nov: "their functions are already incorporated into the project menu"). Right: the view (model, model + data graph, data
 // graph), Auto-run checks (what the old "Analysis On/Off" really controls: checks recompute with the model, or pause),
 // Edit workflow (the workflow editor, 9 Nov; it was "Assistant"), and More (the check library, role, units, motion, Customize, Options, guide, tour, build status,
 // sources). Present adds Model locked and Capture. In the centre, the Model | Presentation page switch (PageToggle; key V).
@@ -65,7 +65,7 @@ function ScreenButtons({ present, className = '' }: { present: boolean; classNam
     <div className={`flex items-center gap-0.5 ${className}`} role="group" aria-label="Screen: model, data graph or both" title="Screen: what fills the middle (the model, the data graph, or both). The display of the model itself is the View bar under it.">
       {VIEWS.map(({ id, icon: Icon, label: base }) => {
         // An analysis open: 3D goes back to the model, split shows the model and the analysis side by side.
-        // Split toggles both ways (17 Nov, Sinnie): on again, it goes back to one full screen.
+        // Split toggles both ways (17 Nov): on again, it goes back to one full screen.
         const label = id === 'split' && view === 'split' ? (analysisOn ? 'Analysis full screen' : 'Model full screen') : analysisOn ? (id === '3d' ? 'Back to the 3D model' : id === 'split' ? 'Model and analysis side by side' : base) : base
         const on = analysisOn && id === '3d' ? false : view === id
         return (
@@ -152,7 +152,7 @@ export default function TopBar() {
         ))}
       </div>
       <ProjectMenu />
-      {/* Interface (Ruijie, 17 Nov): the drawer of everything the app shows, from the registry (lib/ui/registry.ts). */}
+      {/* Interface (17 Nov): the drawer of everything the app shows, from the registry (lib/ui/registry.ts). */}
       <InterfaceDrawer />
       {/* The transfer centre (Result B, 9 Nov): opened from the project menu's Import… and Export…, or by a file dropped anywhere. */}
       <TransferDialog />
@@ -160,7 +160,7 @@ export default function TopBar() {
       <span className="mx-auto" />
       {!building && <PageToggle dark={present} />}
       <span className="mx-auto" />
-      {/* Capture (18 Nov, Sinnie: "select captured view from model mode … remove 3d view in presentation mode"): the views are
+      {/* Capture (18 Nov: "select captured view from model mode … remove 3d view in presentation mode"): the views are
           taken here, in Model mode, and wait in the sheet Library and the Render tab. Presentation has no 3D view to capture. */}
       {!present && !building && (
         <UiShow id="topbar.capture">
@@ -175,7 +175,7 @@ export default function TopBar() {
       {/* Under 900 px (an iPad upright) the three screen buttons move into More (9 Dec 2026). */}
       {!building && <UiShow id="topbar.view-buttons"><ScreenButtons present={present} className="max-[899px]:hidden" /></UiShow>}
       <UiShow id="topbar.autorun"><AutoRun /></UiShow>
-      {/* Edit workflow (Ruijie, 9 Nov: "I didn't know what does assistant mean … this is more about editing the project
+      {/* Edit workflow (9 Nov: "I didn't know what does assistant mean … this is more about editing the project
           workflow. So definitely rename it"): opens the workflow editor in the centre view; its Suggest field takes words. */}
       {!building && <UiShow id="topbar.edit-workflow"><button type="button" onClick={() => openBuilder()} data-testid="edit-workflow-button" aria-label="Edit workflow" title="Edit the project workflow: arrange the tools you will use, add return paths, open any tool"
         className={`flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent ${present ? 'bar-ghost' : 'border-line bg-panel text-ink hover:bg-subtle'}`}><Workflow size={15} aria-hidden /><span className="hidden min-[1500px]:inline">Edit workflow</span></button></UiShow>}

@@ -1,4 +1,4 @@
-// Shadow map cache (Ruijie, 4 Nov: "can the cones be lighter so the view runs faster"). Measured on the team laptop's
+// Shadow map cache (4 Nov: "can the cones be lighter so the view runs faster"). Measured on the team laptop's
 // Intel UHD at 1070 x 799: re-rendering the sun's 4096 x 4096 shadow map every frame cost 10-11 ms of a 44 ms frame. The
 // map depends on the light and on what casts shadows, not on the camera, so it is re-rendered only when one of those
 // changes: the sun (direction, on/off), a shadow caster's geometry, its drawn parts (the hidden-buildings index), its

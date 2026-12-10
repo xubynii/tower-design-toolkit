@@ -127,7 +127,7 @@ export default function SiteMapMenu() {
       const ring: Pt[] = [[Math.min(a[0], b[0]), Math.min(a[1], b[1])], [Math.max(a[0], b[0]), Math.min(a[1], b[1])], [Math.max(a[0], b[0]), Math.max(a[1], b[1])], [Math.min(a[0], b[0]), Math.max(a[1], b[1])]]
       siteFromLots(lots, lotLayerOf(layer), data.footprints, 'box', { at: c, z: groundAt(c) }, ring)
     }
-  // With a site set, the map keeps it: another site only through the left panel's Select site (12 Nov, Sinnie: "once I
+  // With a site set, the map keeps it: another site only through the left panel's Select site (12 Nov: "once I
   // selected a site, I shouldn't be able to select other sites, unless I choose to reselect from the left panel").
   const locked = (p: Pt) => { const c = useStore.getState().citySite; return !!c && c.ring.length > 2 && !useSiteStep.getState().reselect && !pointInRing(p, c.ring as Pt[]) }
   const lockedNote = (p: Pt) => tell('Your site is set. To choose another, open Select site in the Site tab on the left.', { at: p, z: groundAt(p), panel: false })
@@ -223,7 +223,7 @@ function MenuAt({ data }: { data: CityData }) {
   const close = () => useSiteStep.setState({ menu: null })
   const lotIn = menu.lot !== null && siteLots.includes(menu.lot)
   const withLayer = (fn: (l: ParcelLayer) => void) => () => { close(); if (layer) fn(layer); else loadParcelLayer().then(fn, (e: Error) => tell(`The City parcel layer did not load (${e.message}).`, { kind: 'error', ...where })) }
-  // Each action is an icon with a key word, its full name and what it does on hover (Ruijie, 6 Nov; IconTile.tsx).
+  // Each action is an icon with a key word, its full name and what it does on hover (6 Nov; IconTile.tsx).
   type Item = { key: string; icon: typeof Box; word: string; label: string; hint: string; run: () => void; disabled?: boolean }
   const items: Item[] = []
   // No tower yet (a project opens empty, 6 Nov): the project's starting tower is placed and proposed at the click.
@@ -232,7 +232,7 @@ function MenuAt({ data }: { data: CityData }) {
       close()
       let k: typeof t | undefined = towers.length ? t : undefined
       if (!k) { useStore.getState().addTower(); const st = useStore.getState(); k = st.towers[st.project].find((x) => x.id === st.selectedTower) }
-      // Building on a lot outside the study site makes that lot the site (Sinnie, 12 Nov: "that's not my site, why is it
+      // Building on a lot outside the study site makes that lot the site (12 Nov: "that's not my site, why is it
       // still highlighted"): the site, its checks and its outline follow where the design is.
       const lot = menu.lot, at = menu.at
       const place = () => { if (k && proposePlace(k.id, at[0], at[1])) tell(`${k.name} moved here. Ctrl+Z undoes it.`, { ...where, panel: false }) }
@@ -270,7 +270,7 @@ function MenuAt({ data }: { data: CityData }) {
     else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close() }
   }
   return (
-    // Floating at the click again (12 Nov, Sinnie: "can you revert back to a floating panel").
+    // Floating at the click again (12 Nov: "can you revert back to a floating panel").
     <Html position={[menu.at[0], menu.at[1], menu.z + 2]} zIndexRange={[40, 30]} style={{ pointerEvents: 'auto' }}>
       <div data-testid="site-map-menu" onKeyDown={onKey} onPointerDown={(e) => e.stopPropagation()} onWheel={(e) => e.stopPropagation()}
         style={{ transform: `translate(${menu.place?.left ? 'calc(-100% - 8px)' : '8px'}, ${menu.place?.up ? 'calc(-100% - 8px)' : '8px'})`, maxHeight: menu.place?.maxH }}
@@ -354,7 +354,7 @@ function BoxDraft({ data }: { data: CityData }) {
 const LOT_LINES_RANGE = 3500
 
 /**
- * The City's property lines in the Site step (Ruijie, 4 Nov: "include property lines in the newly added building
+ * The City's property lines in the Site step (4 Nov: "include property lines in the newly added building
  * footprint"): every lot of the whole-city parcel layer (99,672 lots, OGL-Vancouver, 4 Nov), faint, on the ground, so a
  * lot can be read and picked anywhere the buildings reach. Hidden in the far overview, where they would only grey the map.
  */

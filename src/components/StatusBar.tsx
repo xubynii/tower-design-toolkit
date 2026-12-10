@@ -20,7 +20,7 @@ const MEANING: Record<Flag, string> = {
 
 export default function StatusBar() {
   const project = useStore((s) => s.project)
-  // Your own context model (Ruijie, 17 Nov) is yours, not Buildner's: the footer says so.
+  // Your own context model (17 Nov) is yours, not Buildner's: the footer says so.
   const ownModel = useVtcSource((s) => (s.own === 'model' ? s.fileName : ''))
   const vista = useCityModel((s) => s.model === 'vista')
   const [open, setOpen] = useState(false)

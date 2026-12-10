@@ -1,4 +1,4 @@
-// The interactive tour (Sinnie, 20 Nov: "an interactive demo tour to the site for new users landing on the site"):
+// The interactive tour (20 Nov: "an interactive demo tour to the site for new users landing on the site"):
 // eight steps (lib/tourSteps.ts), each asks for one thing to do in the real app and moves on when it is done. New
 // visitors are offered it once on the cover (components/TourInvite.tsx); it is always one click away in the top bar's
 // More menu and on the start page under Other ways in. This module stays light: the steps, which reach into the

@@ -1,4 +1,4 @@
-// Landing page (Ruijie, 6 Nov: "as clean and minimal as possible but bring the main idea of the tool … a platform which
+// Landing page (6 Nov: "as clean and minimal as possible but bring the main idea of the tool … a platform which
 // designers of different focus could use to develop their design … start the page with a natural language model agent
 // to help the tool define its users … for each user type at least 3 preset node combinations and workflows"). The
 // first screen of the tool: the idea in one line, the agent that finds the visitor's user type and starting workflows,
@@ -98,7 +98,7 @@ export default function Landing() {
         </header>
         {hint && <p role="status" className="mt-2 self-end rounded-md border border-line bg-panel px-3 py-1.5 text-meta text-muted">{hint} After the first visit it also works offline. <button type="button" onClick={() => setHint('')} className="ml-1 text-accent hover:underline">OK</button></p>}
 
-        {/* The first screen is the agent alone (Ruijie, 7 Nov): the idea in one line, then its one open question. */}
+        {/* The first screen is the agent alone (7 Nov): the idea in one line, then its one open question. */}
         <main className="flex min-h-[calc(100svh-6rem)] flex-col items-center justify-center gap-9 py-10">
           <div className="grid justify-items-center gap-3 text-center">
             <h2 className="max-w-[20ch] text-balance text-display-sm md:text-display">One tower model. Every analysis a node. You decide.</h2>
@@ -148,7 +148,7 @@ export default function Landing() {
         </section>
 
         <footer className="mt-auto pt-10 text-meta leading-relaxed text-muted">
-          UBC SALA ARCH 540, Ruijie Liu and Sinnie Choi, instructor Xun Liu. Generate uses the massing generator from Sinnie Choi's <a href="https://github.com/xubynii/dtmass" target="_blank" rel="noreferrer" className="underline">Downtown Massing Tool</a>, with her permission. Open source (MIT). A study tool: the City and the competition rules govern.
+          Generate uses the massing generator from the <a href="https://github.com/xubynii/dtmass" target="_blank" rel="noreferrer" className="underline">Downtown Massing Tool</a>, with permission. Open source (MIT). A study tool: the City and the competition rules govern.
         </footer>
       </div>
     </div>

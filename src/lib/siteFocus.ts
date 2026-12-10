@@ -1,4 +1,4 @@
-// Sinnie, 12 Nov: "after selecting the site, the properties should be the site information until something else is
+// , 12 Nov: "after selecting the site, the properties should be the site information until something else is
 // selected". Setting a study site (address, map pick, combine, default block, import) puts the site in focus: the right
 // panel's Properties shows Your site (SiteInfo) instead of the open tool. Picking a tower or a tool takes it away.
 import { create } from 'zustand'

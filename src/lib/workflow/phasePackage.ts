@@ -1,4 +1,4 @@
-// Phase packages (Ruijie, 8 Nov: "Import and Export consistently in each phase header. Phase packages should preserve the
+// Phase packages (8 Nov: "Import and Export consistently in each phase header. Phase packages should preserve the
 // relevant context, workflow configuration, settings, results and supported files. Preview imports and distinguish
 // merging from replacing phase content"). A package is one JSON file, `tower-studio-phase@1`:
 //   the phase's tool nodes, the connections among them and the ones that leave it (as references);

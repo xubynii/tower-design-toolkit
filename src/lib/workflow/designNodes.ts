@@ -1,4 +1,4 @@
-// Design nodes (Ruijie, 7 Nov: "Clicking a design node opens its corresponding tool. Clicking an analysis node opens its
+// Design nodes (7 Nov: "Clicking a design node opens its corresponding tool. Clicking an analysis node opens its
 // settings or results", and "Massing → Sunlight study → Return to Massing"). Each design step of the guided app is a node
 // of the project workflow, so the order of work can name the design activity itself, an analysis can follow it, and a
 // loop can return to it. They are not checks: they never switch an analysis on or off, and they are never counted as one.

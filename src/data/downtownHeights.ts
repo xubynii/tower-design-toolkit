@@ -1,4 +1,4 @@
-// Height limits of downtown Vancouver, for the Your site tab (17 Nov 2026, Sinnie: "research into height limit of
+// Height limits of downtown Vancouver, for the Your site tab (17 Nov 2026: "research into height limit of
 // downtown buildings, and include this information in the site properties details"). Three layers set what a tower may
 // reach downtown: the Downtown Official Development Plan's zoning heights by sub-area, the General Policy for Higher
 // Buildings (a rezoning path above them, under review in 2026), and the protected public views (the view cones, read

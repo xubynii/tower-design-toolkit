@@ -1,4 +1,4 @@
-// Pass or fail, and what to do about it (Ruijie, 6 Nov: "use icons and symbols to simplify the right side analysis
+// Pass or fail, and what to do about it (6 Nov: "use icons and symbols to simplify the right side analysis
 // result and turn them into pass or fail as well as instructions on fixing them"). Each result line of a check becomes a
 // row with a state and, when it does not pass, one instruction naming the move and where it is made in the Toolkit.
 // The instructions are the team's reading of each rule (they say which control changes the result); they never change

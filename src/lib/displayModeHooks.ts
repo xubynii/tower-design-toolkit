@@ -9,7 +9,7 @@ import { activeLayer, modeColours, shownMode, useDisplayMode, type AnalysisLayer
 export function useShownMode(): DisplayMode {
   const mode = useDisplayMode((s) => s.mode)
   const project = useStore((s) => s.project)
-  // Analysis colours live in the analysis view only (Sinnie, 13 Nov): the main view shows Analysis as Geometry.
+  // Analysis colours live in the analysis view only (13 Nov): the main view shows Analysis as Geometry.
   const m = shownMode(mode, project)
   return m === 'analysis' ? 'massing' : m
 }
@@ -25,7 +25,7 @@ export function useAnalysisLayer(): AnalysisLayerId | null {
   // The analysis view (components/AnalysisViewport.tsx) draws its own check's layer, in any display mode.
   const forced = useContext(ForcedLayer)
   const forcedRuns = useStore((s) => (forced ? activeLayer(forced, (node) => nodeOn(s, node)) : null))
-  // The main view never draws an analytical layer (Sinnie, 13 Nov: "analysis stuff only shows up in the analysis view").
+  // The main view never draws an analytical layer (13 Nov: "analysis stuff only shows up in the analysis view").
   void main
   return forced === undefined ? null : forcedRuns
 }

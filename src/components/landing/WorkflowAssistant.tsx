@@ -1,4 +1,4 @@
-// The workflow assistant on the cover, directly below the workflow canvas (Ruijie, 7 Nov: "Define the AI as a workflow-
+// The workflow assistant on the cover, directly below the workflow canvas (7 Nov: "Define the AI as a workflow-
 // building assistant … translates a user's design intention into an editable arrangement of available nodes, and helps
 // them modify and understand that workflow"). The visitor describes an intention; the assistant (lib/agent/
 // workflowAssistant.ts) prepares a proposal, the canvas above previews it, a short summary says what changed, and the

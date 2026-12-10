@@ -1,4 +1,4 @@
-// One status line with the app's result symbols (Ruijie, 6 Nov: "use icons and symbols to simplify … pass or fail"):
+// One status line with the app's result symbols (6 Nov: "use icons and symbols to simplify … pass or fail"):
 // ✓ pass, ✕ fail, ! check, ? unknown, ◌ needs model or input, each with its short word beside it (design system,
 // 7 Nov: a symbol and a word on every status, never colour alone), then a short title and the number that decides it.
 // The long text (what was checked, the source, the evidence flag) sits behind a "?" (Help.tsx); a fix, when there is

@@ -1,4 +1,4 @@
-// One Present page (Sinnie, 13 Nov): the presentation sheets are the Present phase. The board store's `open` and the
+// One Present page (13 Nov): the presentation sheets are the Present phase. The board store's `open` and the
 // phase follow each other, so every door (the Model | Presentation switch, key 5, Next in the workflow card, "Add to
 // sheet") leads to the same page, and Model returns to the step the designer came from.
 import { useStore } from '../store'

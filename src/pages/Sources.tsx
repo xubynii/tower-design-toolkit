@@ -278,7 +278,7 @@ function Credits() {
   return (
     <section aria-label="Credits" className="mt-4 border-t border-line pt-3">
       <h2 className="text-meta font-semibold">Modelling tools and Start your massing</h2>
-      <p className="text-meta text-muted">After Sinnie Choi's Tower Workspace (<a className="text-accent hover:underline" href="https://github.com/xubynii/towerdesigntool" target="_blank" rel="noopener noreferrer">github.com/xubynii/towerdesigntool</a>) and her build of this Toolkit (17 Nov 2026): the drawing tools (Select, Line, Rectangle, Circle, Erase, Move, Copy, Rotate, Offset, Push / pull, Split, Boolean, Edit length, Core, Tape), the snapping panel, the case-study list and the tower-form presets, rewritten in the Toolkit's code and style. Polygon booleans: polygon-clipping (MIT, Mike Fogel; forked from martinez, Alexander Milevski) with splaytree (MIT) and robust-predicates (public domain), vendored in src/vendor/polygon-clipping with their licences.</p>
+      <p className="text-meta text-muted">After the Tower Workspace (<a className="text-accent hover:underline" href="https://github.com/xubynii/towerdesigntool" target="_blank" rel="noopener noreferrer">github.com/xubynii/towerdesigntool</a>) and her build of this Toolkit (17 Nov 2026): the drawing tools (Select, Line, Rectangle, Circle, Erase, Move, Copy, Rotate, Offset, Push / pull, Split, Boolean, Edit length, Core, Tape), the snapping panel, the case-study list and the tower-form presets, rewritten in the Toolkit's code and style. Polygon booleans: polygon-clipping (MIT, Mike Fogel; forked from martinez, Alexander Milevski) with splaytree (MIT) and robust-predicates (public domain), vendored in src/vendor/polygon-clipping with their licences.</p>
     </section>
   )
 }

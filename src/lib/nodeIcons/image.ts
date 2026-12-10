@@ -1,4 +1,4 @@
-// Uploaded node icons (Ruijie, 7 Nov): PNG, JPEG and WebP only for now (SVG waits for a restricted sanitiser); the file's
+// Uploaded node icons (7 Nov): PNG, JPEG and WebP only for now (SVG waits for a restricted sanitiser); the file's
 // actual content, size, pixel dimensions and whether it renders are checked; it is normalised into one display asset
 // (256 px, transparent, Fit by default, Crop on request); visual quality (framing, clipping, background, legibility at
 // its real sizes, closeness to the toolkit palette) is checked separately and reported, never claimed. "Match toolkit

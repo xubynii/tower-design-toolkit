@@ -1,4 +1,4 @@
-// Missing data never looks like success or zero (Ruijie, 7 Nov, design system). A project opens with no tower (6 Nov),
+// Missing data never looks like success or zero (7 Nov, design system). A project opens with no tower (6 Nov),
 // and most checks read the building model: with nothing to read, the engines return empty lists ("all pass"), zero
 // areas ("0 m²", "FSR 0.00") or rules met by a 0 m tower ("below the study trigger"). This is the one guard every result
 // view goes through before it shows anything: the results panel (components/Inspector.tsx), the decision trace's live

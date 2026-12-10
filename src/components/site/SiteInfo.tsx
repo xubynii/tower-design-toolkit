@@ -1,8 +1,8 @@
-// "Your site", a tab of the right panel (Ruijie, 5 Nov: "move the property and information tab on the right side of the
+// "Your site", a tab of the right panel (5 Nov: "move the property and information tab on the right side of the
 // screen and keep the left side only things"): the site as it stands, opened by itself in the Site step
 // (RightPanel.tsx). The left panel's Site tool keeps the tools that set it (SiteStart.tsx). Real Vancouver: the area,
 // its basis, the address, the flags and the last action's message, with Undo, Clear site and Show the site. The
-// competition: the VTC block, fixed by the brief. Below the site, the towers on it (Ruijie, 5 Nov: "once you add volume
+// competition: the VTC block, fixed by the brief. Below the site, the towers on it (5 Nov: "once you add volume
 // in the map, allow the right site panel to indicate that a tower is added; once the user click on the right side
 // button they can name the components and delete them"): each with a "New" mark when just added (lib/towerAdds.ts),
 // and an edit button on the right that opens its name and Delete.
@@ -35,7 +35,7 @@ import { placeFirstTower } from '../tools/NoTower'
 import { projectNorthDeg, setNorthMode, trueNorthDeg, useNorthMode, type NorthMode } from '../../lib/northView'
 
 /**
- * True north or project north up the view (13 Nov, Sinnie: "toggle between true north and project north … in site
+ * True north or project north up the view (13 Nov: "toggle between true north and project north … in site
  * properties on the right panel"). Project north is the site's own grid; the small dial shows the angle between them.
  */
 function NorthSwitch({ ring }: { ring: readonly (readonly [number, number])[] | null }) {
@@ -164,7 +164,7 @@ function SiteNow() {
         <h3 id="your-site-title" className="flex flex-1 items-center gap-1.5 text-xs font-semibold text-accent"><MapPin size={14} aria-hidden />Your site</h3>
         <button type="button" disabled={!canUndo} onClick={() => { if (undo()) tell('Undone.') }} aria-label="Undo" title="Undo the last site change" className={iconBtn}><Undo2 size={14} aria-hidden /></button>
         {ok && m && <button type="button" onClick={() => flyToFit(onGround([site!.ring], data?.grids))} aria-label="Show the site" title="Show the site: frame it in the view" className={iconBtn}><Compass size={14} aria-hidden /></button>}
-        {/* No Clear site (12 Nov, Sinnie: "you cannot delete this"): another site comes only from Select site in the left panel. */}
+        {/* No Clear site (12 Nov: "you cannot delete this"): another site comes only from Select site in the left panel. */}
       </div>
       {ok && m ? (
         <div data-testid="site-summary" className="mt-1.5 grid gap-1.5">
@@ -193,7 +193,7 @@ function SiteNow() {
   )
 }
 
-/** The competition: the brief's VTC block, which the competition rules read. Your model is not limited to it (Ruijie, 17 Nov). */
+/** The competition: the brief's VTC block, which the competition rules read. Your model is not limited to it (17 Nov). */
 function VtcSite() {
   const towers = useTowers()
   const selected = useStore((s) => s.selectedTower)

@@ -1,4 +1,4 @@
-// Site limits that need no mass (17 Nov 2026, Sinnie: "site limits should be based on building code and zoning (refer to
+// Site limits that need no mass (17 Nov 2026: "site limits should be based on building code and zoning (refer to
 // dt massing tool to see) only extract building code related information … it should not require a mass"). Two lists
 // for the Your site tab, beside the height readings: the zoning limits on a downtown tower's form (Downtown South
 // Guidelines, as engine/siteLimits.ts checks them), and the Vancouver Building By-law rules that every downtown tower

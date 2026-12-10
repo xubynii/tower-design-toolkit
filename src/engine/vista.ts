@@ -1,4 +1,4 @@
-// Vista inside Tower Design Toolkit (Real Vancouver). Vista v10.1 is Ruijie Liu's earlier view-cone tool (ARCH 540, handoff
+// Vista inside Tower Design Toolkit (Real Vancouver). Vista v10.1 is the earlier view-cone tool (handoff
 // 22 Oct 2026, audit: 04 Tool Plan/research/vista-audit-2026-10-22.md). This file ports the parts Tower Design Toolkit lacked,
 // as pure functions on Tower Design Toolkit's own data (City cones, CONE_PARAMS, EPSG:26910):
 //   - Vista's exact cone clip (cone-ceiling.js): triangulate the cone, clip against a convex footprint, evaluate a

@@ -1,4 +1,4 @@
-// Study site tools for Real Vancouver (after Vista v34 step 1, Ruijie Liu): find an address or neighbourhood, type a
+// Study site tools for Real Vancouver (after Vista v34 step 1): find an address or neighbourhood, type a
 // coordinate, draw the boundary or take it from existing buildings or a GeoJSON file, and see the City parcels under
 // it with the area FSR uses. Every number carries its source and flag; the site is a study boundary, not a legal one.
 import { Crosshair, Download, FileUp, MapPin, MousePointerClick, PencilLine, Search, Trash2, WifiOff } from './icons'
@@ -30,7 +30,7 @@ const say = (text: string, kind: 'info' | 'error' = 'info') => useSiteStore.getS
 
 /** Zoom the 3D view to a local point (model frame, z up). */
 /**
- * Flies the view in on an address (Ruijie, 6 Nov: "when you type an address allow the view to zoom in around the
+ * Flies the view in on an address (6 Nov: "when you type an address allow the view to zoom in around the
  * specific site"): north up, about one block around the point (a 180 m square), inside the part of the view the
  * overlays leave free, as a picked neighbourhood flies (VistaLook flyToFit).
  */
@@ -91,7 +91,7 @@ function CitySite() {
   const siteAt = (p: Pt, label: string, source: string) => placeSiteAt(p, label, source, data?.footprints)
   return (
     <>
-      <Section title="Study site (after Vista)" help="Find a place, then set the site: the City parcel at an address or coordinate, a boundary you draw, existing buildings you replace, or a GeoJSON file. Vista's site step (Ruijie Liu), on City parcels and footprints in EPSG:26910.">
+      <Section title="Study site (after Vista)" help="Find a place, then set the site: the City parcel at an address or coordinate, a boundary you draw, existing buildings you replace, or a GeoJSON file. Vista's site step, on City parcels and footprints in EPSG:26910.">
         {s.message && <p className={`mt-1.5 rounded px-2 py-1 text-meta ${s.message.kind === 'error' ? 'bg-red-50 text-red-800' : 'bg-amber-50 text-amber-900'}`}>{s.message.text}</p>}
         {error && <p role="alert" className="mt-1 text-meta text-red-700">Parcel layer did not load: {error}</p>}
       </Section>
@@ -190,7 +190,7 @@ export function AddressSearch({ onPlace, bare = false }: { onPlace: (p: Pt, labe
       {/* The search box always (built-in City addresses); the online geocoder is an extra, behind its consent. */}
       {searchBox()}
       {!consent ? (
-        // The consent point stays readable in the fold's title (Ruijie, 6 Nov: long texts behind a summary title); the
+        // The consent point stays readable in the fold's title (6 Nov: long texts behind a summary title); the
         // services, what is sent, the licences and the offline note are one click away.
         <div className="rounded-md border border-line bg-black/[0.02] p-2 text-meta" data-testid="search-consent">
           <Fold summary={<span className="text-ink">Online search: <b>what you type is sent to the BC Address Geocoder</b>.</span>}>

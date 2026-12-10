@@ -1,5 +1,5 @@
-// Tower Design Toolkit's own icon set (Ruijie, 5 Nov: "redevelop the icons in the website using the following style"):
-// drawn here, after Ruijie's reference sheet: one thin stroke weight, flat line ends, sharp corners, open geometric
+// Tower Design Toolkit's own icon set (5 Nov: "redevelop the icons in the website using the following style"):
+// drawn here, after the reference sheet: one thin stroke weight, flat line ends, sharp corners, open geometric
 // forms with air around them, on a 24-unit grid. The Noun Project was used only to choose a metaphor where one was not
 // obvious; every drawing is ours, so no credit lines are needed. The names are the ones the app used from lucide-react,
 // so a file switches by its import line alone. The stroke keeps its width on screen at any size
@@ -336,7 +336,7 @@ export const Waypoints = make('Waypoints', '<circle cx="12" cy="4.5" r="2"/><cir
 export const Wrench = make('Wrench', p('M14.5 3.8C12.7 4.5 11.5 6.2 11.5 8.2C11.5 8.8 11.6 9.4 11.8 9.9L3.5 18.2L5.8 20.5L14.1 12.2C14.6 12.4 15.2 12.5 15.8 12.5C17.8 12.5 19.5 11.3 20.2 9.5H17L14.5 7Z'))
 export const Zap = make('Zap', p('M13 3L5 13.5H11.5L10.5 21L19 10H12.5Z'))
 
-// Design tool icons drawn for the toolkit (Ruijie, 7 Nov: "develop different icons for all tools"): each tool its own
+// Design tool icons drawn for the toolkit (7 Nov: "develop different icons for all tools"): each tool its own
 // drawing, none shared with a node, a category or a step (data/icons.ts, checked by icons.test.ts).
 /** Height suggestion: a tower with a height dimension beside it. */
 export const TowerHeight = make('TowerHeight', p('M6.5 20V4.5H11.5V20M3 20H21M14.5 4.5H19.5M17 6.5V18M15 8.5L17 6.5L19 8.5M15 16L17 18L19 16'))

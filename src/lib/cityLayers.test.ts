@@ -18,7 +18,7 @@ describe('Real Vancouver context layers', { timeout: 30_000 }, () => {
       expect(l.source.url, l.id).toMatch(/^https:\/\//)
       expect(l.source.retrieved, l.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       // Open data only; Vista's OpenStreetMap buildings are ODbL (share-alike, attribution in the app and the docs).
-      expect(l.licence.name, l.id).toMatch(/Open Government Licence|Creative Commons Attribution|Open Database License|Ruijie Liu's own work \(Vista\)/)
+      expect(l.licence.name, l.id).toMatch(/Open Government Licence|Creative Commons Attribution|Open Database License|Vista's own work/)
       expect(l.attribution.length, l.id).toBeGreaterThan(20)
       expect(l.crs.horizontal, l.id).toBe('EPSG:26910')
       expect('vertical' in l.datum, l.id).toBe(true)

@@ -1,4 +1,4 @@
-// Vista's Plain look for Real Vancouver (Ruijie, 3 Nov: "Make the model viewport page looks exactly like this as the one
+// Vista's Plain look for Real Vancouver (3 Nov: "Make the model viewport page looks exactly like this as the one
 // shown in vista", City overview, style=collage). Colours, shading, fog, chrome tokens and the overview camera come from
 // Vista's explorer @ 917b28e, read only: explorer.js (COLLAGE_COLORS, setSceneStyle, the uSceneStyle 2 branch of the main
 // fragment shader, computeCamera), explorer.css (body[data-scene-style="collage"]) and the live page's computed styles.
@@ -49,11 +49,11 @@ export const CHROME = {
   plateInk: '#ffffff',
 } as const
 
-/** Vista's City overview camera (Ruijie's link: cam=0.018,0.682,9710.399,2440.256,-534.808,20) in the Toolkit frame. */
+/** Vista's City overview camera (the link: cam=0.018,0.682,9710.399,2440.256,-534.808,20) in the Toolkit frame. */
 export const VISTA_OVERVIEW = { position: [9914.4, -118.2, 6160.9] as [number, number, number], target: [2365.1, -251.1, 20] as [number, number, number], fov: 45 }
 
 /**
- * Plan: north up from straight above the proposed tower, 1 km across the view. Ruijie called about 6 km "a good scale in
+ * Plan: north up from straight above the proposed tower, 1 km across the view. called about 6 km "a good scale in
  * general" (3 Nov), then asked for the tower "to the right scale" (3 km), then (6 Nov) "when I click on plan … the view
  * could be more zoomed in to the tower": at 1 km a 30 m tower is about 3% of the view's width, with its lot, the
  * neighbouring blocks and the streets around it readable. Zoom stays free (wheel, or Zoom in / Zoom out).
@@ -66,7 +66,7 @@ export function planCamera(centre: [number, number, number], aspect: number): { 
 }
 
 /**
- * The parallel 3D views (19 Nov, Sinnie: "3d view: axo/iso view to be added", then "axo should be one of the options of
+ * The parallel 3D views (19 Nov: "3d view: axo/iso view to be added", then "axo should be one of the options of
  * 3D (free, axo, iso)"): the eye at one of four corners of the chosen north, the same width across as the plan, drawn
  * in parallel projection (lib/planOrtho.ts). Iso is the true isometric: the eye 35.26° up, the three axes foreshortened
  * alike. Axo is the true architectural axonometric (plan oblique, 45° / 45°; 19 Nov, "is it a true axo view?"): the
@@ -95,7 +95,7 @@ export function axoCamera(centre: [number, number, number], aspect: number, bear
 export type MapMode = 'city' | 'observer' | 'inspect' | 'plan' | 'axo' | 'iso' | 'north' | 'south' | 'east' | 'west' | 'viewcone'
 
 /**
- * The 2D elevations (19 Nov, Sinnie: "for 2d, can you do plan, north, south, east, west; this should cut into the street
+ * The 2D elevations (19 Nov: "for 2d, can you do plan, north, south, east, west; this should cut into the street
  * right in front of the building so there's no building blocking the view"): the eye on the named side of the chosen
  * north, level, in parallel projection, with everything between the eye and the street in front of the building cut
  * away. The bearing (clockwise from north) the eye sits at.
@@ -128,7 +128,7 @@ export const MAP_MODES: { id: MapMode; label: string; title: string }[] = [
 ]
 
 /** Vista's caption under the view, per mode. */
-/** The same hints as gestures: what to do, one word for what it does (Ruijie, 6 Nov: icons and key words, not sentences). */
+/** The same hints as gestures: what to do, one word for what it does (6 Nov: icons and key words, not sentences). */
 export const MODE_GESTURES: Record<MapMode, [string, string][]> = {
   city: [['right-drag', 'orbit'], ['drag', 'pan'], ['scroll', 'zoom']],
   observer: [['drag', 'look'], ['Esc', 'leave']],
@@ -159,11 +159,11 @@ export const MODE_HINT: Record<MapMode, string> = {
 
 interface LookState {
   mode: MapMode
-  /** The corner Axo and Iso look from (19 Nov, Sinnie: "an option to choose from 4 angles"). */
+  /** The corner Axo and Iso look from (19 Nov: "an option to choose from 4 angles"). */
   corner: Corner
   /** The parallel projection last used from a corner (the corner is the main choice, 19 Nov: "angle is the main button"). */
   parallel: 'axo' | 'iso'
-  /** "Colour buildings by type" (Layers), on by default (Ruijie, 3 Nov: "keep it colourful with legend while keep the colour light"). */
+  /** "Colour buildings by type" (Layers), on by default (3 Nov: "keep it colourful with legend while keep the colour light"). */
   typeColours: boolean
   /** Neighbourhood and landmark labels (Vista's "Place labels"). */
   labels: boolean
@@ -172,7 +172,7 @@ interface LookState {
   /** A short note under the view (why a mode could not start, or what a click found). */
   note: string | null
 }
-/** Neighbourhood names on or off, remembered in this browser (Ruijie, 9 Nov: "make the neighborhood names turn on and off
+/** Neighbourhood names on or off, remembered in this browser (9 Nov: "make the neighborhood names turn on and off
  *  with buttons" over a quieter Site view). On by default: the names are how the Site step picks a neighbourhood. */
 const NAMES_KEY = 'ts.map.names'
 const namesOn = () => { try { return localStorage.getItem(NAMES_KEY) !== '0' } catch { return true } }

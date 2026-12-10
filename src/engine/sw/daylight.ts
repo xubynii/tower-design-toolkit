@@ -1,4 +1,4 @@
-// Interior daylight, ported from Sinnie Choi's Sun & Wind Studio (study.js: daylightFloor, dlSky, enHours, blindState,
+// Interior daylight, ported from the Sun & Wind Studio (study.js: daylightFloor, dlSky, enHours, blindState,
 // sunBounce, aseHours, aseFloor, daylightTower, aseTower and the plan's 'lux' layer). After Radiance / Daysim / Honeybee
 // practice: sky component per sensor from sixteen sight lines to the glass under the CIE overcast sky (daylight factor),
 // BRE split-flux internally reflected light, then a climate-based run over the LM-83 occupied hours of the CWEC year with

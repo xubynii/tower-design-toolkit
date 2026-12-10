@@ -1,4 +1,4 @@
-// Results of the daylight sDA / ASE node (a port of Sinnie Choi's Sun & Wind Studio daylight engine, engine/daylightSW.ts):
+// Results of the daylight sDA / ASE node (a port of the Sun & Wind Studio daylight engine, engine/daylightSW.ts):
 // the run's status, sDA and ASE per floor as her bars draw them, the evidence lines with their sources and flags, a plan of
 // one floor (daylight autonomy, daylight factor or hours of direct sun per 2 m cell, her colour ramps) and the presets.
 // Indicative early-design proxies, as her own note says: a LEED submission needs an hourly Radiance run.
@@ -186,7 +186,7 @@ export default function DaylightSWResults() {
           )}
         </div>
         {edited && <p className="mt-1 text-meta text-amber-800">Edited presets (your own team assumption).</p>}
-        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio, Sinnie Choi</a> · weather: CWEC2020 Vancouver Intl AP, hourly, as her app loads it.</p>
+        <p className="mt-2 text-meta text-muted">Engine: <a href={SRC.engine.url} target="_blank" rel="noreferrer" className="hover:text-accent">Sun &amp; Wind Studio</a> · weather: CWEC2020 Vancouver Intl AP, hourly, as the app loads it.</p>
       </Section>
     </div>
   )

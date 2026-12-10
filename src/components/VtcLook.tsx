@@ -1,4 +1,4 @@
-// The competition view's model in the display modes (lib/displayMode.ts; Ruijie, 6 Nov: "one with the surround
+// The competition view's model in the display modes (lib/displayMode.ts; , 6 Nov: "one with the surround
 // program and the legend and one with the gray or white model"; design system §9, 7 Nov):
 // - Program: each existing building in its ground-level use (lib/vtcUses.ts), in the same palette as Real Vancouver's
 //   types (lib/buildingUse.ts), with a labelled legend.

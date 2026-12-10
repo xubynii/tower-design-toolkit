@@ -1,4 +1,4 @@
-// Height suggestion for the selected tower (after Vista v37 view-height-suggestion-ui.js, Ruijie Liu): the tallest
+// Height suggestion for the selected tower (after Vista v37 view-height-suggestion-ui.js): the tallest
 // stack that clears every view-cone surface over each block (0.1 m clearance) and the zoning number, naming what
 // controls it. Adjust scales every block together (one undo step); Dismiss keeps the design; Undo restores the blocks.
 import { useState } from 'react'
@@ -79,7 +79,7 @@ export default function HeightTool() {
           </div>
         </div>
       )}
-      <Fold summary="A study height, not a City height entitlement">After Vista (Ruijie Liu). Zoning numbers are Vista's by-law transcriptions (unverified); study surfaces are assumptions.</Fold>
+      <Fold summary="A study height, not a City height entitlement">After Vista. Zoning numbers are Vista's by-law transcriptions (unverified); study surfaces are assumptions.</Fold>
     </div>
   )
 }

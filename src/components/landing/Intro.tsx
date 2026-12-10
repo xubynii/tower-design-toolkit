@@ -1,4 +1,4 @@
-// The cover of the tool. Ruijie, 7 Nov, after pentagram.com: "an interactive box where it switches between the name
+// The cover of the tool. , 7 Nov, after pentagram.com: "an interactive box where it switches between the name
 // Tower Design Toolkit and 'A Tower Design by ___' … four options … by default architecture students … one option that
 // indicates they could customize instead of going with our presets … an interactive shelf, like a running system where
 // the nodes could be put on … they are actually designing their workflow and they can enter the tool from there with
@@ -13,7 +13,7 @@
 //     like how Grasshopper connects its nodes"): drag (or click, or press C) from a node's connection point to another node
 //     to wire them; a wire back to a task earlier on its path is a return connection that closes a loop, found from the
 //     directed wires alone (lib/workflowGraph.ts returnEdges), never from positions or lanes. Loops are local, any number,
-//     anywhere (Ruijie, 7 Nov: no global Loop button, no permanent loop hints): guidance appears only on the connection
+//     anywhere (7 Nov: no global Loop button, no permanent loop hints): guidance appears only on the connection
 //     point ("Connect nodes"), on a target that would close a loop ("Create loop"), and on a hovered, focused or selected
 //     return ("Return to …"). Select a wire to see it and remove it; Undo (Ctrl+Z) brings it back. The workflow is what is
 //     reached from Start along the wires, in that order; a node on the board but wired to nothing shows a dashed outline
@@ -66,8 +66,8 @@ const roleIcon = (r: RoleId) => (r === 'custom' ? TYPE_ICONS.explore : TYPE_ICON
 const presetOf = (r: RoleId): Preset | null => (r === 'custom' ? null : USER_TYPES.find((t) => t.id === r)?.presets[0] ?? null)
 // Each node wears its phase's colour, so it is plain which lane of the string it belongs in.
 // Every node the board can hold: the checks, and the design steps (lib/workflow/designNodes.ts) that lead each phase.
-/** The home page's own default for a preset (17 Nov: the competition default as on Ruijie's main, 15 nodes); the toolkit's
- *  presets (lib/userTypes.ts) are unchanged. Ped. wind comfort is Sinnie's Sun & Wind node. */
+/** The home page's own default for a preset (17 Nov: the competition default as on the main, 15 nodes); the toolkit's
+ *  presets (lib/userTypes.ts) are unchanged. Ped. wind comfort is the Sun & Wind node. */
 const HOME_DEFAULT: Record<string, string[]> = {
   'designer.competition': ['built.vtc-rules', 'built.fsr', 'built.pr-streetwall', 'built.pr-frontage', 'built.pr-ground', 'built.sun', 'built.wind-screen', 'built.sw-wind-comfort', 'built.sky-room', 'built.culture-claims', 'built.provenance'],
 }
@@ -79,7 +79,7 @@ const NODES = [
   ...BUILT_NODES.map((n) => { const phase: PhaseId = phaseOfNode(n.id)?.id ?? 'site'; return { id: n.id, name: n.name, icon: NODE_ICONS[n.id], phase, hue: PHASE_HUE[phase], projects: n.projects ?? (['vtc', 'city'] as ('vtc' | 'city')[]) } }),
   ...DESIGN_NODES.map((d) => ({ id: d.id, name: d.name, icon: STEP_ICONS[d.step], phase: d.phase, hue: PHASE_HUE[d.phase], projects: ['vtc', 'city'] as ('vtc' | 'city')[] })),
   // Claims and the AI use log live in the Submission checklist inside the toolkit, but the home page shows them as tools
-  // so its default reads as Ruijie's (17 Nov, Sinnie: "only do this change for the home page i want the full 15 nodes").
+  // so its default reads as the (17 Nov: "only do this change for the home page i want the full 15 nodes").
   ...HOME_ONLY.map((id) => { const n = nodeById(id)!, phase: PhaseId = phaseOfNode(id)?.id ?? 'present'; return { id, name: n.name, icon: NODE_ICONS[id], phase, hue: PHASE_HUE[phase], projects: n.projects ?? (['vtc', 'city'] as ('vtc' | 'city')[]) } }),
 ]
 /** A preset's checks as a design process: the design step of each phase they use goes in front of that phase. */
@@ -103,7 +103,7 @@ const COVER_LAYOUT = 2
 /** The travelling dots: a wave every 10 s (longer when the route is longer); each step of the route takes 0.9 s and
  *  starts 0.3 s after the one before it. The route goes round each loop twice before moving on (lib/coverRun.ts). */
 const WAVE_EVERY = 10_000, WAVE_STEP = 300, WAVE_WIRE = 900, WAVE_REST = 2_000
-/** The loop colour (one for the wire back and the forward wires it closes): orange, the complement of the run's blue (206° + 180°; Ruijie, 7 Nov). */
+/** The loop colour (one for the wire back and the forward wires it closes): orange, the complement of the run's blue (206° + 180°; , 7 Nov). */
 // Wires by meaning (design system §4, §7, 7 Nov): every connection, return connections included, is the neutral edge
 // colour by default; a return connection is told apart by its dashed line, its return mark and its arrow, not by colour.
 // The selected or hovered wire turns the interaction blue. The travelling dots show the run in the same blue.
@@ -119,10 +119,10 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   const [size] = useState(() => Math.round(ICON.feature * Math.max(0.72, Math.min(1, (typeof window === 'undefined' ? 1200 : window.innerWidth) / 1200))))
 
   // ---- the workflow: the nodes on the board, the wires between them, and where it came from
-  // Ruijie, 7 Nov: "Returning to the landing page must restore the active workflow, including its nodes, connections,
+  // , 7 Nov: "Returning to the landing page must restore the active workflow, including its nodes, connections,
   // local loops, name, and selected starting preset. A fresh default workflow should appear only when the user explicitly
   // starts a new workflow" (lib/coverWorkflow.ts; the default only on a first visit, or New / a role / a preset).
-  // The landing always opens with the default workflow, unedited (17 Nov, Sinnie: "it should be the unedited version of
+  // The landing always opens with the default workflow, unedited (17 Nov: "it should be the unedited version of
   // the default workflow"); edits made here still travel into the toolkit with Enter, but are not brought back next visit.
   const [init] = useState<ReturnType<typeof restoreCoverWorkflow>>(() => null)
   const startIds = (() => { const p = presetOf('designer'); return byPhase(designed(p ? homeNodes(p) : [])) })()
@@ -139,7 +139,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   // The run: what Start reaches along the wires, in that order. A wire to an earlier node (or itself) is a loop.
   const chain = useMemo(() => walk(edges), [edges])
   const chainRef = useRef(chain); chainRef.current = chain
-  // Return connections, from the directed wires alone (Ruijie, 7 Nov): not from positions or lanes.
+  // Return connections, from the directed wires alone (7 Nov): not from positions or lanes.
   const returns = useMemo(() => returnEdges(edges), [edges])
   const isLoop = (e: Edge) => returns.has(key(e))
   const loop = returns.size > 0
@@ -155,7 +155,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   // ---- layout: the string's band across the top, its two ends, the room below
   const dims = useRef({ W: typeof window === 'undefined' ? 1200 : window.innerWidth, H: typeof window === 'undefined' ? 800 : window.innerHeight })
   const [, relayout] = useState(0)
-  // Ruijie, 7 Nov: "Keep the editable workflow at the top. Put unused nodes in a stable, compact library tray … Prevent
+  // , 7 Nov: "Keep the editable workflow at the top. Put unused nodes in a stable, compact library tray … Prevent
   // interactive tiles from appearing behind the assistant or title." The band holds the five lanes; the foot of each lane
   // is its shelf, where its unused nodes wait in a fixed order (its height fits all of that phase, so it never jumps).
   const band = () => { const { W, H } = dims.current; return { x0: 0, y0: 0, x1: W, y1: Math.max(340, H * 0.46) } }
@@ -176,7 +176,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   }
   /** Where nodes on the board sit: below the lane headers, above the shelves. */
   const nodeArea = () => { const b = band(); return { y0: b.y0 + 140, y1: b.y1 - 14 - shelfGeom().h } }
-  /** The workflow card (Ruijie, 7 Nov, landing atmosphere): the stable ivory surface around Start, the lanes and Enter. */
+  /** The workflow card (7 Nov, landing atmosphere): the stable ivory surface around Start, the lanes and Enter. */
   const cardBox = () => {
     if (narrow()) return { L: 12, R: dims.current.W - 12, T: 50, B: 50 + 196 }
     const s = span(), b = band(), t = ICON.feature + 8; return { L: s.sx - t / 2 - 18, R: s.ex + t / 2 + 18, T: 54, B: b.y1 + 4 }
@@ -227,7 +227,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
     if (!n) return
     const Lw = lane.x1 - lane.x0 - 12, L = lane.x0 + 6, T = lane.y0 - size / 2, E = lane.y1 + 2 - T, lab = 20
     if (Lw / n >= 92 && E >= size + lab) {
-      // Not a line (17 Nov, Sinnie: "no linear and more fun"): each tile takes a playful height across the whole lane,
+      // Not a line (17 Nov: "no linear and more fun"): each tile takes a playful height across the whole lane,
       // high and low in turn with a little chance in it, and a nudge sideways inside its own slot (so names never touch).
       const room = E - size - lab, slot = Lw / n, give = Math.max(0, (slot - 92) / 2)
       const rnd = (id: string, k: number) => { let h = k * 7919; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 100003; return (h % 1000) / 1000 }
@@ -336,7 +336,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   }
   const apply = (r: RoleId) => applyBoard(r, presetOf(r))
   const kept = useRef<Snap | null>(null)
-  // ---- the workflow assistant's proposals (Ruijie, 7 Nov): previewed on the canvas, then applied or discarded; applied
+  // ---- the workflow assistant's proposals (7 Nov): previewed on the canvas, then applied or discarded; applied
   // ones come back with Undo. A snapshot keeps the role, the board and where each node sat.
   type Snap = { role: RoleId; presetId: string | null; customName: string | null; on: string[]; edges: Edge[]; at: Map<string, { x: number; y: number }> }
   const snapshot = (): Snap => ({ role: roleRef.current, presetId: presetIdRef.current, customName: customNameRef.current, on: [...onRef.current], edges: [...edgesRef.current],
@@ -379,7 +379,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
     return () => window.removeEventListener('keydown', key)
   }) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The role menu previews (Ruijie, 7 Nov: "hover over different roles … make the corresponding preset appear on screen
+  // The role menu previews (7 Nov: "hover over different roles … make the corresponding preset appear on screen
   // to replace the demo one"): opening it keeps the string as it is; hovering or focusing a role shows that role's
   // workflow; leaving the list, Escape or a click outside puts the kept string back; a click on a role keeps it.
   const openMenu = () => {
@@ -409,7 +409,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
     return () => { window.removeEventListener('keydown', key); window.removeEventListener('pointerdown', outside, true) }
   }, [menu]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ---- Presets (Ruijie, 7 Nov: "a clearer Presets control that opens a compact panel while keeping the current workflow
+  // ---- Presets (7 Nov: "a clearer Presets control that opens a compact panel while keeping the current workflow
   // visible. Choosing a preset should update the same canvas"): hover or focus previews it on the canvas, leaving puts the
   // current workflow back, a click keeps it (Undo brings the previous one back).
   const [presetsOpen, setPresetsOpen] = useState(false)
@@ -472,7 +472,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   // ---- the ropes (verlet), keyed by link, and the frame loop that moves everything
   const ropes = useRef(new Map<string, Rope>())
   const ropeLine = useRef(new Map<string, SVGPathElement | null>())
-  // Enter's hint (Ruijie, 7 Nov: "give the visual hint by popping the Enter button … so that users know where to click
+  // Enter's hint (7 Nov: "give the visual hint by popping the Enter button … so that users know where to click
   // once they set up the nodes"): the tile pops and a ring ripples out once, never while the visitor is mid-drag.
   const enterTile = useRef<HTMLSpanElement>(null)
   const enterRing = useRef<HTMLSpanElement>(null)
@@ -486,7 +486,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   // One dot per step of the route (a wire inside a loop is travelled more than once), and each wire's current points.
   const routeDots = useRef<(SVGCircleElement | null)[]>([])
   const wirePts = useRef(new Map<string, { x: number; y: number }[]>())
-  // A loop's ring (Ruijie, 7 Nov: "make the loop strings a different colour from the main string, once they loop the entire
+  // A loop's ring (7 Nov: "make the loop strings a different colour from the main string, once they loop the entire
   // loop turn into 1 colour"): the wire back plus every forward wire between its two ends, all in the loop colour.
   const links = useMemo(() => {
     const ring = new Set<string>()
@@ -500,7 +500,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
     const id = setTimeout(() => popEnterRef.current(), 900)
     return () => clearTimeout(id)
   }, [edges])
-  // The dots' route: the workflow in order, twice round each loop before the next step (Ruijie, 7 Nov).
+  // The dots' route: the workflow in order, twice round each loop before the next step (7 Nov).
   const route = useMemo(() => dotRoute(edges, returns), [edges, returns])
   const routeRef = useRef(route); routeRef.current = route
   // Each wire's arrow (its direction), the passive return mark on a return, and an invisible point a keyboard can focus
@@ -509,7 +509,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
   const retMarks = useRef(new Map<string, SVGGElement | null>())
   const mids = useRef(new Map<string, HTMLButtonElement | null>())
   const midAt = useRef(new Map<string, { x: number; y: number }>())
-  // Which wire shows its label: selected, else focused, else hovered (Ruijie, 7 Nov: "Return to [node]" only then).
+  // Which wire shows its label: selected, else focused, else hovered (7 Nov: "Return to [node]" only then).
   const [selectedWire, setSelectedWire] = useState<string | null>(null)
   const [focusWire, setFocusWire] = useState<string | null>(null)
   const [hoverWire, setHoverWire] = useState<string | null>(null)
@@ -527,7 +527,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
     setNotice({ text: l?.loop ? `Return to ${label(l.b)} removed` : 'Connection removed', x: at.x, y: at.y })
   }
   const ropeHit = useRef(new Map<string, SVGPathElement | null>())
-  // Movement explains an action (Ruijie, 7 Nov): a new wire draws itself in. Each wire's direction: a see-through arrow,
+  // Movement explains an action (7 Nov): a new wire draws itself in. Each wire's direction: a see-through arrow,
   // and dots travelling along it in a wave every 10 s (with reduced motion, the arrow alone).
   const prevKeys = useRef<Set<string> | null>(null)
   // A wire being rewired: its loose end follows the pointer.
@@ -576,7 +576,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
 
     const draw = () => bodies.current.forEach((b, i) => {
       const d = els.current[i]
-      if (d) d.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r).toFixed(1)}px, 0) scale(${b.s.toFixed(3)})` // upright, never turned (Ruijie, 7 Nov)
+      if (d) d.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r).toFixed(1)}px, 0) scale(${b.s.toFixed(3)})` // upright, never turned (7 Nov)
     })
     const pop = (i: number) => { if (!still) els.current[i]?.querySelector('.node-tile')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 340, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }) }
     const ropeStep = (dt: number, t: number) => {
@@ -591,7 +591,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
           ropes.current.set(l.key, rope)
         }
         // A loop runs back from its later node to its earlier one and bulges to the right of that way (on screen), so with
-        // the run it closes a counterclockwise circle (Ruijie, 7 Nov): back from right to left, it arcs above the run.
+        // the run it closes a counterclockwise circle (7 Nov): back from right to left, it arcs above the run.
         const span = Math.max(1, Math.hypot(B.x - A.x, B.y - A.y)), sag = l.loop ? 70 : Math.min(42, span * 0.3)
         const side = l.loop && span > 1 ? { x: -(B.y - A.y) / span, y: (B.x - A.x) / span } : { x: 0, y: 1 }
         const p = rope.pts, g = still ? 0 : 900 * dt * dt
@@ -627,7 +627,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
       }
       // The travelling dots, the way each wire runs (a return's runs back): every 10 s one run goes from Start to Enter at a
       // normal pace, each step just after the one before it, twice round each loop before moving on; then the dots rest
-      // until the next run (Ruijie, 7 Nov).
+      // until the next run (7 Nov).
       if (!still) {
         const R = routeRef.current, cycle = Math.max(WAVE_EVERY, (R.length - 1) * WAVE_STEP + WAVE_WIRE + WAVE_REST), tt = t % cycle
         const runEnd = (R.length - 1) * WAVE_STEP + WAVE_WIRE, n = Math.floor(t / cycle)
@@ -757,7 +757,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
     b.held = true
     drag.current = { i, ox: cx - r.left - b.x, oy: cy - r.top - b.y, sx: cx, sy: cy, px: cx, py: cy, pt: performance.now(), moved: false }
   }
-  // Connecting (Ruijie, 7 Nov, after Miro: "hover to the 4 sides of the nodes, give the preview to indicate that they
+  // Connecting (7 Nov, after Miro: "hover to the 4 sides of the nodes, give the preview to indicate that they
   // could connect the node by drag and connect"; then "allow for creating loops and allow for drag and unconnect the
   // nodes like how Grasshopper connects its nodes"): a node on the board shows a handle on each side on hover; dragging
   // from one draws a curved connector; let go on a node (or Enter) to wire them, a wire back to an earlier node being a
@@ -907,7 +907,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
     const nodes = [...chain]
     const vtc = nodes.filter((id) => NODES[idx(id)].projects.includes('vtc')).length, city = nodes.filter((id) => NODES[idx(id)].projects.includes('city')).length
     const project = preset && !edited ? preset.project : vtc >= city ? 'vtc' : 'city'
-    // Entering always starts on the Site step (17 Nov, Sinnie: "make the users always start with site after entering").
+    // Entering always starts on the Site step (17 Nov: "make the users always start with site after entering").
     const step = 'site' as const
     const run = () => { enterToolkit(); void startPreset({ id: preset && !edited ? preset.id : null, type: role === 'custom' ? null : role, name: loop ? `${name} · with a loop` : name, goal: preset?.goal, project, step, nodes }) }
     if (still) { run(); return }
@@ -992,7 +992,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
               onPointerEnter={() => setHoverWire(l.key)} onPointerLeave={() => setHoverWire((h) => (h === l.key ? null : h))} />
             <path ref={(p) => { ropeLine.current.set(l.key, p) }}
               fill="none" stroke={tipKey === l.key ? EDGE_ACTIVE : EDGE} strokeOpacity={0.9} strokeWidth={tipKey === l.key ? 2.25 : 1.4} strokeDasharray={l.loop ? '5 4' : undefined} strokeLinecap="round" data-ring={l.ring ? '' : undefined} data-return={l.loop ? '' : undefined} style={{ pointerEvents: 'none' }} />
-            {/* No direction arrows on the cover's wires (Ruijie, 7 Nov: "get rid of the arrows in the landing page"): the line
+            {/* No direction arrows on the cover's wires (7 Nov: "get rid of the arrows in the landing page"): the line
                 runs Start → Enter, the travelling dots show the way, and a return connection keeps its dashed line and
                 return mark. */}
             {/* a return connection's passive mark: a small return arrow on its route */}
@@ -1163,7 +1163,7 @@ export default function Intro({ onEnter, reduced = false }: { onEnter: () => voi
         )
       })()}
 
-      {/* the top bar: the name at the left; who it is for, compact and editable, at the right (Ruijie, 7 Nov) */}
+      {/* the top bar: the name at the left; who it is for, compact and editable, at the right (7 Nov) */}
       <div aria-hidden className="absolute left-5 top-3.5 z-20 text-control font-semibold text-ink">Tower Design Toolkit</div>
       <div ref={sentenceEl} className="absolute right-5 top-2.5 z-20 text-ink" data-testid="cover-box">
         <p className="flex items-center gap-1 text-meta text-muted"><span className="hidden sm:inline">A tower design by</span>

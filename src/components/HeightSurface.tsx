@@ -1,4 +1,4 @@
-// Height limits and suggestion surface (Context Model C01-M03, extended with Vista v37's height model, Ruijie Liu,
+// Height limits and suggestion surface (Context Model C01-M03, extended with Vista v37's height model,
 // 3 Nov 2026): over downtown, the whole city, around the selected tower, or an area the user draws, three views:
 //   View cones  the lowest cone surface: the 8 City-sourced estimates solid, the 16 Vista study surfaces striped
 //               (a team assumption, not a City ceiling).
@@ -273,7 +273,7 @@ function Readout() {
       ) : mode !== 'cones' ? <div className="text-slate-500">Loading the zoning references…</div> : null}
       {answer.cones.length ? answer.cones.map((h) => <ConeLine key={h.surface.cone.id} s={h.surface} z={h.z} ground={ground} />) : <div><b className="text-ink">No view-cone limit</b> here. Other height rules still apply.</div>}
       {answer.notes.filter((n) => !/^The lowest cone|is an estimate/.test(n)).map((n) => <div key={n} className="text-flag-unresolved">{n}</div>)}
-      <div className="text-meta text-slate-500">{where} · study tool after Vista (Ruijie Liu); the City's View Cone Assessment and by-laws govern</div>
+      <div className="text-meta text-slate-500">{where} · study tool after Vista; the City's View Cone Assessment and by-laws govern</div>
     </div>
   )
 }

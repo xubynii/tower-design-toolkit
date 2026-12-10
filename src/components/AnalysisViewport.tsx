@@ -1,6 +1,6 @@
 // The analysis view (lib/analysisView.ts): a second viewport beside the model that draws one check's result in more
 // detail, with its own camera. It reads the same store as the model, so moving, reshaping or re-programming a tower in
-// the main view redraws the analysis here at once (Sinnie, 13 Nov). What it draws per check:
+// the main view redraws the analysis here at once (13 Nov). What it draws per check:
 //   - Sun & shadow: the design's shadow for every daylight hour of the chosen day, the hour shown drawn dark, with the
 //     date and hour, the shadow's reach and its area outside the towers;
 //   - Solar access, Wind, Energy: their analytical colour layer, on in this view whatever the main view's display mode;
@@ -202,7 +202,7 @@ function UseStack({ towers, base }: { towers: Tower[]; base: number }) {
   )
 }
 
-/** The existing buildings around the site (Sinnie, 13 Nov: "include nearby building in the analysis viewport"): Real
+/** The existing buildings around the site (13 Nov: "include nearby building in the analysis viewport"): Real
  * Vancouver's measured buildings (the ones the main view hides under the design stay hidden), or the competition
  * context model, within reach of the site, as one quiet mesh. */
 function NearbyBuildings({ centre, reach }: { centre: Pt; reach: number }) {

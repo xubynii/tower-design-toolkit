@@ -1,4 +1,4 @@
-// The tower's façade as built (17 Nov 2026, Sinnie: "when I get to facade tool, I want to actually see the changes apply to
+// The tower's façade as built (17 Nov 2026: "when I get to facade tool, I want to actually see the changes apply to
 // the 3d model ... a view mode ... where you see the facade and exterior with materials"). The View › Façade mode draws,
 // over the solid tower, each floor's faces in the zone the Façade zones tool gives them (engine/sw/plate.ts zoneFor):
 // the vision glass band at its window-to-wall ratio, the spandrels, mullions every 1.5 m, and the zone's device at its

@@ -1,5 +1,5 @@
-// Direct editing of a tower's stacked blocks in the 3D view, after Sinnie Choi's Downtown Massing Tool (scene3d.js,
-// ported with her permission, 6 Nov 2026; Ruijie: "match the functions to the Massing tool … allow the user to directly
+// Direct editing of a tower's stacked blocks in the 3D view, after the Downtown Massing Tool (scene3d.js,
+// ported with permission, 6 Nov 2026; "match the functions to the Massing tool … allow the user to directly
 // toggle on the model to alter the massing and form"). Two modes, as hers:
 //   Face  drag a side face to push or pull it (the opposite face stays put); drag the roof to change the block's height
 //         in whole storeys (the blocks above ride on it, since blocks stack).
@@ -60,7 +60,7 @@ export function hitBlocks(t: Tower, baseZ: number, ray: Ray3): BlockHit | null {
   return best
 }
 
-/** Parameter along the line O + s·N of the point nearest the ray (Sinnie's axisParam); null when they are parallel. */
+/** Parameter along the line O + s·N of the point nearest the ray (the axisParam); null when they are parallel. */
 export function axisParam(O: V3, N: V3, ray: Ray3): number | null {
   const w0 = [O[0] - ray.o[0], O[1] - ray.o[1], O[2] - ray.o[2]]
   const dot = (p: number[], q: number[]) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2]

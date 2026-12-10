@@ -1,5 +1,5 @@
-// "Copy instructions for my AI agent" (Ruijie, 7 Nov: "External agents should receive the versioned design instructions
-// and a structured brief before generating icons"). The task itself is Ruijie's own prompt ("Create an icon for my custom
+// "Copy instructions for my AI agent" (7 Nov: "External agents should receive the versioned design instructions
+// and a structured brief before generating icons"). The task itself is the own prompt ("Create an icon for my custom
 // Tower Design Toolkit node…", 7 Nov), followed by what an agent needs to carry it out here: the pack's files, the brief
 // words, the two package shapes, what to return and what never to claim.
 import { CURRENT_STYLE, CUES, OBJECTS, STYLE_PACK_URL } from './brief'

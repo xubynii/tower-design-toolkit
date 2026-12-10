@@ -1,4 +1,4 @@
-// The project workflow, one for the landing page and the workspace (Ruijie, 7 Nov: "The landing page and working
+// The project workflow, one for the landing page and the workspace (7 Nov: "The landing page and working
 // environment must read and edit the same project workflow. Share the same nodes, settings, connections, branches, and
 // loops. Store their visual layouts separately"). The record is the landing page's (lib/coverWorkflow.ts: nodes,
 // directed edges with their return connections, name, starting preset, and the landing page's own node positions); this
@@ -46,7 +46,7 @@ interface WorkflowState {
   proposal: Board | null
   /** The last change, in words, for the status line and screen readers. */
   note: string | null
-  /** The workflow as it was when the editor opened (Ruijie, 9 Nov: edit, then Confirm, or Discard to go back to this). */
+  /** The workflow as it was when the editor opened (9 Nov: edit, then Confirm, or Discard to go back to this). */
   base: ProjectWorkflow | null
   load: () => void
   setMode: (m: DockMode) => void

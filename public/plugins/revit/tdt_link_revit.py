@@ -14,7 +14,7 @@ generic models). In the Toolkit, map masses (IfcBuildingElementProxy) or whole s
 name your masses or their category so the roles read: Tower massing, Podium, Below grade, Landscape, Urban design,
 Context, Site boundary. IFC carries metres and the project's true north.
 
-Written by the Tower Design Toolkit team (UBC ARCH 540), MIT licence. Not yet tested inside Revit (it was not installed
+Written by the Tower Design Toolkit team (UBC ), MIT licence. Not yet tested inside Revit (it was not installed
 where it was written): treat it as unverified and tell us what happens.
 """
 import os

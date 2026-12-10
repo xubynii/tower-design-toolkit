@@ -1,4 +1,4 @@
-// The tour's offer to a new visitor (Sinnie, 20 Nov): a small card in the corner of the cover, once per browser.
+// The tour's offer to a new visitor (20 Nov): a small card in the corner of the cover, once per browser.
 // Take it, or Not now; either way it is not shown again (the tour stays in the top bar's More menu and on the
 // start page under Other ways in).
 import { useState } from 'react'

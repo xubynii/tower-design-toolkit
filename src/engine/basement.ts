@@ -1,4 +1,4 @@
-// Below grade (Ruijie, 6 Nov 2026: "the site model need to consider the traffic and basement experience, so that to avoid
+// Below grade (6 Nov 2026: "the site model need to consider the traffic and basement experience, so that to avoid
 // conflict on geometric assume a safe and thick ground height and assume that users will need to dig on the ground to
 // bring in basement levels"). A tower can carry basement levels under its podium (or its tower): whole storeys dug into
 // a ground that is always thick enough to hold them, with the parking they give, the ramp they need and whether that
@@ -24,7 +24,7 @@ export interface Basement {
   from?: 'model'
 }
 
-/** A first basement when the person adds one (team assumption; parking floor-to-floor after Sinnie Choi's dtmass, 3.2 m). */
+/** A first basement when the person adds one (team assumption; parking floor-to-floor after the dtmass, 3.2 m). */
 export const DEFAULT_BASEMENT: Basement = { levels: 2, f2f: 3.2, use: 'parking', extent: 'podium' }
 export const MAX_BASEMENT_LEVELS = 8
 /** The site model's ground is at least this thick, and always this much deeper than the deepest basement (team assumption). */
@@ -34,7 +34,7 @@ export const GROUND_MARGIN = 10
 export const STALL_AREA_M2 = 30
 /** Share of a mixed basement given to parking (team assumption). */
 export const MIXED_PARKING_SHARE = 0.6
-/** Ramp: 12.5 % slope plus 8 m of transitions, 6.1 m wide (after Sinnie Choi's dtmass; team assumption, by-law unread). */
+/** Ramp: 12.5 % slope plus 8 m of transitions, 6.1 m wide (after the dtmass; team assumption, by-law unread). */
 export const RAMP_SLOPE = 0.125
 export const RAMP_TRANSITIONS = 8
 export const RAMP_WIDTH = 6.1
@@ -103,7 +103,7 @@ export function basementSummary(t: Tower): BasementSummary | null {
   // The ramp runs along a side of the dig: the longest side bounds it (a straight ramp; a helix is the designer's call).
   let longestRun = 0
   for (let i = 0; i < ring.length; i++) { const [x0, y0] = ring[i], [x1, y1] = ring[(i + 1) % ring.length]; longestRun = Math.max(longestRun, Math.hypot(x1 - x0, y1 - y0)) }
-  const src = { label: 'Team assumption (Tower Design Toolkit); ramp after Sinnie Choi\'s Downtown Massing Tool' }
+  const src = { label: 'Team assumption (Tower Design Toolkit); ramp after \'s Downtown Massing Tool' }
   const rules: RuleResult[] = [
     { id: 'basement-ground', label: 'Ground deep enough to dig', value: `${depth.toFixed(1)} m of basement in a ${groundThickness([t]).toFixed(0)} m ground`, threshold: `ground ≥ basement depth + ${GROUND_MARGIN} m and ≥ ${GROUND_MIN_THICKNESS} m`, state: 'pass', flag: TEAM, source: src },
     { id: 'basement-ramp', label: 'Ramp fits along the dig', value: `${rampLength.toFixed(1)} m ramp, longest side ${longestRun.toFixed(1)} m`, threshold: `straight ramp at ${(RAMP_SLOPE * 100).toFixed(1)} % plus ${RAMP_TRANSITIONS} m transitions`, state: rampLength <= longestRun ? 'pass' : 'warn', flag: TEAM, source: src, note: rampLength <= longestRun ? undefined : 'Longer than any side of the dig: fold it (a switchback or helix), or reduce the levels.' },
