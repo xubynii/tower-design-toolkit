@@ -5,6 +5,15 @@
     <!-- iPad (9 Dec 2026): maximum-scale stops Safari zooming in on a focused field (people can still pinch-zoom);
          viewport-fit lets the shell pad itself clear of the rounded corners; the app can be added to the Home Screen. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <!-- Tablets (9 Dec 2026: "decrease font size and size of everything to fit better the screen"): drawn at 85%, so an
+         iPad Pro 11 gets about 1400 x 980 px of layout instead of 1194 x 834. Phones and desktops stay at 100%. -->
+    <script>
+      (function () {
+        var s = Math.min(screen.width, screen.height)
+        if (s >= 700 && matchMedia('(pointer: coarse)').matches)
+          document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=0.85, minimum-scale=0.85, maximum-scale=0.85, viewport-fit=cover')
+      })()
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
