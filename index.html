@@ -2,7 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- iPad (9 Dec 2026): maximum-scale stops Safari zooming in on a focused field (people can still pinch-zoom);
+         viewport-fit lets the shell pad itself clear of the rounded corners; the app can be added to the Home Screen. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tower Toolkit" />
     <meta name="description" content="Tower Design Toolkit: an open-source, web-first platform for designing a tall building in Vancouver." />
     <title>Tower Design Toolkit</title>
     <meta name="theme-color" content="#1f5f8b" />

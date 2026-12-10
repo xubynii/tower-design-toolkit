@@ -7,7 +7,8 @@ import { startSiteFit } from './lib/siteFit'
 import { startAutoAlign } from './lib/autoAlign'
 const BoardComposer = lazy(() => import('./components/boards/BoardComposer'))
 const RenderTab = lazy(() => import('./components/RenderTab'))
-import { togglePanel, usePanels, usePanelWidths } from './lib/panels'
+import { startCompactPanels, togglePanel, usePanels, usePanelWidths } from './lib/panels'
+import { startTouch } from './lib/touch'
 import { PanelRail, PanelResizer } from './components/PanelToggle'
 import ImportHost from './components/ImportHost'
 import { NodeBuilderHost } from './components/NodeBuilder'
@@ -62,12 +63,14 @@ export default function App() {
   useEffect(() => { if (route === 'workflow' && useProjectWorkflow.getState().mode !== 'builder') openBuilder() }, [route])
 
   // Step following and the first step, which the phase row used to start (the row is gone; the Workflow card has the phases).
-  useEffect(() => { const stop = startStepFollow(); startOnSite(whenRestored()); const stop2 = startPresentSync(); const stop3 = startSiteView(); const stop4 = startMassingClear(); const stop5 = startSiteFit(); const stop6 = startAutoAlign(); return () => { stop(); stop2(); stop3(); stop4(); stop5(); stop6() } }, [])
+  useEffect(() => { const stop = startStepFollow(); startOnSite(whenRestored()); const stop2 = startPresentSync(); const stop3 = startSiteView(); const stop4 = startMassingClear(); const stop5 = startSiteFit(); const stop6 = startAutoAlign(); const stop7 = startCompactPanels(); const stop8 = startTouch(); return () => { stop(); stop2(); stop3(); stop4(); stop5(); stop6(); stop7(); stop8() } }, [])
   useEffect(() => { document.title = `${stageDef(phase).label} · Tower Design Toolkit` }, [phase])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return
+      // A key a design tool already took (a typed line length, a push / pull value) is not a phase key as well.
+      if (e.defaultPrevented) return
       const s = useStore.getState()
       // The builder covers the workspace: its own keys apply there, not the workspace's (the phase keys would move the step under it).
       if (useProjectWorkflow.getState().mode === 'builder') return

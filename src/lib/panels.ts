@@ -15,8 +15,25 @@ function read(): Record<Side, boolean> {
 export const usePanels = create<Record<Side, boolean>>(() => read())
 usePanels.subscribe((s) => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* storage off: still works this session */ } })
 
+// Narrow screens (an iPad, landscape 1024 px or portrait; 9 Dec 2026, Sinnie: "I want the iPad version of my tool"): with
+// both side panels open the model kept about 400 px, so under 1100 px one side panel shows at a time. Opening one folds
+// the other; the model gets the rest.
+export const COMPACT_QUERY = '(max-width: 1099px)'
+export const isCompact = () => typeof matchMedia === 'function' && matchMedia(COMPACT_QUERY).matches
+
 export function togglePanel(side: Side) {
-  usePanels.setState((s) => ({ [side]: !s[side] }) as Record<Side, boolean>)
+  const other: Side = side === 'left' ? 'right' : 'left'
+  usePanels.setState((s) => (!s[side] && isCompact() ? { [side]: true, [other]: false } : { [side]: !s[side] }) as Record<Side, boolean>)
+}
+
+/** On a narrow screen, or when the window becomes one, keep only one side panel open (the left, the workflow, first). */
+export function startCompactPanels(): () => void {
+  if (typeof matchMedia !== 'function') return () => {}
+  const mq = matchMedia(COMPACT_QUERY)
+  const fit = () => { if (mq.matches) { const s = usePanels.getState(); if (s.left && s.right) usePanels.setState({ left: true, right: false }) } }
+  fit()
+  mq.addEventListener('change', fit)
+  return () => mq.removeEventListener('change', fit)
 }
 
 export const PANEL_NAME: Record<Side, string> = { left: 'design tools', right: 'results' }

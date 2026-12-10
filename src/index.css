@@ -429,6 +429,33 @@ body {
 }
 @media (prefers-contrast: more) { .workspace-shell { background-image: none; } }
 
+/* iPad and other touch screens (9 Dec 2026, Sinnie: "I want the iPad version of my tool").
+   - No grey flash on a tap, no double-tap zoom on controls (pinch-zoom stays), no text-size boost in landscape.
+   - The 3D views take every finger: no page scroll or zoom under them, no magnifier or callout on a long press.
+   - The shell keeps clear of the rounded corners and the Home indicator (index.html viewport-fit=cover).
+   - With a finger or the Pencil (lib/touch.ts sets html[data-input="touch"]) the small chrome buttons grow to about
+     36 px, the size a fingertip can hit; with a trackpad or mouse they stay as designed. */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+canvas { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+[data-viewport], [data-analysis-region], [data-viewport] * { -webkit-touch-callout: none; }
+/* !important: the 3D canvas carries an inline touch-action: auto, which would let Safari scroll or zoom the page instead. */
+[data-viewport] canvas, [data-analysis-region] canvas { touch-action: none !important; }
+.workspace-shell {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+}
+html[data-input="touch"] [data-testid="top-bar"] :is(button.h-8, button.w-8) { min-height: 36px; min-width: 36px; }
+html[data-input="touch"] [data-testid="top-bar"] [role="tablist"] > button { min-height: 32px; }
+html[data-input="touch"] [data-panel] button.h-6.w-6,
+html[data-input="touch"] button.h-7.w-7 { min-height: 32px; min-width: 32px; }
+html[data-input="touch"] [data-resizer] { width: 14px; margin-left: -7px; margin-right: -7px; }
+/* The sheet frame's resize corner: 12 px for a pointer, 24 px for a finger. */
+html[data-input="touch"] [data-resize] { width: 24px; height: 24px; right: -12px; bottom: -12px; border-radius: 6px; }
+/* Hover-only reveals show at once on a touch screen. */
+@media (hover: none) { .group .group-hover\:opacity-100 { opacity: 1; } }
+
 /* The top bar in Presentation (Ruijie, 17 Nov: the dark bar was too heavy; keep the sense of switching). Golden glass,
    chosen from three looks: the bar takes the mode's golden-hour light (after Arc, whose toolbar takes the space's colour). */
 [data-stage="present"] {

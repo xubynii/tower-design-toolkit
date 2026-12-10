@@ -30,6 +30,7 @@ import VistaRig from './VistaRig'
 import VistaInset from './VistaInset'
 import DrawTools from './draw/DrawTools'
 import { DrawChrome } from './draw/ToolPanel'
+import TouchToolBar from './draw/TouchToolBar'
 import { useHiddenTowers } from '../lib/hiddenTowers'
 import OutriggerFloors from './OutriggerFloors'
 import DiagridLines from './DiagridLines'
@@ -760,6 +761,7 @@ export default function Viewport() {
       {!present && !hidden && <div className="pointer-events-none absolute left-3 top-3 z-20 flex [&>*]:pointer-events-auto"><ViewMenuSlot /></div>}
       {project === 'city' && !present && !hidden && <UiShow id="viewport.vista-inset"><VistaInset /></UiShow>}
       {!present && <DrawChrome />}
+      {!present && <TouchToolBar />}
       {present && <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 text-meta text-ink">A2 landscape · 594 × 420 mm · the capture is exactly this frame</div>}
       {/* Real Vancouver: below the map's mode tabs, which cover the top edge. */}
       {placing && !hidden && !picked && <div className={`pointer-events-none absolute left-1/2 ${project === 'city' && !present ? 'top-14' : 'top-3'} -translate-x-1/2 rounded-full bg-ink/85 px-3 py-1 text-xs text-white`}>Click the ground where the tower should stand · Esc keeps it where it is</div>}

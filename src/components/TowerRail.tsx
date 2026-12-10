@@ -29,11 +29,12 @@ export default function TowerRail() {
     setTool(id)
   }
   return (
-    <nav aria-label="Design tools" data-testid="tower-rail" className="glass-edge flex w-12 shrink-0 flex-col items-center gap-1 overflow-y-auto rounded-2xl bg-panel py-2" style={{ scrollbarWidth: 'none' }}>
+    <nav aria-label="Design tools" data-testid="tower-rail" className="glass-edge flex w-12 shrink-0 flex-col items-center gap-1 overflow-y-auto rounded-2xl bg-panel py-2 [@media(max-height:860px)]:gap-0" style={{ scrollbarWidth: 'none' }}>
       {TOOLS.map((t, i) => (t ? (
         <button key={t.id} type="button" data-tool={t.id} onClick={() => pick(t.id)} disabled={present && t.id !== 'select'}
           aria-label={t.label} aria-pressed={tool === t.id} aria-keyshortcuts={t.key || undefined} title={t.label + (t.key ? ` (${t.key})` : '')}
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-35 ${tool === t.id ? 'bg-ink text-white' : 'text-ink hover:bg-subtle'}`}>
+          // A landscape iPad (768 px tall, 9 Dec 2026): 32 px squares so every tool fits without scrolling.
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg outline-none transition-colors [@media(max-height:860px)]:h-8 [@media(max-height:860px)]:w-8 focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-35 ${tool === t.id ? 'bg-ink text-white' : 'text-ink hover:bg-subtle'}`}>
           <svg width={18} height={18} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={t.d} /></svg>
         </button>
       ) : <Sep key={`s${i}`} />)).flatMap((el, i) => (i === 0 && tool === 'select' && !present ? [el, (

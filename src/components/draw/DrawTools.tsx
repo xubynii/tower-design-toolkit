@@ -518,6 +518,8 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
   useEffect(() => {
     const r = R.current
     const down = (e: PointerEvent) => {
+      // Touch (iPad): only the first finger draws; a second one is the view's pinch and two-finger pan.
+      if (!e.isPrimary) return
       let t = tools().tool
       if (useStore.getState().phase === 'present') return
       // Select, Mass: a press on a mass picks it and a drag moves it (as Move); empty space orbits. Face is the
@@ -594,6 +596,7 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
       r.drag = { k: 'move', id: h.id, p0: p, grp, moved: false, mx: 0, my: 0 }
     }
     const move = (e: PointerEvent) => {
+      if (!e.isPrimary) return
       const t = tools().tool
       { const rc = el.getBoundingClientRect(); r.ptr = [e.clientX - rc.left, e.clientY - rc.top] }
       if (t === 'select' && !r.drag && !r.sticky) return
@@ -634,6 +637,7 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
       else if (d.k === 'rotT') { const deg = Math.round(((e.clientX - d.x) * 0.5) / 5) * 5; useStore.getState().updateTower(d.id, { rotation: ((d.r0 + deg) % 360 + 360) % 360 }); d.moved = true }
     }
     const up = (e: PointerEvent) => {
+      if (!e.isPrimary) return
       const d = r.drag; r.drag = null; orbit(true)
       if (!d) return
       if (d.k === 'rect' || d.k === 'circle') { clearOv(); if (d.pts.length) newMass(d.pts, d.b); return }
@@ -645,7 +649,8 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
       }
       if (d.copy) r.lastCopy = { id: d.id, dx: d.mx, dy: d.my }
       if (d.k === 'click') {
-        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5) return
+        // A finger moves a little more than a mouse during a tap.
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > (e.pointerType === 'mouse' ? 5 : 12)) return
         const tool = tools().tool
         if (tool === 'line') { const y0 = r.draft ? r.draft.y : startBase(e), p = ground(e, y0); if (!p) return; if (!r.draft) startDraft([p.x, p.y], y0, e.altKey); else { draftCursor([p.x, p.y], e.shiftKey, e.altKey); draftClick() } return }
         if (tool === 'measure') {
@@ -668,8 +673,10 @@ export default function DrawTools({ baseZ }: { baseZ: number }) {
     el.addEventListener('pointerdown', down, { capture: true })
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
+    // iPadOS can cancel a touch (a system gesture, the palm): end the drag as if lifted, so the view is not left locked.
+    window.addEventListener('pointercancel', up)
     el.addEventListener('dblclick', dbl)
-    return () => { el.removeEventListener('pointerdown', down, { capture: true }); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); el.removeEventListener('dblclick', dbl) }
+    return () => { el.removeEventListener('pointerdown', down, { capture: true }); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); el.removeEventListener('dblclick', dbl) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [el, camera, scene, controls, baseZ])
 

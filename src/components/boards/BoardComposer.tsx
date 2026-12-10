@@ -13,6 +13,7 @@ import Fold from '../Fold'
 import UiShow from '../ui/UiShow'
 import { isVisible, useUiItems, useUiVisibility } from '../../lib/ui/registry'
 import { useStore, type Shot } from '../../store'
+import { useTouch } from '../../lib/touch'
 import SubmissionPanel from './SubmissionPanel'
 import { useBoardFonts, useDrawData, useEvidence, useLoadedImages, useOverflow } from './useBoardData'
 import { BOARD_STYLES, SCALES, drawDrawing, drawTable, type DrawData, type StyleId } from '../../lib/boardDrawings'
@@ -120,12 +121,17 @@ function BoardCanvas({ index, evidence, onFrame, rev }: { index: number; evidenc
           <button key={f.id} type="button" style={pct(f)} aria-label={`Frame ${f.id}${tag ? `, ${tag.label}` : ''}`} aria-pressed={sel}
             title={f.role === 'title' || f.content.kind === 'text' || f.content.kind === 'empty' ? 'Double-click to type here' : undefined}
             onDoubleClick={() => startTyping(f)} onKeyDown={(e) => { if (e.key === 'Enter' && sel) { e.preventDefault(); startTyping(f) } }}
-            onClick={() => { if (drag.current?.moved) { drag.current = null; return } onFrame(index, f.id) }}
+            onClick={() => {
+              if (drag.current?.moved) { drag.current = null; return }
+              // Touch (iPad, 9 Dec 2026): no double-click or Enter to hand, so a second tap on a selected text frame types.
+              if (sel && useTouch.getState().touch && (f.role === 'title' || f.content.kind === 'text' || f.content.kind === 'empty')) { startTyping(f); return }
+              onFrame(index, f.id)
+            }}
             onPointerDown={(e) => { if (!sel || f.role !== 'body') return; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); drag.current = { id: f.id, x: e.clientX, y: e.clientY, f, resize: !!(e.target as HTMLElement).dataset.resize, moved: false } }}
             onPointerMove={move} onPointerUp={() => { if (drag.current && !drag.current.moved) drag.current = null }}
             onDragOver={(e) => { if (f.role === 'body') { e.preventDefault(); setOver(f.id) } }} onDragLeave={() => setOver(null)}
             onDrop={(e) => { e.preventDefault(); setOver(null); onFrame(index, f.id, e) }}
-            className={`absolute rounded-[2px] outline-none transition-shadow ${sel && f.role === 'body' ? 'cursor-move ' : ''}${sel ? 'ring-2 ring-sky-500' : over === f.id ? 'ring-2 ring-emerald-500' : 'hover:ring-1 hover:ring-sky-400/70 focus-visible:ring-2 focus-visible:ring-sky-500'}`}>
+            className={`absolute rounded-[2px] outline-none transition-shadow ${sel && f.role === 'body' ? 'cursor-move touch-none ' : ''}${sel ? 'ring-2 ring-sky-500' : over === f.id ? 'ring-2 ring-emerald-500' : 'hover:ring-1 hover:ring-sky-400/70 focus-visible:ring-2 focus-visible:ring-sky-500'}`}>
             {tag && <span className="pointer-events-none absolute left-1 top-1 rounded bg-slate-900/75 px-1.5 py-0.5 text-meta font-medium text-white">{tag.label}</span>}
             {sel && f.role === 'body' && <span data-resize="1" title="Drag to resize" className="absolute -bottom-1 -right-1 h-3 w-3 cursor-nwse-resize rounded-sm bg-sky-500" />}
           </button>
@@ -570,7 +576,7 @@ function AddPanel({ levels, evidence }: { levels: number; evidence: Record<strin
     ['Results table', { kind: 'table' }], ['Text', { kind: 'text', text: '', sizeMm: 4.5 }],
   ]
   return (
-    <aside className="flex w-64 shrink-0 flex-col overflow-y-auto border-r border-white/10" aria-label="Add to a sheet" data-testid="drawing-space">
+    <aside className="flex w-64 shrink-0 flex-col overflow-y-auto border-r border-white/10 max-[1179px]:w-56 max-[899px]:w-auto max-[899px]:border-t" aria-label="Add to a sheet" data-testid="drawing-space">
       <div className="border-b border-white/10 p-3">
         <div className="mb-2 text-meta font-semibold text-slate-400">Drawings</div>
         <div className="grid grid-cols-5 gap-1" data-testid="space-add-list">
@@ -894,14 +900,16 @@ function ComposerBody({ tools }: { tools?: (tab: ToolTab) => ReactNode }) {
           ))}
         </div>
       </header>
-      <div className="flex min-h-0 flex-1">
+      {/* An upright iPad (under 900 px, 9 Dec 2026): the sheet on top across the full width, Drawings and the sheet
+          settings side by side under it; side by side they left the sheet about 230 px. */}
+      <div className="flex min-h-0 flex-1 max-[899px]:grid max-[899px]:grid-cols-2 max-[899px]:grid-rows-[minmax(0,46%)_minmax(0,1fr)]">
         <AddPanel levels={levels} evidence={evidence} />
-        <main className="flex min-w-0 flex-1 items-center justify-center overflow-hidden bg-[#2a2e34] p-6">
+        <main className="flex min-w-0 flex-1 items-center justify-center overflow-hidden bg-[#2a2e34] p-6 max-[899px]:col-span-2 max-[899px]:row-start-1 max-[899px]:p-4">
           <div className="flex h-full w-full items-center justify-center">
             <BoardCanvas key={orientation} index={selected.board} evidence={evidence} onFrame={onFrame} rev={draw} />
           </div>
         </main>
-        <UiShow id="present.composer.inspector"><aside className="w-80 shrink-0 overflow-y-auto border-l border-white/10" aria-label={PANEL_TABS.find((x) => x.id === tab)!.word} data-testid={tab === 'render' ? 'present-tools-panel' : undefined}>
+        <UiShow id="present.composer.inspector"><aside className="w-80 shrink-0 overflow-y-auto border-l border-white/10 max-[1179px]:w-72 max-[899px]:w-auto max-[899px]:border-t" aria-label={PANEL_TABS.find((x) => x.id === tab)!.word} data-testid={tab === 'render' ? 'present-tools-panel' : undefined}>
           {tab === 'sheet' ? <SheetTab evidence={evidence} levels={levels} onPreset={(id) => void createSet(id)} busy={capturing} msg={setMsg} /> :tab === 'style' ? <StyleTab onCreate={(id) => void createSet(id)} busy={capturing} msg={setMsg} />
             : tab === 'render' && tools ? tools('render') : <SubmissionPanel evidence={evidence} overflow={overflow} />}
         </aside></UiShow>
